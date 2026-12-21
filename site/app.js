@@ -15,6 +15,12 @@
     ota: 'OTA 竞品动态'
   };
   const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const FULL_WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+  function liveTodayLabel() {
+    const now = new Date();
+    return `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · ${FULL_WEEK[now.getDay()]}`;
+  }
   const DAILY_MAX_PUSH = 10;
 
   // Atmospheric #2C61FE cobalt & indigo gradient palettes for the 3D showcase fan cards
@@ -566,8 +572,7 @@
             <div>
               <div class="hero-pill">
                 <span class="pulse-dot"></span>
-                <span><strong>${esc(report.date)}</strong> 当期精选 ${pushed.length} 条推送</span>
-                <em>AI ${aiCnt} · OTA ${otaCnt}</em>
+                <span>${esc(liveTodayLabel())}</span>
               </div>
               <h1 class="hero-title">
                 <span>AI 前沿首发 &amp;</span>
