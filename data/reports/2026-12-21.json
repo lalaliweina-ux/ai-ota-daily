@@ -4,288 +4,220 @@
     "from": "2026-12-08",
     "to": "2026-12-21"
   },
-  "note": "每日精选 Top 10（AI 内容 7 条 + OTA 竞品动态 3 条）",
+  "note": "本期覆盖 2026-12-08 至 12-21，精选 10 条（AI 内容 7 条 + OTA 竞品动态 3 条），每条均已打开原文核对发布日期、功能与数字。",
   "highlights": [
-    "AI 首发：ChatGPT Images 2.6 支持固定角色复用与原生出 GIF；Gemini Mac 免费开放虚拟屏后台代操作。",
-    "创意与设计 AI：可灵 4.5 直出 45 秒多主体一致性长镜头；Figma Agent 支持毛玻璃特效与评论直接改稿。",
-    "国内生态：豆包上线「豆包工作」框选改稿；腾讯元宝打通双模型与小程序交易闭环。",
-    "OTA 竞品：同程上线 AI 截图净价对比；Skyscanner 推 App 专属降价榜 Drops；Agoda 全量铺开 AI 助手。"
+    "设计工具：Figma agent 一次上线 8 项更新，含玻璃特效、评论里 @Figma 直接改稿；设计规范 guidelines 可用 MCP 批量维护。",
+    "OpenAI：ChatGPT 语音升级 Live 1.2，可边聊边共享屏幕；Skydive 可语音指挥电脑；Intelligent UI 按每个回答生成界面。",
+    "Google 与 Anthropic：Gemini Live 1 推送到 Gemini App 移动端，并发布全双工 Live Duplex 1；Claude App 上线面对面实时口译（Beta）。",
+    "国内 AI：可灵 Kling 4.5 Preview 单次生成 45 秒视频，可先出 480p 样片再出 1080p 成片。",
+    "OTA：美团全新“小美”App 上线 AI 钱包，初期额度封顶 500 元；Agoda 首家接入韩国版 Meta Muse，可在对话中订机票；Booking.com 接入 Instinct，在对话里订酒店。"
   ],
   "watch": [
-    "小红书近期曝光的飞猪与去哪儿春运 AI 比价灰度卡片，待手机真机截屏后按 ⌘V 贴入归档。"
+    "Instinct 同期接入 Expedia：多家媒体报道，但未找到 Expedia 官方稿件，PhocusWire 原文无法打开，待核实。",
+    "Booking 旗下 Vayo 上线 iMessage 预订（PhocusWire 12 月 11 日简报提及）：原文无法打开，待核实。",
+    "可灵 4.5 Preview 的定价与全量开放时间、即梦 Seedance 2.6：目前只看到媒体摘要或微博，待官方页面确认。",
+    "小红书近期曝光的飞猪与去哪儿春运 AI 比价灰度卡片，待手机真机截屏核实。"
   ],
-  "gaps": [],
+  "gaps": [
+    "同程、飞猪、去哪儿、滴滴、智行：窗口内没有找到官方或白名单媒体发布的机票新功能；飞猪 12 月 10 日的“AI 旗舰店”面向酒店商家，未收录。",
+    "Expedia、Traveloka、Google Flights：窗口内没有新的机票产品功能；Skyscanner Drops 是早前已上线的 App 功能，不属于本期新发布。",
+    "Midjourney、Perplexity 更新页无法打开；Figma、Claude、OpenAI 新闻页 12 月 8 日至 13 日的条目未完整加载，可能有遗漏。"
+  ],
   "featured": [
-    "openai-chatgpt-images26-live12-1221",
-    "google-gemini-mac-computer-use-1215",
-    "kling-45-preview-45s-video-1215",
-    "figma-agent-glass-comment-edits-1221",
-    "cursor-3-parallel-agents-voice-1221",
-    "doubao-yuanbao-agent-commerce-1221",
-    "google-gemini-notebook-comics-1218",
-    "tongcheng-ai-screenshot-price-compare-1221",
-    "skyscanner-app-exclusive-drops-1208",
-    "traveldaily-ai-ota-loop-agoda-1221"
+    "figma-agent-december-updates-1215",
+    "chatgpt-voice-live12-screen-share-1218",
+    "openai-skydive-computer-use-1214",
+    "chatgpt-intelligent-ui-1218",
+    "kling-45-preview-45s-1214",
+    "gemini-live-1-duplex-1216",
+    "claude-live-translation-1217",
+    "meituan-xiaomei-ai-wallet-1221",
+    "agoda-meta-muse-korea-1210",
+    "booking-instinct-text-booking-1214"
   ],
   "items": [
     {
-      "id": "openai-chatgpt-images26-live12-1221",
+      "id": "figma-agent-december-updates-1215",
+      "platform": "industry",
+      "subject": "Figma agent",
+      "region": "international",
+      "aliases": ["Figma", "Figma agent", "Figma AI", "MCP", "guidelines"],
+      "module": "ai",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "high",
+      "title": "Figma agent 上线玻璃特效与评论内改稿",
+      "summary": "12 月 15 日一次上线 8 项：玻璃特效、模型与 effort 档位、评论中 @Figma 改稿、Memory、指令排队等。",
+      "detail": "玻璃特效可调节下方图像的磨砂（frosting）与折射（refraction）；在评论串里 @Figma，agent 会读完讨论、必要时追问，再直接修改设计。其中 Memory、模型与 effort 控制、评论中的 agent 在未来几周陆续推出。12 月 16 日另上线 guidelines 管理：可让 agent 修改设计规范，或用 MCP 批量增删改整个库的 guidelines，改动需随库发布后 agent 才会使用。",
+      "insight": "评论里 @Figma 可把走查意见直接变成修改；规范写进 guidelines 能让 AI 出稿守规范。",
+      "date": "2026-12-15",
+      "sources": [
+        { "name": "Figma 官方 Release Notes", "url": "https://www.figma.com/release-notes/" }
+      ]
+    },
+    {
+      "id": "chatgpt-voice-live12-screen-share-1218",
+      "platform": "industry",
+      "subject": "OpenAI ChatGPT Voice",
+      "region": "international",
+      "aliases": ["OpenAI", "ChatGPT", "Live 1.2", "ChatGPT Voice"],
+      "module": "ai",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "title": "ChatGPT 语音升级 Live 1.2，可边聊边共享屏幕",
+      "summary": "Plus 与 Pro 用户在 iOS、Android App 通话时可共享摄像头或屏幕，语音另新增 15 个声音。",
+      "detail": "Free 和 Go 用户也可在网页、桌面和手机端用 Live 1.2 进行语音对话。Plus、Pro、Business 用户开启视频不会更快消耗额度。12 月 11 日 ChatGPT 已退役 Advanced Voice 与 Standard Voice，语音默认改用 GPT-Live。",
+      "insight": "语音加实时画面会成为出行助手的新入口，可评估“拍登机牌、指示牌直接问”的场景。",
+      "date": "2026-12-18",
+      "sources": [
+        { "name": "OpenAI 官方 Release Notes", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }
+      ]
+    },
+    {
+      "id": "openai-skydive-computer-use-1214",
+      "platform": "industry",
+      "subject": "OpenAI Skydive",
+      "region": "international",
+      "aliases": ["OpenAI", "ChatGPT", "Skydive", "Computer Use"],
+      "module": "ai",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "high",
+      "title": "OpenAI Skydive：语音指挥电脑，快 10 倍以上",
+      "summary": "Mac 版 ChatGPT 上线 Skydive，能看屏幕并代为点击、输入，还会在屏幕上圈画标注；12 月 18 日加入 Windows。",
+      "detail": "官方称比 ChatGPT 现有 computer use 快 10 倍以上，响应速度 Default 档快 17 倍、Fastest 档快 26 倍。发送消息、永久删除文件等操作前会请用户确认并暂停几秒，移动鼠标即可接管。面向 EEA、英国、瑞士以外的 Pro 用户和全球 Business Premium 用户，Pro 100 每周约 5 小时、Pro 200 约 10 小时。",
+      "insight": "代人操作网页的 Agent 越来越快，订票页的关键确认步骤要让 Agent 和人都看得清。",
+      "date": "2026-12-14",
+      "sources": [
+        { "name": "OpenAI 官方博客 · Meet Skydive", "url": "https://openai.com/index/meet-skydive/" }
+      ]
+    },
+    {
+      "id": "chatgpt-intelligent-ui-1218",
       "platform": "industry",
       "subject": "OpenAI ChatGPT",
       "region": "international",
-      "aliases": [
-        "OpenAI",
-        "ChatGPT",
-        "Images 2.6",
-        "Live 1.2"
-      ],
+      "aliases": ["OpenAI", "ChatGPT", "Intelligent UI", "生成式界面"],
       "module": "ai",
       "channel": "all",
       "kind": "new",
       "confidence": "high",
-      "title": "ChatGPT 上线 Images 2.6（@固定角色复用 + 直出 GIF）与实时共享屏幕语音",
-      "summary": "支持将角色或视觉元素存为 @引用 跨提示词保持一致，并原生生成循环 GIF；语音对话时可实时共享手机屏幕。",
-      "detail": "同期上线商家 Business Hub（品牌可接入官方商品数据流生成专属答疑 Agent）及 Apple Watch 端语音交互。",
-      "insight": "@固定资产 + 直出 GIF 可直接加速活动视觉打样；屏幕共享语音为复杂购票答疑提供了新交互参考。",
+      "title": "ChatGPT Intelligent UI：为每个回答生成界面",
+      "summary": "OpenAI 12 月 18 日介绍：ChatGPT 的回答可渲染成专为该问题设计的交互界面，移动端以原生视图呈现。",
+      "detail": "界面由 Markdown、JavaScript 与 JSX 组合写成，基于 box、text 等底层组件和 React 式状态；模型写的代码在隔离 sandbox 中运行。文章称多数 ChatGPT 对话从移动端开始，上线时新增 CPU 成本已降到个位数低百分比。原文未写开放的档位和地区。",
+      "insight": "答案以生成式卡片呈现成为趋势，航班比价、行程摘要卡可参考“按问题生成界面”。",
       "date": "2026-12-18",
       "sources": [
-        {
-          "name": "OpenAI 官方 Release Notes",
-          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
-        }
+        { "name": "OpenAI 工程博客", "url": "https://openai.com/index/how-we-built-intelligent-ui/" }
       ]
     },
     {
-      "id": "google-gemini-mac-computer-use-1215",
+      "id": "kling-45-preview-45s-1214",
       "platform": "industry",
-      "subject": "Google Gemini",
-      "region": "international",
-      "aliases": [
-        "Google",
-        "Gemini",
-        "Computer Use"
-      ],
-      "module": "ai",
-      "channel": "all",
-      "kind": "new",
-      "confidence": "high",
-      "title": "Gemini Mac 端免费开放后台 Computer Use：独立虚拟屏内自动操作网页",
-      "summary": "无需让出当前屏幕和鼠标，Gemini 可在后台隔离虚拟显示区自动跨网站比价、提取 PDF 填表与批量修图。",
-      "detail": "2026 年 12 月 15 日官方更新推送，同步新增独立 Gemini Agent 多步任务标签页，并打通 macOS 邮件与日历。",
-      "insight": "“隔离虚拟屏不抢鼠标”解决了桌面 Agent 干扰工作的痛点，可用来跑多平台竞品比价与批量物料处理。",
-      "date": "2026-12-15",
-      "sources": [
-        {
-          "name": "Gemini 官方 Release Notes",
-          "url": "https://gemini.google/release-notes/"
-        },
-        {
-          "name": "Google 官方博客",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
-        }
-      ]
-    },
-    {
-      "id": "kling-45-preview-45s-video-1215",
-      "platform": "industry",
-      "subject": "可灵 AI (Kling 4.5)",
+      "subject": "可灵 AI（Kling 4.5 Preview）",
       "region": "domestic",
-      "aliases": [
-        "可灵",
-        "Kling",
-        "快手可灵"
-      ],
+      "aliases": ["可灵", "Kling", "快手可灵"],
       "module": "ai",
       "channel": "web",
       "kind": "new",
       "confidence": "high",
-      "title": "可灵 Kling 4.5 Preview 发布：单次直出 45 秒长镜头与多主体一致性控制",
-      "summary": "支持最多 10 张图片 + 5 段视频组合参考输入，单次生成长达 45 秒视频，并支持多语种与方言原生口型同步。",
-      "detail": "同时提供 480p 快速样片验证模式与 10-bit HDR 高清输出，并打通主流剪辑软件与节点画布工作流。",
-      "insight": "多图参考锁主体 + 先出低清样片验证创意，非常适合航旅营销动态头图与海外多语种宣传短片制作。",
-      "date": "2026-12-15",
-      "sources": [
-        {
-          "name": "央广网科技 · 可灵发布报道",
-          "url": "https://tech.cnr.cn/techgd/20261215/t20261215_527904597.shtml"
-        }
-      ]
-    },
-    {
-      "id": "figma-agent-glass-comment-edits-1221",
-      "platform": "industry",
-      "subject": "Figma AI",
-      "region": "international",
-      "aliases": [
-        "Figma",
-        "Figma Agent",
-        "MCP"
-      ],
-      "module": "ai",
-      "channel": "web",
-      "kind": "new",
-      "confidence": "high",
-      "title": "Figma 画布 Agent 新增折射毛玻璃特效、评论直接触发改稿与 MCP 规范维护",
-      "summary": "支持一句话生成可控折射与磨砂度的毛玻璃图层；画布评论可直接驱动 Agent 改稿，并支持 MCP 批量更新规范。",
-      "detail": "新增模型与算力档位（Effort Controls）手动调节开关，兼顾生成质量与团队 AI 额度消耗。",
-      "insight": "评论直接驱动改稿 + MCP 批量同步设计规范，可直接与现有的机票视觉规范库及可编辑落稿流程结合。",
-      "date": "2026-12-16",
-      "sources": [
-        {
-          "name": "Figma 官方 Release Notes",
-          "url": "https://www.figma.com/release-notes/"
-        }
-      ]
-    },
-    {
-      "id": "cursor-3-parallel-agents-voice-1221",
-      "platform": "industry",
-      "subject": "Cursor 3",
-      "region": "international",
-      "aliases": [
-        "Cursor",
-        "Vibe Coding"
-      ],
-      "module": "ai",
-      "channel": "all",
-      "kind": "new",
-      "confidence": "high",
-      "title": "Cursor 3 发布：升级为多并行 Agent 工作台并支持实时语音指挥构建",
-      "summary": "可同时派发多个并行 Agent 分头推进页面模块与交互细节，并新增移动端/桌面端实时双向语音指挥模式。",
-      "detail": "整合本地编码、云端后台 Agent 与自动错误修复，大幅降低设计师用 Vibe Coding 制作高保真交互原型的门槛。",
-      "insight": "多 Agent 并行写交互原型已成为主流，设计师可一人同步推进多套营销 H5 动态方案做实机对比。",
+      "title": "可灵 Kling 4.5 Preview：单次生成 45 秒视频",
+      "summary": "12 月 14 日向订阅用户开放，提示词最长 1.6 万 token，可先出 480p 样片再生成 1080p 成片。",
+      "detail": "新增 18 种语言，多语言对白口型同步更准，对话中可切换语言；声音改为双声道立体声。部分企业客户和开发者可通过 API 使用，支持 MCP 与 CLI，已有分镜的企业可选 Precision Mode 精细控制运镜。",
+      "insight": "“先出低清样片、定稿再出高清”适合营销短视频快速试方向，减少返工。",
       "date": "2026-12-14",
       "sources": [
-        {
-          "name": "Cursor 官方博客",
-          "url": "https://cursor.com/zh-Hant/blog/cursor-3"
-        }
+        { "name": "Kling AI 官方博客", "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access" },
+        { "name": "央广网（商业信息）", "url": "https://tech.cnr.cn/techgd/20261215/t20261215_527904597.shtml" }
       ]
     },
     {
-      "id": "doubao-yuanbao-agent-commerce-1221",
+      "id": "gemini-live-1-duplex-1216",
       "platform": "industry",
-      "subject": "豆包 & 腾讯元宝",
-      "region": "domestic",
-      "aliases": [
-        "豆包",
-        "腾讯元宝",
-        "千问",
-        "DeepSeek"
-      ],
+      "subject": "Google Gemini Live",
+      "region": "international",
+      "aliases": ["Google", "Gemini", "Gemini Live", "Live Duplex"],
       "module": "ai",
-      "channel": "all",
+      "channel": "app",
       "kind": "new",
       "confidence": "high",
-      "title": "豆包上线「框选定向改稿」与网页生成；腾讯元宝打通双模型与小程序下单",
-      "summary": "豆包升级 Seed-2.1 多模态并支持在生成网页/文档中局部框选修改；腾讯元宝融合 DeepSeek+混元并直连小程序交易。",
-      "detail": "据量子位等头部科技号跟踪，国内主流 AI 助手已全面从纯问答转向“对话内服务卡片 + 一键唤起交易闭环”。",
-      "insight": "印证了机票 GEO 布局的紧迫性——需确保活动利益点与口令能被豆包、元宝准确抽取并顺畅导流回 App。",
+      "title": "Gemini Live 升级：可边看边听边说的全双工模型",
+      "summary": "Gemini Live 1 已推送到 Gemini App 移动端，支持 70+ 语言；Duplex 1 可同时看、听、说，先开放 API。",
+      "detail": "Live 1 有 2000+ 音色，多步调用工具时旁白更自然，Tau-Bench 3.0 Voice 任务完成率 88.0%（上一代 79.2%）。Duplex 1 主要针对英语优化，会用“mm-hmm”等倾听回应，可被打断也会主动插话，通过 AI Studio 与 Live Interactions API（WebRTC / WebSocket）提供。部分功能需订阅，限 18 岁以上。",
+      "insight": "语音客服、改签助手可参考“边查边自然播报、可随时打断”的对话节奏。",
       "date": "2026-12-16",
       "sources": [
-        {
-          "name": "微信公众号白名单：量子位 QbitAI",
-          "url": "https://www.qbitai.com/tag/ai%E5%BA%94%E7%94%A8"
-        }
+        { "name": "Google 官方博客", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" }
       ]
     },
     {
-      "id": "google-gemini-notebook-comics-1218",
+      "id": "claude-live-translation-1217",
       "platform": "industry",
-      "subject": "Gemini Notebook",
+      "subject": "Anthropic Claude",
       "region": "international",
-      "aliases": [
-        "Gemini",
-        "NotebookLM"
-      ],
+      "aliases": ["Anthropic", "Claude", "实时口译"],
       "module": "ai",
-      "channel": "all",
+      "channel": "app",
       "kind": "new",
       "confidence": "high",
-      "title": "Gemini Notebook 上线「长文档一键转分步视觉漫画」与多角色音频概览",
-      "summary": "自动提取复杂规则文档或调研报告的核心逻辑，转化为移动端易读的分格故事漫画与多角色对话音频。",
-      "detail": "由 Google Workspace 官方博客于 12 月发布，同时支持网页端与移动端直接生成。",
-      "insight": "将枯燥长文自动转“分步图解卡”的表达方式，可借鉴到机票退改签规则、国际中转指引等复杂信息可视化中。",
+      "title": "Claude App 上线面对面实时口译（Beta）",
+      "summary": "两人共用一部手机，Claude 把双方的话译成对方语言并朗读出来，支持全部 50 种语音模式语言。",
+      "detail": "面向 Pro、Max、Ultra 套餐，iPhone 与 Android 可用；用法是新建对话并说“帮我和说法语的人交流”。官方提醒要告知对方由 Claude 翻译，重要内容需再核对。",
+      "insight": "值机、转机、海关等出境场景可借鉴“一部手机、双向朗读”的同屏口译交互。",
       "date": "2026-12-17",
       "sources": [
-        {
-          "name": "Google Workspace 官方博客",
-          "url": "https://workspaceupdates.googleblog.com/2026/12/more-ways-to-learn-with-immersive-audio-Overviews-and-comics-in-Gemini-Notebook.html"
-        }
+        { "name": "Claude 官方 Changelog", "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations" }
       ]
     },
     {
-      "id": "tongcheng-ai-screenshot-price-compare-1221",
-      "platform": "tongcheng",
+      "id": "meituan-xiaomei-ai-wallet-1221",
+      "platform": "meituan",
       "module": "feature",
       "channel": "app",
       "kind": "new",
       "confidence": "high",
-      "title": "同程机票强化「AI 截图比价」与心愿扫价矩阵：识别含税净支付价防买贵",
-      "summary": "支持上传跨平台航班截图由 AI 解析含税、含行李后的真实净支付价进行比对，联动差价补贴、低价预约与口令直达。",
-      "detail": "在小红书与同程移动端实测讨论度较高，切中用户“不同平台优惠券叠加后算不清真实底价”的核心焦虑。",
-      "insight": "从比“列表裸票价”转向用 AI 帮用户算清“最终净到手价”，能显著降低比价跳出率并建立价格信任感。",
-      "date": "2026-12-15",
-      "images": [
-        {
-          "src": "./shots/live_ly_ai_compare_h5.png",
-          "caption": "线上 H5 实时实拍 · 同程旅行移动端机票价格卡点与口令工具页（m.ly.com 实拍）"
-        }
-      ],
+      "title": "美团推出全新“小美”App，上线 AI 钱包",
+      "summary": "12 月 21 日发布，基于个人智能体架构，可在对话中完成筛选、比价、下单到履约跟进，覆盖外卖、酒旅等场景。",
+      "detail": "AI 钱包是独立隔离账户：用户设定预算、商家范围和有效期后，小美可在规则内自动挑选、比价、领券、下单与支付，初期总额度封顶 500 元，免密支付默认关闭，超出限额的操作需二次确认。经逐项授权可连接日历、提醒、邮箱和运动健康。小美 2025 年 9 月已公测，此次为重构后的新版。",
+      "insight": "“预算内授权 AI 代付”降低了代订的资金顾虑，机票代订可参考限额与二次确认设计。",
+      "date": "2026-12-21",
       "sources": [
-        {
-          "name": "同程旅行移动端官方页面 (结合小红书热门实测)",
-          "url": "https://m.ly.com/trip/detail/5890468"
-        }
+        { "name": "新浪科技", "url": "https://finance.sina.com.cn/tob/2026-12-21/doc-inkewkkw8629433.shtml" },
+        { "name": "凤凰网科技（腾讯新闻转载）", "url": "https://news.qq.com/rain/a/20261221A09W2900" }
       ]
     },
     {
-      "id": "skyscanner-app-exclusive-drops-1208",
-      "platform": "skyscanner",
-      "module": "feature",
-      "channel": "app",
-      "kind": "new",
-      "confidence": "high",
-      "title": "Skyscanner 上线 App 专属每日降价榜“Drops”：主动推送价格跳水航线",
-      "summary": "在 App 内开辟独立 Drops 发现流，每日自动筛出票价相比历史均值大幅跳水的航线，打造高频刷逛入口。",
-      "detail": "仅限原生 App 内访问以提升客户端日活与留存，区别于传统的单航线被动降价邮件提醒。",
-      "insight": "把低价监控做成“每日限时降价好货流”，很适合面向没有固定目的地的年轻休假人群做种草转化。",
-      "date": "2026-12-08",
-      "sources": [
-        {
-          "name": "Skyscanner 官方更新发布",
-          "url": "https://www.skyscanner.net/news"
-        }
-      ]
-    },
-    {
-      "id": "traveldaily-ai-ota-loop-agoda-1221",
-      "followUp": true,
+      "id": "agoda-meta-muse-korea-1210",
       "platform": "agoda",
       "module": "feature",
       "channel": "app",
       "kind": "new",
       "confidence": "high",
-      "title": "Agoda 全量铺开内置 AI Assistant；环球旅讯调研指 84% 用户查完仍回 OTA 下单",
-      "summary": "Agoda 客户端正式推送对话式机酒规划助手；环球旅讯最新报告显示超八成用户用 AI 查航班，但最终仍回 OTA 完成支付。",
-      "detail": "用户在外部 AI 查完推荐后跳回 OTA 时，最看重“价格验真速度”与“一键承接预订”的顺畅度。",
-      "insight": "外部 AI 引流 + App 内 AI 承接成双主线：着陆页需在 3 秒内给足官方验真感，App 内助手需无缝衔接订单填写。",
-      "date": "2026-12-12",
-      "images": [
-        {
-          "src": "./shots/live_traveldaily_190940.png",
-          "caption": "线上网页实时实拍 · 环球旅讯《中国 AI 旅游应用趋势洞察报告》页面（traveldaily.cn 实拍）"
-        }
-      ],
+      "title": "Agoda 首家接入韩国版 Meta Muse，可对话订机票",
+      "summary": "Muse 12 月 10 日在韩国上线，Agoda 是首个有活跃连接器的旅行平台，用户可在 Muse 内搜索并预订酒店、机票和活动。",
+      "detail": "通过 Muse App（iOS、Android）和 muse.ai 使用，用户自选 Muse 可访问的内容，并在操作执行前批准。Agoda 称其 App 提供超过 13 万条航线。Klook 同日宣布 Muse 在台湾上线，用户可通过对话探索并预订 Klook 的旅游体验。",
+      "insight": "第三方个人 Agent 正在成为订票入口，OTA 需把搜索、报价和预订做成可被调用的连接器。",
+      "date": "2026-12-10",
       "sources": [
-        {
-          "name": "微信公众号白名单：环球旅讯",
-          "url": "https://www.traveldaily.cn/article/190940/"
-        },
-        {
-          "name": "Agoda 官方发布室",
-          "url": "https://www.agoda.com/press/1509063/"
-        }
+        { "name": "Agoda 官方新闻稿", "url": "https://www.agoda.com/press/agoda-becomes-first-travel-platform-to-seamlessly-connect-with-metas-muse-in-korea/" },
+        { "name": "Klook 台湾新闻室", "url": "https://www.klook.com/zh-TW/newsroom/" }
+      ]
+    },
+    {
+      "id": "booking-instinct-text-booking-1214",
+      "platform": "booking",
+      "module": "feature",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "title": "Booking.com 接入 Instinct，可在对话中订酒店",
+      "summary": "美国受邀用户可在 AI 代理 Instinct 中描述预算、设施等需求，在同一段对话里直接预订 Booking.com 酒店。",
+      "detail": "Pay Now 房价通过 Stripe 安全链接付款，由 Booking.com 处理交易并负责售后；Pay Later 需跳回 Booking.com 完成预订。目前在 Instinct 上只能订酒店，Instinct 为邀请制。",
+      "insight": "订单在第三方对话里成交、售后仍归平台，是 OTA 对接外部 Agent 时可参考的分工。",
+      "date": "2026-12-14",
+      "sources": [
+        { "name": "Booking.com 官方新闻室", "url": "https://news.booking.com/bookingcom-and-instinct-partner-to-offer-bookings-by-text/" }
       ]
     }
   ]

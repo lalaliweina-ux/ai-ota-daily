@@ -135,6 +135,15 @@ test('group card shows only a one-line lead and button, with details in collapse
   assert.match(card.body.elements.at(-1).content, /Nana 设置/);
 });
 
+test('group card counts items by the two site categories and labels each featured item', () => {
+  const ai = item({ id: 'ai-sample', platform: 'industry', subject: 'Figma', region: 'international', aliases: ['Figma'], module: 'ai' });
+  const card = lib.renderFeishuCard(report({ items: [item(), ai], featured: ['ai-sample', 'fliggy-sample'] }), platforms, 'https://example.github.io/site/');
+  assert.match(card.body.elements[0].content, /收录 2 条：AI 内容 1 条、OTA 竞品 1 条/);
+  const featured = card.body.elements.filter(e => e.tag === 'collapsible_panel')[1].elements[0].content;
+  assert.match(featured, /【Figma｜AI 内容】/);
+  assert.match(featured, /【飞猪｜OTA 竞品】/);
+});
+
 test('the Monday issue is labelled as including the weekend', () => {
   const monday = report({ date: '2026-11-30', window: { from: '2026-11-25', to: '2026-11-30' }, items: [item({ date: '2026-11-29' })] });
   const card = lib.renderFeishuCard(monday, platforms, 'https://example.github.io/site/');

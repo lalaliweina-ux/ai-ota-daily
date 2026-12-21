@@ -12,6 +12,12 @@ const MODULES = {
   industry: '行业动态',
 };
 const KINDS = { new: '新动态', baseline: '现状' };
+// 站点只分两大类：module 为 ai 的归“AI 内容”，其余归“OTA 竞品”
+const categoryOf = item => (item.module === 'ai' ? 'AI 内容' : 'OTA 竞品');
+function categoryCounts(items) {
+  const ai = items.filter(i => i.module === 'ai').length;
+  return `AI 内容 ${ai} 条、OTA 竞品 ${items.length - ai} 条`;
+}
 const CHANNELS = { app: 'APP', web: '网页/H5', all: '全渠道', unknown: '未注明' };
 const CONFIDENCE = { high: '已核实', mid: '部分核实', low: '待核实' };
 const FEISHU_LIMIT = 6000;
@@ -172,12 +178,9 @@ function mdText(value) {
 function renderFeishu(report, platforms, siteUrl, triggeredBy) {
   const names = Object.fromEntries(platforms.map(p => [p.id, p.name]));
   const items = report.items;
-  const tracked = platforms.filter(p => p.region !== 'industry');
-  const covered = new Set(items.map(i => i.platform).filter(id => id !== 'industry'));
-  const fresh = items.filter(i => i.kind === 'new').length;
   const lines = [];
   lines.push(`**机票竞品日报 · ${report.date}（${weekday(report.date)}${weekday(report.date) === '周一' ? '，含周末' : ''}）**`);
-  lines.push(`收录 ${items.length} 条：新动态 ${fresh} 条，现状 ${items.length - fresh} 条；覆盖 ${covered.size}/${tracked.length} 个平台。时间范围 ${report.window.from} 至 ${report.window.to}。`);
+  lines.push(`收录 ${items.length} 条：${categoryCounts(items)}。时间范围 ${report.window.from} 至 ${report.window.to}。`);
   if (report.highlights.length) {
     lines.push('', '**今日要点**');
     report.highlights.forEach((h, i) => lines.push(`${i + 1}. ${mdText(h)}`));
@@ -187,7 +190,7 @@ function renderFeishu(report, platforms, siteUrl, triggeredBy) {
   for (const id of report.featured) {
     const item = items.find(i => i.id === id);
     const who = item.platform === 'industry' ? item.subject : names[item.platform];
-    lines.push(`- 【${mdText(who)}｜${MODULES[item.module]}】${mdText(item.title)}：${mdText(item.summary)} [详情](${itemLink(siteUrl, report.date, item.id)})`);
+    lines.push(`- 【${mdText(who)}｜${categoryOf(item)}】${mdText(item.title)}：${mdText(item.summary)} [详情](${itemLink(siteUrl, report.date, item.id)})`);
   }
   if (report.watch?.length) {
     lines.push('', '**待跟进**');
@@ -224,15 +227,12 @@ function panel(title, content, expanded = false) {
 function renderFeishuCard(report, platforms, siteUrl, triggeredBy) {
   const names = Object.fromEntries(platforms.map(p => [p.id, p.name]));
   const items = report.items;
-  const tracked = platforms.filter(p => p.region !== 'industry');
-  const covered = new Set(items.map(i => i.platform).filter(id => id !== 'industry'));
-  const fresh = items.filter(i => i.kind === 'new').length;
   const [, month, day] = report.date.split('-').map(Number);
   // 周末不出刊，周一这期合并周六、周日的内容
   const monday = weekday(report.date) === '周一';
   const title = `机票竞品日报 · ${month}月${day}日${monday ? '（含周末）' : ''}`;
   const lead = items.length
-    ? `${monday ? '本期（含周六、周日）' : '今日'}收录 ${items.length} 条，其中新动态 ${fresh} 条，覆盖 ${covered.size}/${tracked.length} 个平台。点击查看完整日报。`
+    ? `${monday ? '本期（含周六、周日）' : '今日'}收录 ${items.length} 条：${categoryCounts(items)}。点击查看完整日报。`
     : `${mdText(report.note)}`;
   const elements = [{ tag: 'markdown', content: lead }];
   if (report.highlights.length) {
@@ -242,7 +242,7 @@ function renderFeishuCard(report, platforms, siteUrl, triggeredBy) {
     const lines = report.featured.map(id => {
       const item = items.find(i => i.id === id);
       const who = item.platform === 'industry' ? item.subject : names[item.platform];
-      return `- 【${mdText(who)}｜${MODULES[item.module]}】${mdText(item.title)} [详情](${itemLink(siteUrl, report.date, item.id)})`;
+      return `- 【${mdText(who)}｜${categoryOf(item)}】${mdText(item.title)} [详情](${itemLink(siteUrl, report.date, item.id)})`;
     });
     elements.push(panel(`重点条目（${report.featured.length}）`, lines.join('\n')));
   }

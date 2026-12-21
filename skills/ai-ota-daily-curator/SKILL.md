@@ -61,8 +61,9 @@ description: >-
 
 ## 四、 标准刷新执行流程（5 步闭环）
 
-1. 读取 `data/reports/` 历史条目 `id` 与主来源 URL 进行去重；
+1. 读取 `data/reports/` 历史条目 `id` 与主来源 URL 进行去重；时间窗口为上一期日期至今天，周一一期覆盖周六、周日；
 2. 按【四大指定渠道】检索最新高热度 AI 新功能与国内外 OTA 新产品动态，筛选最具代表性的 **1 ~ 10 条**（AI 优先，不够 10 条不硬凑）；
-3. 对公开无验证码墙的线上 H5 / 官方新功能页，调用本机 Chrome 实拍真实页面截图存入 `site/shots/`（遇验证码/登录墙立即跳过不绕过）；
-4. 按脱敏客观视角与极简字数规范写入 `data/reports/YYYY-MM-DD.json`（AI 类设 `module: "ai"`，OTA 类统一设 `module: "feature"`）；
-5. 运行 `/usr/local/bin/node --test tests/lib.test.cjs && /usr/local/bin/node scripts/build.cjs` 生成最新 `site/data.js`，确认无误后即可直接发布 `site/` 目录。
+3. **逐条打开原文核实（硬性）**：`sources` 必须是打开过的具体文章页或官方更新条目，不能用新闻首页、标签页、App 下载页；发布日期以原文为准，首次发布早于窗口的不收（窗口内的实质新进展可收，设 `followUp: true` 并写明新增内容）；数字、功能名、适用范围照原文写，原文没有的不写；只能看到搜索摘要或打不开正文的不收，写进 `watch`；
+4. （可选）对公开无验证码墙的线上 H5 / 官方新功能页，调用本机 Chrome 实拍真实页面截图存入 `site/shots/`（遇验证码/登录墙立即跳过不绕过；执行环境没有 Chrome 时跳过本步）；
+5. 按脱敏客观视角与极简字数规范写入 `data/reports/YYYY-MM-DD.json`（AI 类设 `module: "ai"`，OTA 类统一设 `module: "feature"`）；
+6. 运行 `npm test && node scripts/build.cjs` 生成最新 `site/data.js`，确认无误后按 [RUNBOOK.md](../../RUNBOOK.md) 第 3 节发布。

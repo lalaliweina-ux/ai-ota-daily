@@ -1,4 +1,8 @@
 {
   "siteUrl": "https://example.github.io/ai-ota-daily/",
-  "timezone": "Asia/Shanghai"
+  "timezone": "Asia/Shanghai",
+  "feishu": {
+    "triggeredBy": "设置推送任务的人",
+    "outboxDir": "/absolute/path/to/agent-workdir/feishu-outbox"
+  }
 }
