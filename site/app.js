@@ -222,7 +222,7 @@
       const shot = imagesOf(it)[0];
 
       return `<article class="fan-card" data-pos="${pos}" data-fan-idx="${idx}" data-fan-id="${esc(it.id)}" style="--fan-bg:${bg};--aura:${aura}">
-        ${shot ? `<img class="fan-card-shot" src="${esc(shot.src)}" alt="${esc(it.title)}" loading="lazy" />` : ''}
+        ${shot ? `<img class="fan-card-shot" src="${esc(shot.src)}" alt="${esc(it.title)}" draggable="false" loading="lazy" />` : ''}
         <div class="fan-card-aura"></div>
         <div class="fan-card-glyph">${esc(it.pushRank)}</div>
         <div class="fan-card-top">
@@ -254,9 +254,70 @@
     </div>`;
   }
 
+  // Continuous 3D interpolation helper so mouse dragging moves the entire 5-card ring smoothly in real time
+  function applyContinuousFanTransform(el, off, n) {
+    const abs = Math.abs(off);
+    const maxVis = n >= 5 ? 2.6 : 1.7;
+    if (abs > maxVis) {
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+      el.style.zIndex = '1';
+      el.style.transform = 'translate3d(0, 40px, -320px) scale(0.7)';
+      el.style.filter = 'none';
+      return;
+    }
+    // Piecewise linear interpolation matching our exact CSS slot keyframes (0, ±1, ±2)
+    let x, y, z, rotY, sc, op, bl;
+    const s = Math.sign(off);
+    if (abs <= 1) {
+      const t = abs;
+      x = s * (295 * t);
+      y = 16 * t;
+      z = 40 + (-110 * t);
+      rotY = -s * (22 * t);
+      sc = 1.04 - 0.11 * t;
+      op = 1 - 0.16 * t;
+      bl = 0;
+    } else if (abs <= 2) {
+      const t = abs - 1;
+      x = s * (295 + 250 * t);
+      y = 16 + 18 * t;
+      z = -70 - 120 * t;
+      rotY = -s * (22 + 10 * t);
+      sc = 0.93 - 0.09 * t;
+      op = 0.84 - 0.42 * t;
+      bl = 1.2 * t;
+    } else {
+      const t = Math.min(1, (abs - 2) / 0.6);
+      x = s * (545 + 140 * t);
+      y = 34 + 12 * t;
+      z = -190 - 110 * t;
+      rotY = -s * (32 + 6 * t);
+      sc = 0.84 - 0.12 * t;
+      op = 0.42 * (1 - t);
+      bl = 1.2 + 1.2 * t;
+    }
+    el.style.pointerEvents = op > 0.12 ? 'auto' : 'none';
+    el.style.zIndex = String(Math.round(20 - abs * 6));
+    el.style.opacity = op.toFixed(3);
+    el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+    el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : 'none';
+  }
+
+  function clearInlineFanStyles(stage) {
+    stage.querySelectorAll('.fan-card').forEach(el => {
+      el.style.transform = '';
+      el.style.opacity = '';
+      el.style.filter = '';
+      el.style.zIndex = '';
+      el.style.pointerEvents = '';
+    });
+  }
+
   function updateFanPositionsInPlace(n) {
     const stage = $('fan-stage');
     if (!stage || !n) return;
+    clearInlineFanStyles(stage);
     const center = ((state.fanIndex % n) + n) % n;
     stage.querySelectorAll('.fan-card').forEach(el => {
       const idx = Number(el.dataset.fanIdx);
@@ -272,6 +333,117 @@
     document.querySelectorAll('.fan-dot').forEach(dot => {
       dot.classList.toggle('on', Number(dot.dataset.fanDot) === center);
     });
+  }
+
+  function bindFanGestures() {
+    const stage = $('fan-stage');
+    if (!stage) return;
+    const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
+    const n = report?.pushedItems?.length || 0;
+    if (n <= 1) return;
+
+    // 1) Mouse & Touch direct drag-to-slide (real-time 60fps 3D follow + flick inertia)
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let velocity = 0;
+    let dragFrac = 0;
+    let moved = false;
+
+    stage.addEventListener('pointerdown', e => {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = lastX = e.clientX;
+      startY = e.clientY;
+      lastT = performance.now();
+      velocity = 0;
+      dragFrac = 0;
+      stage.setPointerCapture?.(e.pointerId);
+    });
+
+    stage.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!moved) {
+        if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+        // If user is scrolling vertically on touch screen, yield to page scroll
+        if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) {
+          dragging = false;
+          return;
+        }
+        moved = true;
+        stage.classList.add('is-dragging');
+      }
+      const now = performance.now();
+      const dt = Math.max(1, now - lastT);
+      velocity = (e.clientX - lastX) / dt; // px per ms
+      lastX = e.clientX;
+      lastT = now;
+
+      // Drag right (dx > 0) pulls left card (-1) towards center (0), so virtual center shifts by -dx / 250
+      dragFrac = -dx / 250;
+      const virtualCenter = (((state.fanIndex + dragFrac) % n) + n) % n;
+      stage.querySelectorAll('.fan-card').forEach(el => {
+        const idx = Number(el.dataset.fanIdx);
+        let diff = idx - virtualCenter;
+        const half = n / 2;
+        while (diff > half) diff -= n;
+        while (diff < -half) diff += n;
+        applyContinuousFanTransform(el, diff, n);
+      });
+    });
+
+    function finishDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      try { stage.releasePointerCapture?.(e.pointerId); } catch (_) {}
+      if (!moved) return;
+      stage.classList.remove('is-dragging');
+      // Combine distance dragged + flick velocity so quick flicks advance cleanly even on short drags
+      const projected = dragFrac - velocity * 0.16;
+      let step = Math.round(projected);
+      if (step === 0 && Math.abs(projected) > 0.18) {
+        step = projected > 0 ? 1 : -1;
+      }
+      state.fanIndex = (((state.fanIndex + step) % n) + n) % n;
+      // Suppress the synthetic click event that fires right after pointerup
+      stage.dataset.suppressClickUntil = String(Date.now() + 120);
+      updateFanPositionsInPlace(n);
+    }
+
+    stage.addEventListener('pointerup', finishDrag);
+    stage.addEventListener('pointercancel', finishDrag);
+
+    // 2) MacBook Trackpad two-finger horizontal swipe & Shift+Wheel / horizontal mouse wheel
+    let wheelAccum = 0;
+    let wheelResetTimer = null;
+    let lastStepAt = 0;
+    stage.addEventListener('wheel', e => {
+      const absX = Math.abs(e.deltaX);
+      const absY = Math.abs(e.deltaY);
+      // Respond to horizontal trackpad swipe, or Shift + vertical mouse wheel
+      const horizDelta = absX > absY ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!horizDelta || Math.abs(horizDelta) < 2) return;
+      e.preventDefault();
+
+      const now = Date.now();
+      wheelAccum += horizDelta;
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 160);
+
+      const threshold = 42;
+      if (Math.abs(wheelAccum) >= threshold && now - lastStepAt > 150) {
+        const dir = wheelAccum > 0 ? 1 : -1;
+        state.fanIndex = (state.fanIndex + dir + n) % n;
+        wheelAccum = 0;
+        lastStepAt = now;
+        updateFanPositionsInPlace(n);
+      }
+    }, { passive: false });
   }
 
   function renderFilterDock(basePool, showPills = true) {
@@ -642,6 +814,7 @@
     }
 
     bindDynamicInputs();
+    bindFanGestures();
   }
 
   function jumpToItemCard(targetId) {
@@ -673,6 +846,16 @@
       }
     } else if (e.key === 'Escape' && !$('lightbox').hidden) {
       $('lightbox').hidden = true;
+    } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+      const stage = $('fan-stage');
+      if (stage) {
+        const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
+        const n = report?.pushedItems?.length || 0;
+        if (n > 1) {
+          state.fanIndex = (state.fanIndex + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+          updateFanPositionsInPlace(n);
+        }
+      }
     }
   });
 
@@ -704,6 +887,10 @@
     // 3D Fan card click: if side card, rotate smoothly into center; if center card, scroll to full detail!
     const fanCard = e.target.closest('.fan-card');
     if (fanCard) {
+      const stage = $('fan-stage');
+      if (stage && Number(stage.dataset.suppressClickUntil || 0) > Date.now()) {
+        return;
+      }
       const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
       const n = report.pushedItems.length;
       const idx = Number(fanCard.dataset.fanIdx);

@@ -354,6 +354,14 @@ mark { background: rgba(239, 90, 0, 0.35); color: #fff; padding: 0 4px; border-r
   justify-content: center;
   perspective: 1300px;
   transform-style: preserve-3d;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.fan-stage.is-dragging {
+  cursor: grabbing;
+}
+.fan-stage.is-dragging .fan-card {
+  transition: none !important;
 }
 
 .fan-card {
@@ -389,6 +397,9 @@ mark { background: rgba(239, 90, 0, 0.35); color: #fff; padding: 0 4px; border-r
   object-position: top;
   opacity: 0.58;
   transition: transform .6s ease;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 .fan-card:hover .fan-card-shot { transform: scale(1.04); }
 
