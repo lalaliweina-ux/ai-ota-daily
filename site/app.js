@@ -17,13 +17,13 @@
   const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   const DAILY_MAX_PUSH = 10;
 
-  // Atmospheric gradient palettes for the 3D showcase fan cards
+  // Atmospheric #2C61FE cobalt & indigo gradient palettes for the 3D showcase fan cards
   const FAN_PALETTES = [
-    ['linear-gradient(155deg, #432338 0%, #17121e 100%)', 'rgba(239, 90, 0, 0.45)'],
-    ['linear-gradient(155deg, #271f47 0%, #12121d 100%)', 'rgba(192, 132, 252, 0.42)'],
-    ['linear-gradient(155deg, #162f42 0%, #10131c 100%)', 'rgba(56, 189, 248, 0.4)'],
-    ['linear-gradient(155deg, #3c261c 0%, #141117 100%)', 'rgba(251, 146, 60, 0.42)'],
-    ['linear-gradient(155deg, #1d352e 0%, #101318 100%)', 'rgba(52, 211, 153, 0.36)']
+    ['linear-gradient(155deg, #162a66 0%, #0b1020 100%)', 'rgba(44, 97, 254, 0.52)'],
+    ['linear-gradient(155deg, #1e2356 0%, #0c0f1d 100%)', 'rgba(99, 102, 241, 0.45)'],
+    ['linear-gradient(155deg, #123055 0%, #0a111e 100%)', 'rgba(56, 189, 248, 0.42)'],
+    ['linear-gradient(155deg, #1a285c 0%, #0b0e1b 100%)', 'rgba(44, 97, 254, 0.44)'],
+    ['linear-gradient(155deg, #15344d 0%, #0b111c 100%)', 'rgba(59, 130, 246, 0.42)']
   ];
 
   const AIRLINE_SUBJECT_RE = /(南方航空|南航|东方航空|东航|国际航空|国航|海南航空|海航|深圳航空|深航|厦门航空|厦航|四川航空|川航|春秋航空|吉祥航空|首都航空|联合航空|美联航|西南航空|达美航空|美国航空|英国航空|汉莎|法航|荷航|瑞安航空|阿联酋航空|新加坡航空|国泰航空|全日空|日航|easyJet|Ryanair|United Airlines|Southwest Airlines|Delta|燃油附加费|国铁集团|铁路电子发票)/i;
