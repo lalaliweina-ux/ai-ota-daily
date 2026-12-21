@@ -868,19 +868,6 @@
   });
 
   document.addEventListener('click', e => {
-    if (e.target.closest('#focus-search-btn')) {
-      const inp = $('hero-search-input') || $('dock-search-input');
-      if (inp) {
-        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => inp.focus(), 180);
-      } else {
-        state.view = 'today';
-        renderView();
-        setTimeout(() => $('hero-search-input')?.focus(), 60);
-      }
-      return;
-    }
-
     if (e.target.closest('#brand-home')) {
       e.preventDefault();
       state.view = 'today';
