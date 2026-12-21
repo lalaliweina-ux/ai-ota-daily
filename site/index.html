@@ -3,54 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI 前沿新功能与全球 OTA 竞品动态日报：每日精选最具代表性的高热 AI 首发与 OTA 产品新动向。">
-  <title>AI 与 OTA 竞品动态日报</title>
-  <link rel="stylesheet" href="style.css?v=20261221024613">
+  <meta name="description" content="AI 前沿新功能与全球 OTA 竞品动态日报：每日严选最具代表性的高热 AI 首发与 OTA 产品新动向。">
+  <title>AI · OTA 竞品雷达 — Daily Frontier Curation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261221032438">
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-inner">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true">✦</span>
-        <div class="brand-text">
-          <h1 id="brand-title">AI 与 OTA 竞品动态日报</h1>
-          <span class="brand-sub">DAILY TOP CURATION · AI &amp; OTA PRODUCT RADAR</span>
-        </div>
-      </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
 
-      <nav class="tabs" aria-label="视图切换">
-        <button type="button" data-tab="today">今日推送</button>
-        <button type="button" data-tab="ai"><span class="tab-spark">✦</span>AI 内容 <em id="tab-ai-count"></em></button>
-        <button type="button" data-tab="ota"><span class="tab-feat">🎯</span>OTA 竞品动态 <em id="tab-ota-count"></em></button>
-        <button type="button" data-tab="past">往期 <em id="tab-past-count"></em></button>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" id="brand-home" aria-label="回到顶部">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 5.5L11.5 3V18.5L3 21V5.5Z" fill="currentColor"/>
+          <path d="M13.5 6.5L21 4.2V19.5L13.5 17.2V6.5Z" fill="currentColor" fill-opacity="0.72"/>
+          <circle cx="19.5" cy="4.5" r="2" fill="#EF5A00"/>
+        </svg>
+        <span class="brand-name">AI · OTA 雷达</span>
+        <span class="brand-tag">RADAR</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <button type="button" data-tab="today" class="on">今日推送</button>
+        <button type="button" data-tab="ai">AI 内容 <em id="tab-ai-count"></em></button>
+        <button type="button" data-tab="ota">OTA 竞品 <em id="tab-ota-count"></em></button>
+        <button type="button" data-tab="past">往期归档 <em id="tab-past-count"></em></button>
         <button type="button" data-tab="rules">信源与 Skill</button>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-btn" id="focus-search-btn" title="搜索 (⌘K)">
+          <span>⌕ 搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button type="button" class="cta-orange" data-tab="rules">SKILL 控源</button>
+      </div>
     </div>
   </header>
 
-  <div class="toolbar" id="sticky-toolbar">
-    <div class="wrap toolbar-inner">
-      <div class="toolbar-row">
-        <div class="mod-pills" id="module-pills" role="group" aria-label="分类"></div>
-        <label class="only-shot-toggle">
-          <input type="checkbox" id="only-shots" />
-          <span>有实测图</span>
-        </label>
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="search" type="search" list="companies" placeholder="搜 ChatGPT、Gemini、可灵、飞猪、同程…" aria-label="搜索">
-          <button type="button" id="search-clear" class="search-clear" hidden aria-label="清空">✕</button>
-          <datalist id="companies"></datalist>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <main class="wrap main-stage" id="view">
+  <div id="top"></div>
+  <main id="view" class="page-root">
     <p class="empty">加载中…</p>
   </main>
 
-  <footer class="wrap foot" id="foot"></footer>
+  <footer class="site-footer">
+    <div class="wrap foot-inner" id="foot"></div>
+  </footer>
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="大图预览">
     <div class="lightbox-backdrop" data-close-lb></div>
@@ -61,7 +61,8 @@
     </figure>
   </div>
 
-  <script src="data.js?v=20261221024613"></script>
-  <script src="app.js?v=20261221024613"></script>
+  <datalist id="companies"></datalist>
+  <script src="data.js?v=20261221032438"></script>
+  <script src="app.js?v=20261221032438"></script>
 </body>
 </html>

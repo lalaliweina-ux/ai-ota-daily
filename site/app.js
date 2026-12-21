@@ -3,9 +3,7 @@
   const D = window.DAILY_DATA;
   const $ = id => document.getElementById(id);
   const view = $('view');
-  const searchInput = $('search');
-  const searchClear = $('search-clear');
-  const cbShots = $('only-shots');
+  const headerEl = $('site-header');
 
   const UNIFIED_CATS = [
     ['all', '全部'],
@@ -19,6 +17,15 @@
   const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   const DAILY_MAX_PUSH = 10;
 
+  // Atmospheric gradient palettes for the 3D showcase fan cards
+  const FAN_PALETTES = [
+    ['linear-gradient(155deg, #432338 0%, #17121e 100%)', 'rgba(239, 90, 0, 0.45)'],
+    ['linear-gradient(155deg, #271f47 0%, #12121d 100%)', 'rgba(192, 132, 252, 0.42)'],
+    ['linear-gradient(155deg, #162f42 0%, #10131c 100%)', 'rgba(56, 189, 248, 0.4)'],
+    ['linear-gradient(155deg, #3c261c 0%, #141117 100%)', 'rgba(251, 146, 60, 0.42)'],
+    ['linear-gradient(155deg, #1d352e 0%, #101318 100%)', 'rgba(52, 211, 153, 0.36)']
+  ];
+
   const AIRLINE_SUBJECT_RE = /(南方航空|南航|东方航空|东航|国际航空|国航|海南航空|海航|深圳航空|深航|厦门航空|厦航|四川航空|川航|春秋航空|吉祥航空|首都航空|联合航空|美联航|西南航空|达美航空|美国航空|英国航空|汉莎|法航|荷航|瑞安航空|阿联酋航空|新加坡航空|国泰航空|全日空|日航|easyJet|Ryanair|United Airlines|Southwest Airlines|Delta|燃油附加费|国铁集团|铁路电子发票)/i;
 
   const S_DOMAINS = ['blog.google', 'gemini.google', 'googleblog.com', 'openai.com', 'claude.com', 'anthropic.com', 'cursor.com', 'figma.com', 'agoda.com', 'traveloka.com', 'qunar.com', 'ly.com', 'expedia.com', 'expediagroup.com', 'klook.com', 'skyscanner.', 'about.fb.com', 'booking.com'];
@@ -29,8 +36,20 @@
     return;
   }
 
-  const OVERVIEW_COLLAPSED_KEY = 'ai_ota_daily_ov_collapsed';
   const platforms = Object.fromEntries(D.platforms.map(p => [p.id, p]));
+
+  window.addEventListener('scroll', () => {
+    headerEl.classList.toggle('scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  // Interactive cursor spotlight on Bento cards
+  document.addEventListener('mousemove', e => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, { passive: true });
 
   function unifiedCatOf(item) {
     if (item.module === 'ai') return 'ai';
@@ -61,7 +80,6 @@
     return { label: '权威报道', cls: '' };
   }
 
-  // Pick up to 10 most representative items per daily issue (never pad if fewer than 10!)
   function pickRepresentativePush(items, featuredIds) {
     const featSet = new Map((featuredIds || []).map((id, idx) => [id, idx]));
     const ordered = [...items].sort((a, b) => {
@@ -88,11 +106,7 @@
         srcBadge: classifySourceBadge(it)
       }));
     const pushed = pickRepresentativePush(kept, r.featured);
-    return {
-      ...r,
-      items: kept,
-      pushedItems: pushed
-    };
+    return { ...r, items: kept, pushedItems: pushed };
   }).filter(r => r.pushedItems.length > 0);
 
   const dates = cleanedReports.map(r => r.date);
@@ -111,10 +125,9 @@
     cat: 'all',
     q: '',
     onlyShots: false,
-    ovCollapsed: localStorage.getItem(OVERVIEW_COLLAPSED_KEY) === '1'
+    fanIndex: 0
   };
 
-  // Support hash deep links (#d=YYYY-MM-DD&i=item-id)
   if (location.hash.length > 1) {
     const hp = new URLSearchParams(location.hash.slice(1));
     const hd = hp.get('d');
@@ -181,67 +194,118 @@
     );
   }
 
-  function renderToolbar(basePool, visible = true) {
-    $('sticky-toolbar').hidden = !visible;
-    if (!visible) return;
-    cbShots.checked = state.onlyShots;
-
-    const catPool = basePool.filter(i => !state.onlyShots || imagesOf(i).length);
-    const pills = $('module-pills');
-    if (state.view === 'ai' || state.view === 'ota') {
-      pills.innerHTML = '';
-    } else {
-      pills.innerHTML = UNIFIED_CATS.map(([key, label]) => {
-        const cnt = key === 'all' ? catPool.length : catPool.filter(i => i.uCat === key).length;
-        return `<button type="button" class="mod-pill ${state.cat === key ? 'on' : ''}" data-cat="${key}">${label}<em>${cnt}</em></button>`;
-      }).join('');
-    }
+  // Compute circular signed distance in [-floor(n/2), +floor(n/2)] for 3D Fan Stage
+  function circularOffset(idx, center, n) {
+    if (n <= 1) return 0;
+    let diff = idx - center;
+    const half = n / 2;
+    while (diff > half) diff -= n;
+    while (diff < -half) diff += n;
+    return diff;
   }
 
-  function renderSiteOverviewHero() {
-    if (state.ovCollapsed) {
-      return `<div class="overview-collapsed-bar">
-        <span><strong>全站概览：</strong>AI 内容（${totalAiCount} 条） · OTA 竞品动态（${totalOtaCount} 条） · 每日精选代表性动态推送</span>
-        <button type="button" class="overview-toggle-btn" id="toggle-ov">展开概览 ▾</button>
-      </div>`;
-    }
-    return `<section class="overview-hero" aria-label="全站内容概览">
-      <div class="overview-top">
-        <div>
-          <h2>AI 前沿新功能 &amp; 全球 OTA 竞品动态</h2>
-          <p>每日严选最具代表性的高热 AI 首发与 OTA 产品新动向（上限 10 条 · 宁缺毋滥）</p>
+  function renderFanStage(pushed) {
+    const n = pushed.length;
+    if (!n) return '';
+    const center = ((state.fanIndex % n) + n) % n;
+
+    const cardsHtml = pushed.map((it, idx) => {
+      const off = circularOffset(idx, center, n);
+      let pos = 'hidden';
+      if (off === 0) pos = '0';
+      else if (off === -1) pos = '-1';
+      else if (off === 1) pos = '1';
+      else if (off === -2 && n >= 5) pos = '-2';
+      else if (off === 2 && n >= 5) pos = '2';
+
+      const [bg, aura] = FAN_PALETTES[idx % FAN_PALETTES.length];
+      const shot = imagesOf(it)[0];
+
+      return `<article class="fan-card" data-pos="${pos}" data-fan-idx="${idx}" data-fan-id="${esc(it.id)}" style="--fan-bg:${bg};--aura:${aura}">
+        ${shot ? `<img class="fan-card-shot" src="${esc(shot.src)}" alt="${esc(it.title)}" loading="lazy" />` : ''}
+        <div class="fan-card-aura"></div>
+        <div class="fan-card-glyph">${esc(it.pushRank)}</div>
+        <div class="fan-card-top">
+          <div class="fan-meta">
+            <span class="fan-rank">NO.${esc(it.pushRank)}</span>
+            <span class="fan-cat ${it.uCat}">${it.uCat === 'ai' ? '✦ AI 前沿' : '🎯 OTA 竞品'}</span>
+          </div>
+          <div class="fan-who">${esc(who(it))}</div>
+          <h3>${esc(sanitizeText(it.title))}</h3>
         </div>
-        <button type="button" class="overview-toggle-btn" id="toggle-ov">收起 ▴</button>
+        <div class="fan-card-bottom">
+          <p class="fan-sum">${esc(sanitizeText(it.summary))}</p>
+          <span class="fan-open-pill">查看解读 ↓</span>
+        </div>
+      </article>`;
+    }).join('');
+
+    const dotsHtml = pushed.map((_, idx) =>
+      `<button type="button" class="fan-dot ${idx === center ? 'on' : ''}" data-fan-dot="${idx}" aria-label="第 ${idx + 1} 条"></button>`
+    ).join('');
+
+    return `<div class="fan-stage-wrap">
+      <div class="fan-stage" id="fan-stage">${cardsHtml}</div>
+      ${n > 1 ? `<div class="fan-controls">
+        <button type="button" class="fan-nav-btn" data-fan-step="-1" aria-label="上一条">←</button>
+        <div class="fan-dots">${dotsHtml}</div>
+        <button type="button" class="fan-nav-btn" data-fan-step="1" aria-label="下一条">→</button>
+      </div>` : ''}
+    </div>`;
+  }
+
+  function updateFanPositionsInPlace(n) {
+    const stage = $('fan-stage');
+    if (!stage || !n) return;
+    const center = ((state.fanIndex % n) + n) % n;
+    stage.querySelectorAll('.fan-card').forEach(el => {
+      const idx = Number(el.dataset.fanIdx);
+      const off = circularOffset(idx, center, n);
+      let pos = 'hidden';
+      if (off === 0) pos = '0';
+      else if (off === -1) pos = '-1';
+      else if (off === 1) pos = '1';
+      else if (off === -2 && n >= 5) pos = '-2';
+      else if (off === 2 && n >= 5) pos = '2';
+      el.setAttribute('data-pos', pos);
+    });
+    document.querySelectorAll('.fan-dot').forEach(dot => {
+      dot.classList.toggle('on', Number(dot.dataset.fanDot) === center);
+    });
+  }
+
+  function renderFilterDock(basePool, showPills = true) {
+    const catPool = basePool.filter(i => !state.onlyShots || imagesOf(i).length);
+    const pillsHtml = showPills ? UNIFIED_CATS.map(([key, label]) => {
+      const cnt = key === 'all' ? catPool.length : catPool.filter(i => i.uCat === key).length;
+      return `<button type="button" class="mod-pill ${state.cat === key ? 'on' : ''}" data-cat="${key}">${label}<em>${cnt}</em></button>`;
+    }).join('') : `<span style="font-size:12.5px;color:var(--muted);padding-left:4px">共 ${catPool.length} 条记录</span>`;
+
+    return `<div class="filter-dock">
+      <div class="dock-pills">${pillsHtml}</div>
+      <div class="dock-right">
+        <label class="only-shot-toggle">
+          <input type="checkbox" id="only-shots-cb" ${state.onlyShots ? 'checked' : ''} />
+          <span>仅看实拍图</span>
+        </label>
+        <div class="dock-search">
+          <input type="search" id="dock-search-input" list="companies" value="${esc(state.q)}" placeholder="快速过滤品牌或关键词…" aria-label="过滤" />
+        </div>
       </div>
-      <div class="overview-cards">
-        <button type="button" class="ov-card" data-tab="ai">
-          <span class="ov-kicker"><span>✦ AI 内容 · ${totalAiCount} 条</span><span>→</span></span>
-          <h3>高热 AI 新功能首发</h3>
-          <p>ChatGPT · Gemini · 可灵 · Figma · Cursor · 豆包</p>
-        </button>
-        <button type="button" class="ov-card" data-tab="ota">
-          <span class="ov-kicker"><span>🎯 OTA 竞品动态 · ${totalOtaCount} 条</span><span>→</span></span>
-          <h3>全球 OTA 产品新动向</h3>
-          <p>飞猪 · 同程 · 去哪儿 · Skyscanner · Booking · Agoda</p>
-        </button>
-        <button type="button" class="ov-card" data-tab="rules">
-          <span class="ov-kicker"><span>🏛 信源与 Skill 控制</span><span>→</span></span>
-          <h3>官方号 · 头部公众号 · 小红书</h3>
-          <p>Skill 定向控源过滤 · 剔除航司与水文</p>
-        </button>
-      </div>
-    </section>`;
+    </div>`;
   }
 
   function renderCard(item, showReportDate, showRank) {
-    const p = platforms[item.platform] || { color: '#64748b' };
+    const p = platforms[item.platform] || { color: '#94a3b8' };
     const imgs = imagesOf(item);
+    const hasShot = imgs.length > 0;
 
-    const gallery = imgs.length
+    const gallery = hasShot
       ? `<div class="card-gallery">${imgs.map(img => `
           <div class="shot-thumb" data-lb-src="${esc(img.src)}" data-lb-cap="${esc(img.caption || item.title)}">
+            <div class="shot-window-bar"><i></i><i></i><i></i><span>LIVE CAPTURE</span></div>
             <img src="${esc(img.src)}" alt="${esc(item.title)}" loading="lazy" />
-            <div class="shot-cap"><span>${esc(img.caption || '真实界面截图')}</span><b>放大 ↗</b></div>
+            <div class="shot-cap"><span>${esc(img.caption || '真实界面实拍')}</span><b>ZOOM ↗</b></div>
           </div>
         `).join('')}</div>`
       : '';
@@ -250,44 +314,45 @@
       `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a>`
     ).join('');
 
-    return `<article class="card" id="item-${esc(item.id)}">
-      <div class="card-head">
-        ${showRank && item.pushRank ? `<span class="card-rank">${esc(item.pushRank)}</span>` : ''}
-        <span class="pf"><i style="--c:${esc(p.color)}"></i>${highlightText(who(item))}</span>
-        <span class="tag ${item.uCat === 'ai' ? 'mod-ai' : 'mod-feat'}">${esc(CAT_LABELS[item.uCat])}</span>
-        <span class="tag ${item.srcBadge.cls}">${esc(item.srcBadge.label)}</span>
-        <span class="date">${esc(item.date || '')}${showReportDate ? ` · ${esc(item.reportDate)}` : ''}</span>
-      </div>
-      <h3>${highlightText(item.title)}</h3>
-      <p class="sum">${highlightText(item.summary)}</p>
-      ${gallery}
-      <div class="insight-callout">
-        <strong>💡 启示：</strong>${highlightText(item.insight)}
-      </div>
-      <div class="card-actions-bar">
-        <details>
-          <summary>细节与来源</summary>
-          <div class="body">
-            <p>${highlightText(item.detail)}</p>
-            <div class="card-foot-bar">
+    return `<article class="card${hasShot ? ' has-shot' : ''}" id="item-${esc(item.id)}">
+      <div class="card-main">
+        <div class="card-head">
+          ${showRank && item.pushRank ? `<span class="card-rank">${esc(item.pushRank)}</span>` : ''}
+          <span class="pf"><i style="--c:${esc(p.color)}"></i>${highlightText(who(item))}</span>
+          <span class="tag ${item.uCat === 'ai' ? 'mod-ai' : 'mod-feat'}">${esc(CAT_LABELS[item.uCat])}</span>
+          <span class="tag ${item.srcBadge.cls}">${esc(item.srcBadge.label)}</span>
+          <span class="date">${esc(item.date || '')}${showReportDate ? ` · ${esc(item.reportDate)}` : ''}</span>
+        </div>
+        <h3>${highlightText(item.title)}</h3>
+        <p class="sum">${highlightText(item.summary)}</p>
+        <div class="insight-callout">
+          <strong>INSIGHT //</strong>${highlightText(item.insight)}
+        </div>
+        <div class="card-actions-bar">
+          <details>
+            <summary>展开背景细节与一手信源</summary>
+            <div class="body">
+              <p>${highlightText(item.detail)}</p>
               <div class="src-inline">${sources}</div>
             </div>
-          </div>
-        </details>
+          </details>
+        </div>
       </div>
+      ${gallery}
     </article>`;
   }
 
   function renderGroups(items, showReportDate, showRank = false) {
     if (!items.length) {
-      return `<div class="empty">没有匹配内容 <button type="button" class="clear-pill" id="reset-all-filters">重置</button></div>`;
+      return `<div class="empty">当前筛选条件下暂无匹配动态 <button type="button" class="clear-pill" id="reset-all-filters">重置筛选</button></div>`;
     }
     return ['ai', 'ota'].map(cat => {
       const list = items.filter(i => i.uCat === cat);
       if (!list.length) return '';
       return `<section class="group">
         <div class="group-header">
-          <h2>${esc(CAT_LABELS[cat])}</h2>
+          <h2>${cat === 'ai' ? '✦ AI 前沿新功能' : '🎯 OTA 竞品新动态'}</h2>
+          <div class="group-line"></div>
           <span class="group-count">${list.length}</span>
         </div>
         <div class="cards">${sortItems(list).map(i => renderCard(i, showReportDate, showRank)).join('')}</div>
@@ -297,14 +362,13 @@
 
   function renderIssueView(report) {
     const pushed = report.pushedItems;
-    renderToolbar(pushed, true);
     const filtered = pushed.filter(matchesFilters);
     const aiCnt = pushed.filter(i => i.uCat === 'ai').length;
     const otaCnt = pushed.length - aiCnt;
 
     const optionsHtml = dates.map(dt => {
       const cnt = cleanedReports.find(r => r.date === dt).pushedItems.length;
-      return `<option value="${esc(dt)}" ${dt === report.date ? 'selected' : ''}>${esc(dt)}（${weekday(dt)} · 精选 ${cnt} 条）</option>`;
+      return `<option value="${esc(dt)}" ${dt === report.date ? 'selected' : ''}>${esc(dt)} · ${weekday(dt)} (${cnt}条)</option>`;
     }).join('');
 
     const pushListHtml = pushed.map(it => `
@@ -312,77 +376,148 @@
         <button type="button" class="push-index-item" data-jump-id="${esc(it.id)}" title="${esc(it.title)}">
           <span class="push-num ${it.uCat}">${esc(it.pushRank)}</span>
           <span class="push-ttl">${esc(sanitizeText(it.title))}</span>
+          <span class="push-arrow">↘</span>
         </button>
       </li>
     `).join('');
 
-    return `${renderSiteOverviewHero()}
-      <section class="issue-bar" aria-label="当期代表性推送速览">
-        <div class="issue-bar-top">
-          <div class="issue-title-row">
-            <h2>${esc(report.date)}</h2>
-            <span class="issue-push-badge">当期精选推送 ${pushed.length} 条</span>
-            <select class="issue-picker" id="issue-date-picker" aria-label="切换期次">${optionsHtml}</select>
+    return `
+      <section class="giga-hero-stage">
+        <div class="wrap">
+          <div class="hero-split">
+            <div>
+              <div class="hero-pill">
+                <span class="pulse-dot"></span>
+                <span><strong>${esc(report.date)}</strong> 当期精选 ${pushed.length} 条推送</span>
+                <em>AI ${aiCnt} · OTA ${otaCnt}</em>
+              </div>
+              <h1 class="hero-title">
+                <span>AI 前沿首发 &amp;</span>
+                全球 OTA 竞品雷达
+              </h1>
+            </div>
+            <div class="hero-right">
+              <p class="hero-desc">
+                每日严选最具代表性的高热 AI 新功能与国内外核心 OTA 产品动向。上限 10 条、宁缺毋滥，由专属 Skill 锁定官方号、头部公众号白名单与小红书实测。
+              </p>
+              <div class="giga-bar-shell">
+                <span class="giga-bar-icon">⌕</span>
+                <input id="hero-search-input" class="giga-bar-input" type="search" list="companies" value="${esc(state.q)}" placeholder="搜 ChatGPT、Gemini、可灵、飞猪、同程…" aria-label="全站搜索" />
+                ${state.q ? `<button type="button" class="giga-bar-clear" id="clear-search-btn" aria-label="清空">✕</button>` : ''}
+                <select class="giga-white-pill-select" id="issue-date-picker" aria-label="切换期次">${optionsHtml}</select>
+              </div>
+            </div>
           </div>
-          <div class="mini-stats">
-            <span style="color:var(--ai)">✦ AI 内容 ${aiCnt}</span>
-            <span style="color:var(--feat)">🎯 OTA 竞品动态 ${otaCnt}</span>
+
+          ${renderFanStage(pushed)}
+
+          <div class="eco-ticker" aria-hidden="true">
+            <span>OPENAI</span>
+            <span>GOOGLE GEMINI</span>
+            <span>FIGMA AI</span>
+            <span>KLING 可灵</span>
+            <span>CURSOR</span>
+            <span>FLIGGY 飞猪</span>
+            <span>TONGCHENG 同程</span>
+            <span>QUNAR 去哪儿</span>
+            <span>SKYSCANNER</span>
+            <span>BOOKING</span>
+            <span>AGODA</span>
           </div>
         </div>
-        <ul class="push-index-grid">${pushListHtml}</ul>
       </section>
-      ${renderGroups(filtered, false, true)}`;
+
+      <div class="wrap content-stage">
+        <section class="issue-matrix" aria-label="当期代表性推送速览">
+          <div class="matrix-head">
+            <div class="matrix-title-group">
+              <span class="matrix-label">DAILY PUSH // TOP ${pushed.length}</span>
+              <h2 class="matrix-date">${esc(report.date)}</h2>
+              <span class="matrix-sub">点击任意条目直达下方解读卡片（不够 10 条不硬凑）</span>
+            </div>
+            <div class="matrix-stats">
+              <span class="m-stat ai">✦ AI 内容 ${aiCnt}</span>
+              <span class="m-stat ota">🎯 OTA 竞品 ${otaCnt}</span>
+            </div>
+          </div>
+          <ul class="push-index-grid">${pushListHtml}</ul>
+        </section>
+
+        ${renderFilterDock(pushed, true)}
+        ${renderGroups(filtered, false, true)}
+      </div>`;
+  }
+
+  function renderSubpageShell(kicker, title, desc, bodyHtml) {
+    return `
+      <section class="subpage-hero">
+        <div class="wrap subpage-hero-row">
+          <div>
+            <div class="subpage-kicker">${kicker}</div>
+            <h2>${title}</h2>
+            <p>${desc}</p>
+          </div>
+        </div>
+      </section>
+      <div class="wrap content-stage">${bodyHtml}</div>`;
   }
 
   function renderAiView() {
     const pool = allItems.filter(i => i.uCat === 'ai');
-    renderToolbar(pool, true);
-    return renderGroups(pool.filter(matchesFilters), true, false);
+    return renderSubpageShell(
+      'AI FRONTIER ARCHIVE',
+      `✦ AI 前沿新功能库（${pool.length} 条）`,
+      '聚合高热度大模型首发、设计与多模态工具更新及出行智能体演进',
+      `${renderFilterDock(pool, false)}${renderGroups(pool.filter(matchesFilters), true, false)}`
+    );
   }
 
   function renderOtaView() {
     const pool = allItems.filter(i => i.uCat === 'ota');
-    renderToolbar(pool, true);
-    return renderGroups(pool.filter(matchesFilters), true, false);
+    return renderSubpageShell(
+      'GLOBAL OTA PRODUCT RADAR',
+      `🎯 全球 OTA 竞品动态库（${pool.length} 条）`,
+      '统一追踪国内外核心 OTA 平台新上线产品功能、交互改版与用户权益机制',
+      `${renderFilterDock(pool, false)}${renderGroups(pool.filter(matchesFilters), true, false)}`
+    );
   }
 
   function renderPastView() {
-    renderToolbar(allItems, false);
-    return `<div class="issues">${cleanedReports.map((r, idx) => {
+    const listHtml = `<div class="issues">${cleanedReports.map((r, idx) => {
       const pushed = r.pushedItems;
       const aiCnt = pushed.filter(i => i.uCat === 'ai').length;
       const otaCnt = pushed.length - aiCnt;
       return `<button type="button" class="issue" data-issue="${esc(r.date)}">
-        <span class="issue-date">${esc(r.date)}<small>${weekday(r.date)}${idx === 0 ? ' · 最新' : ''}</small></span>
+        <span class="issue-date">${esc(r.date)}<small>${weekday(r.date)}${idx === 0 ? ' · 最新一期' : ''}</small></span>
         <div>
           <div class="issue-main">${esc(sanitizeText(pushed[0]?.title || ''))}</div>
           <div class="issue-submods">
             ${aiCnt ? `<span class="tag mod-ai">AI 内容 ${aiCnt}</span>` : ''}
-            ${otaCnt ? `<span class="tag mod-feat">OTA 竞品动态 ${otaCnt}</span>` : ''}
+            ${otaCnt ? `<span class="tag mod-feat">OTA 竞品 ${otaCnt}</span>` : ''}
           </div>
         </div>
-        <span class="issue-count">精选 ${pushed.length} 条</span>
+        <span class="issue-count">精选 ${pushed.length} 条 →</span>
       </button>`;
     }).join('')}</div>`;
+    return renderSubpageShell('ISSUE ARCHIVE', `往期推送归档（共 ${cleanedReports.length} 期）`, '点击任意日期切换查看当期代表性推送与详情解读', listHtml);
   }
 
   function renderRulesView() {
-    renderToolbar(allItems, false);
-    return `<div class="whitelist-grid">
+    const gridHtml = `<div class="whitelist-grid">
       <section class="wl-card full">
         <h3>⚙️ Skill 定向控制机制（ai-ota-daily-curator）</h3>
-        <p>每次刷新严格按统一 Skill 执行，确保信息高信噪比、真实可查、可直接发布</p>
+        <p>每次刷新严格按统一 Skill 执行，确保信息高信噪比、真实可查、可直接对外发布</p>
         <div class="chip-cloud">
-          <span class="wl-chip ai">每日上限 10 条 · 不足不硬凑</span>
+          <span class="wl-chip ai">每日上限 10 条 · 不足绝不硬凑</span>
           <span class="wl-chip ai">AI 高热新功能优先（约占 60%~70%）</span>
           <span class="wl-chip">仅分「AI 内容」与「OTA 竞品动态」两大类</span>
-          <span class="wl-chip wx">仅限四大指定渠道与可靠公众号白名单</span>
+          <span class="wl-chip wx">锁定四大指定渠道与高关注度公众号白名单</span>
           <span class="wl-chip">线上 H5/网页实时截屏 · 拒绝滞后商店海报</span>
         </div>
       </section>
 
       <section class="wl-card">
-        <h3>🏛 各大官方账号（一手首发必查）</h3>
+        <h3>🏛 各大官方账号（S 级一手首发必查）</h3>
         <p>官方公众号 / 微博 / 小红书蓝V / 海外官方 Release Notes</p>
         <div class="chip-cloud">
           <span class="wl-chip ai">OpenAI / ChatGPT</span>
@@ -400,7 +535,7 @@
 
       <section class="wl-card">
         <h3>💬 精选高关注度微信公众号白名单</h3>
-        <p>只收高关注度可靠大号，拒绝低质洗稿小号</p>
+        <p>只收高关注度可靠头部大号，拒绝低质洗稿营销小号</p>
         <div class="chip-cloud">
           <span class="wl-chip wx">环球旅讯</span>
           <span class="wl-chip wx">晚点LatePost</span>
@@ -428,8 +563,8 @@
       </section>
 
       <section class="wl-card">
-        <h3>✕ 明确剔除不收录</h3>
-        <p>保持高信噪比，以下噪音一律过滤</p>
+        <h3>✕ 明确剔除黑名单</h3>
+        <p>保持高信噪比，以下噪音一律过滤不收录</p>
         <div class="chip-cloud">
           <span class="wl-chip ban">航空公司自有动态</span>
           <span class="wl-chip ban">燃油附加费 / 客流大盘水文</span>
@@ -439,24 +574,62 @@
         </div>
       </section>
     </div>`;
+    return renderSubpageShell('CURATION SKILL & TRUSTED SOURCES', '信源白名单与 Skill 过滤规则', '公开透明的采集标准：去哪找、选什么、剔除什么', gridHtml);
   }
 
   function renderSearchView() {
-    renderToolbar(allItems, true);
     const matched = allItems.filter(matchesFilters);
-    return `<div class="filter-banner">
-      <span>“<strong>${esc(state.q)}</strong>” 找到 <strong>${matched.length}</strong> 条</span>
-      <button type="button" class="clear-pill" id="clear-search-btn">清空</button>
-    </div>${renderGroups(matched, true, false)}`;
+    const body = `
+      <div class="filter-banner">
+        <span>全站检索 “<strong>${esc(state.q)}</strong>” 共找到 <strong>${matched.length}</strong> 条结果</span>
+        <button type="button" class="clear-pill" id="clear-search-btn">退出搜索</button>
+      </div>
+      ${renderFilterDock(allItems, true)}
+      ${renderGroups(matched, true, false)}`;
+    return renderSubpageShell('GLOBAL SEARCH', `搜索：${esc(state.q)}`, '跨全量期次检索 AI 前沿动态与 OTA 竞品功能', body);
+  }
+
+  function bindDynamicInputs() {
+    const issuePicker = $('issue-date-picker');
+    if (issuePicker) {
+      issuePicker.addEventListener('change', e => {
+        state.d = e.target.value;
+        state.fanIndex = 0;
+        state.view = state.d === latest ? 'today' : 'issue';
+        renderView();
+      });
+    }
+
+    const cb = $('only-shots-cb');
+    if (cb) {
+      cb.addEventListener('change', () => {
+        state.onlyShots = cb.checked;
+        renderView();
+      });
+    }
+
+    ['hero-search-input', 'dock-search-input'].forEach(id => {
+      const inp = $(id);
+      if (!inp) return;
+      inp.addEventListener('input', e => {
+        const pos = e.target.selectionStart;
+        state.q = e.target.value;
+        renderView();
+        const next = $(id) || $('dock-search-input') || $('hero-search-input');
+        if (next) {
+          next.focus();
+          try { next.setSelectionRange(pos, pos); } catch (_) {}
+        }
+      });
+    });
   }
 
   function renderView() {
-    $('foot').innerHTML = `<span>信源：各大官方号 · 精选高关注微信公众号白名单 · 小红书实测</span><span>AI &amp; OTA Daily Curation · Curated by Skill</span>`;
-    searchClear.hidden = !state.q;
+    $('foot').innerHTML = `<span>TRUSTED SOURCES · 各大官方账号 / 高关注微信公众号白名单 / 小红书实测</span><span>AI &amp; OTA FRONTIER RADAR · CURATED BY SKILL</span>`;
 
     const searching = Boolean(state.q.trim()) && !['ota', 'ai'].includes(state.view);
     const activeTab = searching ? '' : (state.view === 'issue' ? 'today' : state.view);
-    document.querySelectorAll('.tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === activeTab));
+    document.querySelectorAll('.nav-links [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === activeTab));
 
     if (searching) view.innerHTML = renderSearchView();
     else if (state.view === 'ai') view.innerHTML = renderAiView();
@@ -468,42 +641,102 @@
       view.innerHTML = renderIssueView(report);
     }
 
-    const issuePicker = $('issue-date-picker');
-    if (issuePicker) {
-      issuePicker.addEventListener('change', e => {
-        state.d = e.target.value;
-        state.view = state.d === latest ? 'today' : 'issue';
-        renderView();
-      });
+    bindDynamicInputs();
+  }
+
+  function jumpToItemCard(targetId) {
+    if (state.cat !== 'all' || state.onlyShots) {
+      state.cat = 'all';
+      state.onlyShots = false;
+      renderView();
+    }
+    const el = document.getElementById(`item-${targetId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.remove('jump-flash');
+      void el.offsetWidth;
+      el.classList.add('jump-flash');
+      setTimeout(() => el.classList.remove('jump-flash'), 1800);
     }
   }
 
-  cbShots.addEventListener('change', () => { state.onlyShots = cbShots.checked; renderView(); });
+  // Keyboard shortcut Cmd/Ctrl+K for instant search, Left/Right arrows for 3D fan stage
+  window.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const inp = $('hero-search-input') || $('dock-search-input');
+      if (inp) { inp.focus(); inp.select(); }
+      else {
+        state.view = 'today';
+        renderView();
+        setTimeout(() => $('hero-search-input')?.focus(), 30);
+      }
+    } else if (e.key === 'Escape' && !$('lightbox').hidden) {
+      $('lightbox').hidden = true;
+    }
+  });
 
   document.addEventListener('click', e => {
-    if (e.target.id === 'toggle-ov') {
-      state.ovCollapsed = !state.ovCollapsed;
-      try { localStorage.setItem(OVERVIEW_COLLAPSED_KEY, state.ovCollapsed ? '1' : '0'); } catch (_) {}
+    if (e.target.closest('#focus-search-btn')) {
+      const inp = $('hero-search-input') || $('dock-search-input');
+      if (inp) {
+        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => inp.focus(), 180);
+      } else {
+        state.view = 'today';
+        renderView();
+        setTimeout(() => $('hero-search-input')?.focus(), 60);
+      }
+      return;
+    }
+
+    if (e.target.closest('#brand-home')) {
+      e.preventDefault();
+      state.view = 'today';
+      state.d = latest;
+      state.q = '';
+      state.cat = 'all';
       renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // 3D Fan card click: if side card, rotate smoothly into center; if center card, scroll to full detail!
+    const fanCard = e.target.closest('.fan-card');
+    if (fanCard) {
+      const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
+      const n = report.pushedItems.length;
+      const idx = Number(fanCard.dataset.fanIdx);
+      const pos = fanCard.getAttribute('data-pos');
+      if (pos === '0') {
+        jumpToItemCard(fanCard.dataset.fanId);
+      } else {
+        state.fanIndex = idx;
+        updateFanPositionsInPlace(n);
+      }
+      return;
+    }
+
+    const fanStep = e.target.closest('[data-fan-step]');
+    if (fanStep) {
+      const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
+      const n = report.pushedItems.length;
+      state.fanIndex = (state.fanIndex + Number(fanStep.dataset.fanStep) + n) % n;
+      updateFanPositionsInPlace(n);
+      return;
+    }
+
+    const fanDot = e.target.closest('[data-fan-dot]');
+    if (fanDot) {
+      const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
+      state.fanIndex = Number(fanDot.dataset.fanDot);
+      updateFanPositionsInPlace(report.pushedItems.length);
       return;
     }
 
     const jumpBtn = e.target.closest('[data-jump-id]');
     if (jumpBtn) {
-      const targetId = jumpBtn.dataset.jumpId;
-      if (state.cat !== 'all' || state.onlyShots) {
-        state.cat = 'all';
-        state.onlyShots = false;
-        renderView();
-      }
-      const el = document.getElementById(`item-${targetId}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        el.classList.remove('jump-flash');
-        void el.offsetWidth;
-        el.classList.add('jump-flash');
-        setTimeout(() => el.classList.remove('jump-flash'), 1600);
-      }
+      jumpToItemCard(jumpBtn.dataset.jumpId);
       return;
     }
 
@@ -511,7 +744,7 @@
     if (tabBtn) {
       state.view = tabBtn.dataset.tab;
       state.cat = 'all';
-      if (state.view === 'today') state.d = latest;
+      if (state.view === 'today') { state.d = latest; state.fanIndex = 0; }
       renderView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -521,10 +754,17 @@
     if (catBtn) { state.cat = catBtn.dataset.cat; renderView(); return; }
 
     const issueBtn = e.target.closest('[data-issue]');
-    if (issueBtn) { state.d = issueBtn.dataset.issue; state.view = state.d === latest ? 'today' : 'issue'; renderView(); window.scrollTo({ top: 0 }); return; }
+    if (issueBtn) {
+      state.d = issueBtn.dataset.issue;
+      state.fanIndex = 0;
+      state.view = state.d === latest ? 'today' : 'issue';
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
-    if (e.target.id === 'reset-all-filters' || e.target.id === 'clear-search-btn' || e.target.id === 'search-clear') {
-      state.cat = 'all'; state.q = ''; state.onlyShots = false; searchInput.value = '';
+    if (e.target.id === 'reset-all-filters' || e.target.id === 'clear-search-btn') {
+      state.cat = 'all'; state.q = ''; state.onlyShots = false;
       renderView();
       return;
     }
@@ -538,8 +778,6 @@
     }
     if (e.target.closest('[data-close-lb]')) { $('lightbox').hidden = true; }
   });
-
-  searchInput.addEventListener('input', () => { state.q = searchInput.value.trim(); renderView(); });
 
   $('companies').innerHTML = D.platforms
     .filter(p => p.region !== 'industry' && p.id !== '12306')
