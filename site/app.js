@@ -563,8 +563,6 @@
     }));
     const activePool = state.showAllIssueItems ? fullIssueItems : pushed;
     const filtered = activePool.filter(matchesFilters);
-    const aiCnt = pushed.filter(i => i.uCat === 'ai').length;
-    const otaCnt = pushed.length - aiCnt;
     const extraCount = Math.max(0, fullIssueItems.length - pushed.length);
 
     const optionsHtml = dates.map(dt => {
@@ -574,16 +572,6 @@
       const countText = tCnt > pCnt ? `收录${tCnt} · 精选${pCnt}` : `${pCnt}条`;
       return `<option value="${esc(dt)}" ${dt === report.date ? 'selected' : ''}>${esc(dt)} · ${weekday(dt)} (${countText})</option>`;
     }).join('');
-
-    const pushListHtml = pushed.map(it => `
-      <li>
-        <button type="button" class="push-index-item" data-jump-id="${esc(it.id)}" title="${esc(it.title)}">
-          <span class="push-num ${it.uCat}">${esc(it.pushRank)}</span>
-          <span class="push-ttl">${esc(sanitizeText(it.title))}</span>
-          <span class="push-arrow">↘</span>
-        </button>
-      </li>
-    `).join('');
 
     const expandFooterHtml = extraCount > 0
       ? `<div class="issue-more-bar">
@@ -643,21 +631,6 @@
       </section>
 
       <div class="wrap content-stage">
-        <section class="issue-matrix" aria-label="当期代表性推送速览">
-          <div class="matrix-head">
-            <div class="matrix-title-group">
-              <span class="matrix-label">FEATURED · TOP ${pushed.length}</span>
-              <h2 class="matrix-date">${esc(report.date)}</h2>
-              <span class="matrix-sub">当期共收录 ${fullIssueItems.length} 条 · 首页精选 ${pushed.length} 条代表性动态（点击直达解读）</span>
-            </div>
-            <div class="matrix-stats">
-              <span class="m-stat ai">✦ 精选 AI ${aiCnt}</span>
-              <span class="m-stat ota">🎯 精选 OTA ${otaCnt}</span>
-            </div>
-          </div>
-          <ul class="push-index-grid">${pushListHtml}</ul>
-        </section>
-
         ${renderFilterDock(activePool, true, { topCount: pushed.length, totalCount: fullIssueItems.length })}
         ${renderGroups(filtered, false, true)}
         ${expandFooterHtml}
