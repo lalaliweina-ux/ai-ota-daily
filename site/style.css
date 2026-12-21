@@ -559,15 +559,25 @@ mark { background: rgba(44, 97, 254, 0.38); color: #fff; padding: 0 4px; border-
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: rgba(200, 215, 255, 0.36);
   text-transform: uppercase;
 }
-.eco-ticker span:hover { color: rgba(255, 255, 255, 0.85); }
+.eco-ticker a {
+  color: rgba(200, 215, 255, 0.42);
+  text-decoration: none;
+  padding: 3px 6px;
+  border-radius: 6px;
+  transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+.eco-ticker a:hover {
+  color: #ffffff;
+  background: rgba(44, 97, 254, 0.2);
+  transform: translateY(-1px);
+}
 
 /* ==================== MAIN DARK STAGE & PUSH MATRIX ==================== */
 .content-stage {

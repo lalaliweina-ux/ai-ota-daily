@@ -581,19 +581,19 @@
 
           ${renderFanStage(pushed)}
 
-          <div class="eco-ticker" aria-hidden="true">
-            <span>OPENAI</span>
-            <span>GOOGLE GEMINI</span>
-            <span>FIGMA AI</span>
-            <span>KLING 可灵</span>
-            <span>CURSOR</span>
-            <span>FLIGGY 飞猪</span>
-            <span>TONGCHENG 同程</span>
-            <span>QUNAR 去哪儿</span>
-            <span>SKYSCANNER</span>
-            <span>BOOKING</span>
-            <span>AGODA</span>
-          </div>
+          <nav class="eco-ticker" aria-label="核心追踪品牌官网直达">
+            <a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OPENAI</a>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">GOOGLE GEMINI</a>
+            <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">FIGMA AI</a>
+            <a href="https://klingai.com/" target="_blank" rel="noopener noreferrer">KLING 可灵</a>
+            <a href="https://www.cursor.com/" target="_blank" rel="noopener noreferrer">CURSOR</a>
+            <a href="https://www.fliggy.com/" target="_blank" rel="noopener noreferrer">FLIGGY 飞猪</a>
+            <a href="https://www.ly.com/" target="_blank" rel="noopener noreferrer">TONGCHENG 同程</a>
+            <a href="https://www.qunar.com/" target="_blank" rel="noopener noreferrer">QUNAR 去哪儿</a>
+            <a href="https://www.skyscanner.com/" target="_blank" rel="noopener noreferrer">SKYSCANNER</a>
+            <a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">BOOKING</a>
+            <a href="https://www.agoda.com/" target="_blank" rel="noopener noreferrer">AGODA</a>
+          </nav>
         </div>
       </section>
 
