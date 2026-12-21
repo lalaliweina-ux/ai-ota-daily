@@ -131,7 +131,8 @@
     cat: 'all',
     q: '',
     onlyShots: false,
-    fanIndex: 0
+    fanIndex: 0,
+    showAllIssueItems: false
   };
 
   if (location.hash.length > 1) {
@@ -239,7 +240,7 @@
         </div>
         <div class="fan-card-bottom">
           <p class="fan-sum">${esc(sanitizeText(it.summary))}</p>
-          <span class="fan-open-pill">查看解读 ↓</span>
+          <button type="button" class="fan-open-pill" data-open-fan="${esc(it.id)}">查看解读 ↓</button>
         </div>
       </article>`;
     }).join('');
@@ -354,7 +355,9 @@
     if (n <= 1) return;
 
     // 1) Mouse & Touch direct drag-to-slide (real-time 60fps 3D follow + flick inertia)
+    // IMPORTANT: Do NOT call setPointerCapture on pointerdown, otherwise stationary clicks lose e.target (.fan-card / .fan-open-pill)!
     let dragging = false;
+    let activePointerId = null;
     let startX = 0;
     let startY = 0;
     let lastX = 0;
@@ -367,12 +370,12 @@
       if (e.button !== undefined && e.button !== 0) return;
       dragging = true;
       moved = false;
+      activePointerId = e.pointerId;
       startX = lastX = e.clientX;
       startY = e.clientY;
       lastT = performance.now();
       velocity = 0;
       dragFrac = 0;
-      stage.setPointerCapture?.(e.pointerId);
     });
 
     stage.addEventListener('pointermove', e => {
@@ -380,7 +383,7 @@
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
       if (!moved) {
-        if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
         // If user is scrolling vertically on touch screen, yield to page scroll
         if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) {
           dragging = false;
@@ -388,6 +391,7 @@
         }
         moved = true;
         stage.classList.add('is-dragging');
+        try { stage.setPointerCapture?.(activePointerId); } catch (_) {}
       }
       const now = performance.now();
       const dt = Math.max(1, now - lastT);
@@ -412,8 +416,8 @@
     function finishDrag(e) {
       if (!dragging) return;
       dragging = false;
-      try { stage.releasePointerCapture?.(e.pointerId); } catch (_) {}
       if (!moved) return;
+      try { stage.releasePointerCapture?.(e.pointerId); } catch (_) {}
       stage.classList.remove('is-dragging');
       // Combine distance dragged + flick velocity so quick flicks advance cleanly even on short drags
       const projected = dragFrac - velocity * 0.16;
@@ -458,15 +462,21 @@
     }, { passive: false });
   }
 
-  function renderFilterDock(basePool, showPills = true) {
+  function renderFilterDock(basePool, showPills = true, scopeInfo = null) {
     const catPool = basePool.filter(i => !state.onlyShots || imagesOf(i).length);
+    const scopeToggleHtml = scopeInfo && scopeInfo.totalCount > scopeInfo.topCount
+      ? `<div class="scope-switch" role="group" aria-label="展示范围">
+          <button type="button" class="scope-btn ${!state.showAllIssueItems ? 'on' : ''}" data-issue-scope="top">精选 ${scopeInfo.topCount}</button>
+          <button type="button" class="scope-btn ${state.showAllIssueItems ? 'on' : ''}" data-issue-scope="all">当期全量 ${scopeInfo.totalCount}</button>
+        </div>`
+      : '';
     const pillsHtml = showPills ? UNIFIED_CATS.map(([key, label]) => {
       const cnt = key === 'all' ? catPool.length : catPool.filter(i => i.uCat === key).length;
       return `<button type="button" class="mod-pill ${state.cat === key ? 'on' : ''}" data-cat="${key}">${label}<em>${cnt}</em></button>`;
     }).join('') : `<span style="font-size:12.5px;color:var(--muted);padding-left:4px">共 ${catPool.length} 条记录</span>`;
 
     return `<div class="filter-dock">
-      <div class="dock-pills">${pillsHtml}</div>
+      <div class="dock-pills">${scopeToggleHtml}${pillsHtml}</div>
       <div class="dock-right">
         <label class="only-shot-toggle">
           <input type="checkbox" id="only-shots-cb" ${state.onlyShots ? 'checked' : ''} />
@@ -546,13 +556,23 @@
 
   function renderIssueView(report) {
     const pushed = report.pushedItems;
-    const filtered = pushed.filter(matchesFilters);
+    const rankMap = new Map(pushed.map(it => [it.id, it.pushRank]));
+    const fullIssueItems = report.items.map(it => ({
+      ...it,
+      pushRank: rankMap.get(it.id) || ''
+    }));
+    const activePool = state.showAllIssueItems ? fullIssueItems : pushed;
+    const filtered = activePool.filter(matchesFilters);
     const aiCnt = pushed.filter(i => i.uCat === 'ai').length;
     const otaCnt = pushed.length - aiCnt;
+    const extraCount = Math.max(0, fullIssueItems.length - pushed.length);
 
     const optionsHtml = dates.map(dt => {
-      const cnt = cleanedReports.find(r => r.date === dt).pushedItems.length;
-      return `<option value="${esc(dt)}" ${dt === report.date ? 'selected' : ''}>${esc(dt)} · ${weekday(dt)} (${cnt}条)</option>`;
+      const rep = cleanedReports.find(r => r.date === dt);
+      const pCnt = rep.pushedItems.length;
+      const tCnt = rep.items.length;
+      const countText = tCnt > pCnt ? `收录${tCnt} · 精选${pCnt}` : `${pCnt}条`;
+      return `<option value="${esc(dt)}" ${dt === report.date ? 'selected' : ''}>${esc(dt)} · ${weekday(dt)} (${countText})</option>`;
     }).join('');
 
     const pushListHtml = pushed.map(it => `
@@ -564,6 +584,16 @@
         </button>
       </li>
     `).join('');
+
+    const expandFooterHtml = extraCount > 0
+      ? `<div class="issue-more-bar">
+          <button type="button" class="issue-more-btn" data-toggle-issue-all>
+            ${state.showAllIssueItems
+              ? `收起扩展动态 · 仅看首页精选 Top ${pushed.length} ▴`
+              : `展开当期其余 ${extraCount} 条收录动态（当期共收集 ${fullIssueItems.length} 条） ▾`}
+          </button>
+        </div>`
+      : '';
 
     return `
       <section class="giga-hero-stage">
@@ -581,7 +611,7 @@
             </div>
             <div class="hero-right">
               <p class="hero-desc">
-                每日严选最具代表性的高热 AI 新功能与国内外核心 OTA 产品动向。上限 10 条、宁缺毋滥，由专属 Skill 锁定官方号、头部公众号白名单与小红书实测。
+                每日从各大官方号、头部公众号白名单与小红书实测全量收集约 20–25 条高价值动态，首页重点呈现最具代表性的精选 Top 10。
               </p>
               <div class="giga-bar-shell">
                 <div class="giga-search-field">
@@ -616,20 +646,21 @@
         <section class="issue-matrix" aria-label="当期代表性推送速览">
           <div class="matrix-head">
             <div class="matrix-title-group">
-              <span class="matrix-label">DAILY PUSH · TOP ${pushed.length}</span>
+              <span class="matrix-label">FEATURED · TOP ${pushed.length}</span>
               <h2 class="matrix-date">${esc(report.date)}</h2>
-              <span class="matrix-sub">点击任意条目直达下方解读卡片（不够 10 条不硬凑）</span>
+              <span class="matrix-sub">当期共收录 ${fullIssueItems.length} 条 · 首页精选 ${pushed.length} 条代表性动态（点击直达解读）</span>
             </div>
             <div class="matrix-stats">
-              <span class="m-stat ai">✦ AI 内容 ${aiCnt}</span>
-              <span class="m-stat ota">🎯 OTA 竞品 ${otaCnt}</span>
+              <span class="m-stat ai">✦ 精选 AI ${aiCnt}</span>
+              <span class="m-stat ota">🎯 精选 OTA ${otaCnt}</span>
             </div>
           </div>
           <ul class="push-index-grid">${pushListHtml}</ul>
         </section>
 
-        ${renderFilterDock(pushed, true)}
+        ${renderFilterDock(activePool, true, { topCount: pushed.length, totalCount: fullIssueItems.length })}
         ${renderGroups(filtered, false, true)}
+        ${expandFooterHtml}
       </div>`;
   }
 
@@ -670,8 +701,10 @@
   function renderPastView() {
     const listHtml = `<div class="issues">${cleanedReports.map((r, idx) => {
       const pushed = r.pushedItems;
-      const aiCnt = pushed.filter(i => i.uCat === 'ai').length;
-      const otaCnt = pushed.length - aiCnt;
+      const totalCnt = r.items.length;
+      const aiCnt = r.items.filter(i => i.uCat === 'ai').length;
+      const otaCnt = totalCnt - aiCnt;
+      const badgeLabel = totalCnt > pushed.length ? `收录 ${totalCnt} · 精选 ${pushed.length} →` : `精选 ${pushed.length} 条 →`;
       return `<button type="button" class="issue" data-issue="${esc(r.date)}">
         <span class="issue-date">${esc(r.date)}<small>${weekday(r.date)}${idx === 0 ? ' · 最新一期' : ''}</small></span>
         <div>
@@ -681,10 +714,10 @@
             ${otaCnt ? `<span class="tag mod-feat">OTA 竞品 ${otaCnt}</span>` : ''}
           </div>
         </div>
-        <span class="issue-count">精选 ${pushed.length} 条 →</span>
+        <span class="issue-count">${badgeLabel}</span>
       </button>`;
     }).join('')}</div>`;
-    return renderSubpageShell('ISSUE ARCHIVE', `往期推送归档（共 ${cleanedReports.length} 期）`, '点击任意日期切换查看当期代表性推送与详情解读', listHtml);
+    return renderSubpageShell('ISSUE ARCHIVE', `往期推送归档（共 ${cleanedReports.length} 期）`, '点击任意日期查看当期精选 Top 10 与全量收录动态', listHtml);
   }
 
   function renderRulesView() {
@@ -693,8 +726,8 @@
         <h3>⚙️ Skill 定向控制机制（ai-ota-daily-curator）</h3>
         <p>每次刷新严格按统一 Skill 执行，确保信息高信噪比、真实可查、可直接对外发布</p>
         <div class="chip-cloud">
-          <span class="wl-chip ai">每日上限 10 条 · 不足绝不硬凑</span>
-          <span class="wl-chip ai">AI 高热新功能优先（约占 60%~70%）</span>
+          <span class="wl-chip ai">每日收集约 20~25 条 · 首页展示精选 Top 10</span>
+          <span class="wl-chip ai">AI 高热新功能优先（约占 60%~65%）</span>
           <span class="wl-chip">仅分「AI 内容」与「OTA 竞品动态」两大类</span>
           <span class="wl-chip wx">锁定四大指定渠道与高关注度公众号白名单</span>
           <span class="wl-chip">线上 H5/网页实时截屏 · 拒绝滞后商店海报</span>
@@ -780,6 +813,7 @@
       issuePicker.addEventListener('change', e => {
         state.d = e.target.value;
         state.fanIndex = 0;
+        state.showAllIssueItems = false;
         state.view = state.d === latest ? 'today' : 'issue';
         renderView();
       });
@@ -830,14 +864,24 @@
     bindFanGestures();
   }
 
-  function jumpToItemCard(targetId) {
+  function jumpToItemCard(targetId, expandDetail = false) {
+    let needsRender = false;
     if (state.cat !== 'all' || state.onlyShots) {
       state.cat = 'all';
       state.onlyShots = false;
-      renderView();
+      needsRender = true;
     }
+    if (!document.getElementById(`item-${targetId}`) && !state.showAllIssueItems) {
+      state.showAllIssueItems = true;
+      needsRender = true;
+    }
+    if (needsRender) renderView();
     const el = document.getElementById(`item-${targetId}`);
     if (el) {
+      if (expandDetail) {
+        const det = el.querySelector('details');
+        if (det) det.open = true;
+      }
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       el.classList.remove('jump-flash');
       void el.offsetWidth;
@@ -884,6 +928,16 @@
       return;
     }
 
+    const openFanBtn = e.target.closest('[data-open-fan]');
+    if (openFanBtn) {
+      const stage = $('fan-stage');
+      if (stage && Number(stage.dataset.suppressClickUntil || 0) > Date.now()) {
+        return;
+      }
+      jumpToItemCard(openFanBtn.dataset.openFan, true);
+      return;
+    }
+
     // 3D Fan card click: if side card, rotate smoothly into center; if center card, scroll to full detail!
     const fanCard = e.target.closest('.fan-card');
     if (fanCard) {
@@ -896,7 +950,7 @@
       const idx = Number(fanCard.dataset.fanIdx);
       const pos = fanCard.getAttribute('data-pos');
       if (pos === '0') {
-        jumpToItemCard(fanCard.dataset.fanId);
+        jumpToItemCard(fanCard.dataset.fanId, true);
       } else {
         state.fanIndex = idx;
         updateFanPositionsInPlace(n);
@@ -927,11 +981,24 @@
       return;
     }
 
+    const scopeBtn = e.target.closest('[data-issue-scope]');
+    if (scopeBtn) {
+      state.showAllIssueItems = scopeBtn.dataset.issueScope === 'all';
+      renderView();
+      return;
+    }
+
+    if (e.target.closest('[data-toggle-issue-all]')) {
+      state.showAllIssueItems = !state.showAllIssueItems;
+      renderView();
+      return;
+    }
+
     const tabBtn = e.target.closest('[data-tab]');
     if (tabBtn) {
       state.view = tabBtn.dataset.tab;
       state.cat = 'all';
-      if (state.view === 'today') { state.d = latest; state.fanIndex = 0; }
+      if (state.view === 'today') { state.d = latest; state.fanIndex = 0; state.showAllIssueItems = false; }
       renderView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -944,6 +1011,7 @@
     if (issueBtn) {
       state.d = issueBtn.dataset.issue;
       state.fanIndex = 0;
+      state.showAllIssueItems = false;
       state.view = state.d === latest ? 'today' : 'issue';
       renderView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
