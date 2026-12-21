@@ -1,0 +1,37 @@
+site/data.js
+  s_9edbecd11457cf::t_0ccb88bbfe82bc 1
+config.example.json
+  s_9edbecd11457cf::t_f56c4a3b58fa3e 3-7
+skills/ai-ota-daily-curator/SKILL.md
+  s_9edbecd11457cf::t_d96e22fee4e2e9 64,66-69
+data/reports/2026-12-21.json
+  s_9edbecd11457cf::t_7fdd4a0a39581f 7,9-13,16-24,27-36,40,42,44,49-53,55,59,61,63,65,68-72,74,78,80-82,84,87-91,93,97,99,101,103,106-110,112,116,118-120,122,125-128,131-132,136,138-140,142,145-148,151,155,157,159,161,164-167,170,174-175,180-184,186-187,191-192,197-201,203-204,208-209,214-218,220
+RUNBOOK.md
+  s_9edbecd11457cf::t_5909209beefdbc 26-35
+tests/lib.test.cjs
+  s_9edbecd11457cf::t_07ed4125790b76 138-146
+site/index.html
+  s_9edbecd11457cf::t_0ccb88bbfe82bc 14,60-61
+scripts/lib.cjs
+  s_9edbecd11457cf::t_9778afc47c4080 235
+  s_9edbecd11457cf::t_55537aa531081b 193
+  s_9edbecd11457cf::t_c99a03c978d68f 15-20
+  s_9edbecd11457cf::t_6c0f48256bf676 245
+  s_9edbecd11457cf::t_35e2c652c91eda 183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "7de59be8cc1ab5210fee6ea42f6ba9f8be91d821",
+  "prompts": {},
+  "sessions": {
+    "s_9edbecd11457cf": {
+      "agent_id": {
+        "tool": "chengxiaobang",
+        "id": "s_hu4531e4fymr",
+        "model": "kr-claude-opus-5.5"
+      },
+      "human_author": "nana <nana@base.ctripsmartdns.com>"
+    }
+  }
+}
