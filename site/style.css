@@ -988,9 +988,9 @@ mark { background: rgba(239, 90, 0, 0.35); color: #fff; padding: 0 4px; border-r
 .insight-callout strong {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: #ff8c42;
-  margin-right: 6px;
+  margin-right: 8px;
 }
 
 .card-actions-bar {

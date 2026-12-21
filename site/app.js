@@ -496,7 +496,7 @@
         <h3>${highlightText(item.title)}</h3>
         <p class="sum">${highlightText(item.summary)}</p>
         <div class="insight-callout">
-          <strong>INSIGHT //</strong>${highlightText(item.insight)}
+          <strong>INSIGHT</strong>${highlightText(item.insight)}
         </div>
         <div class="card-actions-bar">
           <details>
