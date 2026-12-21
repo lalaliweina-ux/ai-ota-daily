@@ -252,42 +252,49 @@
     </div>`;
   }
 
-  // Continuous 3D interpolation helper so mouse dragging moves the entire 5-card ring smoothly in real time
+  // Continuous 3D interpolation helper (responsive spacing for mobile H5 vs desktop!)
   function applyContinuousFanTransform(el, off, n) {
+    const isMob = window.innerWidth <= 640;
+    const isTab = window.innerWidth > 640 && window.innerWidth <= 960;
+    const step1X = isMob ? 196 : (isTab ? 220 : 295);
+    const step2X = isMob ? 150 : 250;
+    const maxVis = isMob ? 1.85 : (n >= 5 && !isTab ? 2.6 : 1.75);
     const abs = Math.abs(off);
-    const maxVis = n >= 5 ? 2.6 : 1.7;
     if (abs > maxVis) {
       el.style.opacity = '0';
       el.style.pointerEvents = 'none';
       el.style.zIndex = '1';
-      el.style.transform = 'translate3d(0, 40px, -320px) scale(0.7)';
+      el.style.transform = 'translate3d(0, 36px, -300px) scale(0.72)';
       el.style.filter = 'none';
       return;
     }
-    // Piecewise linear interpolation matching our exact CSS slot keyframes (0, ±1, ±2)
     let x, y, z, rotY, sc, op, bl;
     const s = Math.sign(off);
+    const centerScale = isMob ? 1.0 : 1.04;
+    const sideScale = isMob ? 0.88 : 0.93;
+    const sideOp = isMob ? 0.62 : 0.84;
+    const sideRot = isMob ? 18 : 22;
     if (abs <= 1) {
       const t = abs;
-      x = s * (295 * t);
-      y = 16 * t;
-      z = 40 + (-110 * t);
-      rotY = -s * (22 * t);
-      sc = 1.04 - 0.11 * t;
-      op = 1 - 0.16 * t;
-      bl = 0;
+      x = s * (step1X * t);
+      y = (isMob ? 12 : 16) * t;
+      z = (isMob ? 20 : 40) + (-100 * t);
+      rotY = -s * (sideRot * t);
+      sc = centerScale - (centerScale - sideScale) * t;
+      op = 1 - (1 - sideOp) * t;
+      bl = isMob ? 0.4 * t : 0;
     } else if (abs <= 2) {
       const t = abs - 1;
-      x = s * (295 + 250 * t);
-      y = 16 + 18 * t;
-      z = -70 - 120 * t;
-      rotY = -s * (22 + 10 * t);
-      sc = 0.93 - 0.09 * t;
-      op = 0.84 - 0.42 * t;
-      bl = 1.2 * t;
+      x = s * (step1X + step2X * t);
+      y = (isMob ? 12 : 16) + 18 * t;
+      z = (isMob ? -80 : -70) - 120 * t;
+      rotY = -s * (sideRot + 10 * t);
+      sc = sideScale - 0.09 * t;
+      op = sideOp - (isMob ? sideOp : 0.42) * t;
+      bl = (isMob ? 0.4 : 0) + 1.2 * t;
     } else {
       const t = Math.min(1, (abs - 2) / 0.6);
-      x = s * (545 + 140 * t);
+      x = s * (step1X + step2X + 140 * t);
       y = 34 + 12 * t;
       z = -190 - 110 * t;
       rotY = -s * (32 + 6 * t);
@@ -382,8 +389,9 @@
       lastX = e.clientX;
       lastT = now;
 
-      // Drag right (dx > 0) pulls left card (-1) towards center (0), so virtual center shifts by -dx / 250
-      dragFrac = -dx / 250;
+      // Drag right (dx > 0) pulls left card (-1) towards center (0); responsive drag distance on mobile H5
+      const dragUnit = window.innerWidth <= 640 ? 175 : 250;
+      dragFrac = -dx / dragUnit;
       const virtualCenter = (((state.fanIndex + dragFrac) % n) + n) % n;
       stage.querySelectorAll('.fan-card').forEach(el => {
         const idx = Number(el.dataset.fanIdx);
@@ -571,9 +579,11 @@
                 每日严选最具代表性的高热 AI 新功能与国内外核心 OTA 产品动向。上限 10 条、宁缺毋滥，由专属 Skill 锁定官方号、头部公众号白名单与小红书实测。
               </p>
               <div class="giga-bar-shell">
-                <span class="giga-bar-icon">⌕</span>
-                <input id="hero-search-input" class="giga-bar-input" type="search" list="companies" value="${esc(state.q)}" placeholder="搜 ChatGPT、Gemini、可灵、飞猪、同程…" aria-label="全站搜索" />
-                ${state.q ? `<button type="button" class="giga-bar-clear" id="clear-search-btn" aria-label="清空">✕</button>` : ''}
+                <div class="giga-search-field">
+                  <span class="giga-bar-icon">⌕</span>
+                  <input id="hero-search-input" class="giga-bar-input" type="search" list="companies" value="${esc(state.q)}" placeholder="搜 ChatGPT、Gemini、可灵、飞猪、同程…" aria-label="全站搜索" />
+                  ${state.q ? `<button type="button" class="giga-bar-clear" id="clear-search-btn" aria-label="清空">✕</button>` : ''}
+                </div>
                 <select class="giga-white-pill-select" id="issue-date-picker" aria-label="切换期次">${optionsHtml}</select>
               </div>
             </div>
@@ -601,7 +611,7 @@
         <section class="issue-matrix" aria-label="当期代表性推送速览">
           <div class="matrix-head">
             <div class="matrix-title-group">
-              <span class="matrix-label">DAILY PUSH // TOP ${pushed.length}</span>
+              <span class="matrix-label">DAILY PUSH · TOP ${pushed.length}</span>
               <h2 class="matrix-date">${esc(report.date)}</h2>
               <span class="matrix-sub">点击任意条目直达下方解读卡片（不够 10 条不硬凑）</span>
             </div>
