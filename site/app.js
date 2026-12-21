@@ -219,10 +219,8 @@
       else if (off === 2 && n >= 5) pos = '2';
 
       const [bg, aura] = FAN_PALETTES[idx % FAN_PALETTES.length];
-      const shot = imagesOf(it)[0];
 
       return `<article class="fan-card" data-pos="${pos}" data-fan-idx="${idx}" data-fan-id="${esc(it.id)}" style="--fan-bg:${bg};--aura:${aura}">
-        ${shot ? `<img class="fan-card-shot" src="${esc(shot.src)}" alt="${esc(it.title)}" draggable="false" loading="lazy" />` : ''}
         <div class="fan-card-aura"></div>
         <div class="fan-card-glyph">${esc(it.pushRank)}</div>
         <div class="fan-card-top">
