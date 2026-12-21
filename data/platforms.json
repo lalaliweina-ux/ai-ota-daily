@@ -1,0 +1,18 @@
+[
+  { "id": "tongcheng", "name": "同程旅行", "aliases": ["同程", "同程艺龙", "LY.com", "DeepTrip"], "region": "domestic", "color": "#6f51d5" },
+  { "id": "fliggy", "name": "飞猪", "aliases": ["Fliggy", "阿里飞猪", "飞猪帮帮"], "region": "domestic", "color": "#f0a30a" },
+  { "id": "qunar", "name": "去哪儿", "aliases": ["去哪儿网", "去哪儿旅行", "Qunar"], "region": "domestic", "color": "#13a8b4" },
+  { "id": "meituan", "name": "美团机酒", "aliases": ["美团", "Meituan"], "region": "domestic", "color": "#e8a400" },
+  { "id": "didi", "name": "滴滴机酒", "aliases": ["滴滴", "滴滴出行", "DiDi"], "region": "domestic", "color": "#ef6c3a" },
+  { "id": "zhixing", "name": "智行", "aliases": ["智行火车票", "Suanya"], "region": "domestic", "color": "#4f86ec" },
+  { "id": "12306", "name": "12306", "aliases": ["铁路12306", "中国铁路"], "region": "domestic", "color": "#c8423c" },
+  { "id": "umetrip", "name": "航旅纵横", "aliases": ["Umetrip"], "region": "domestic", "color": "#0a95c6" },
+  { "id": "agoda", "name": "Agoda", "aliases": [], "region": "international", "color": "#7349cf" },
+  { "id": "booking", "name": "Booking", "aliases": ["Booking.com", "Booking Holdings", "缤客", "Vayo"], "region": "international", "color": "#1f3f99" },
+  { "id": "expedia", "name": "Expedia", "aliases": ["亿客行", "Expedia Group"], "region": "international", "color": "#c99400" },
+  { "id": "traveloka", "name": "Traveloka", "aliases": [], "region": "international", "color": "#1d8fd8" },
+  { "id": "klook", "name": "Klook", "aliases": ["客路"], "region": "international", "color": "#e85a3c" },
+  { "id": "skyscanner", "name": "Skyscanner", "aliases": ["天巡"], "region": "international", "color": "#0f857a" },
+  { "id": "google-flights", "name": "Google Flights", "aliases": ["Google", "谷歌", "Gemini"], "region": "international", "color": "#3b78e7" },
+  { "id": "industry", "name": "AI 与行业", "region": "industry", "color": "#5b6472" }
+]

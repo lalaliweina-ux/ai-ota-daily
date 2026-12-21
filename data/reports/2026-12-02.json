@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-02",
+  "window": {
+    "from": "2026-11-29",
+    "to": "2026-12-02"
+  },
+  "note": "本期收录 2026-11-29 至 12-02 发布、且前几期未收录的内容，共 4 条，集中在海外 AI 代理和 Skyscanner 印度市场；国内 8 家平台本期没有查到可核实的新动态。",
+  "highlights": [
+    "美国 AI 旅行助手 Mindtrip 12 月 1 日在 iOS 上线 Book Anything：AI 登录用户授权的航司、酒店等账户，用现金、积分或里程代为预订，每笔需用户确认；同时上线覆盖 120 多个会员计划的 Loyalty Intelligence。",
+    "Skift 11 月 30 日实测美联航 AI 代理禁令：Muse 和 Vayo 依自身规则拒绝下单，Instinct 把 769.08 美元的行程推进到了美联航结账页；美联航条款可取消 11 月 11 日后 AI 代理下的订单。",
+    "印度 AI 机票代理 Away AI 12 月 1 日获 110 万美元种子轮，用 AI 代理向 500 多家线上线下合作方询价议价，称上线三个月用户超 10 万。",
+    "Skyscanner 12 月 1 日发布印度数据：印度出发机票搜索同比增 22%（全球 17%），12 月出发的航班搜索在 10 月 19 日所在周环比增超 150%。"
+  ],
+  "watch": [
+    "铁路电子发票新规 12 月 1 日已生效：新华社、央广网 12 月 1 日确认生效，但内容仍是原公告复述，没有写首日运行情况和第三方平台的提示；智行、滴滴等平台的开票入口变化需要在 App 内实测。",
+    "首都航空运输总条件（2026 版第十四次修订）及新退改费率：官网页面和 PDF 仍无法读取，未作结论。",
+    "12306 国际空铁联运的上线时间与线路，本期没有新信息。",
+    "航旅纵横“豆豆信用分”各等级权益、“民航e家”覆盖的航司和航线，仍未公开。"
+  ],
+  "gaps": [
+    "同程、飞猪、去哪儿、美团：没有窗口内的新机票功能或活动；同程 12 月错峰降价数据 12 月 1 日被多家转载，属已收录事件；美团搜到的仍是口令券软文。",
+    "滴滴、智行、12306、航旅纵横：没有新动态；航旅纵横官方微博 11-30、12-01 推广的仍是已收录的“我想去”“民航e家”。",
+    "Agoda、Booking、Expedia、Traveloka、Klook、Google Flights：没有窗口内可核实的机票新内容；Traveloka 泰国站 12.12 页面早于窗口且无法打开。",
+    "国内 AI 助手（豆包、千问、元宝、文心、Kimi）及 ChatGPT、Gemini：没有新的机票能力；本期检索时间较短，36氪、民航资源网、Reuters 未逐站检索，部分搜索服务报错，可能有遗漏。"
+  ],
+  "featured": [
+    "mindtrip-book-anything-loyalty-intelligence",
+    "skift-united-ai-ban-agent-test",
+    "away-ai-india-seed-round",
+    "skyscanner-india-yearend-flight-search-surge"
+  ],
+  "items": [
+    {
+      "id": "mindtrip-book-anything-loyalty-intelligence",
+      "platform": "industry",
+      "subject": "Mindtrip",
+      "region": "international",
+      "aliases": [
+        "Mindtrip",
+        "Book Anything",
+        "Loyalty Intelligence",
+        "Computer Use"
+      ],
+      "module": "ai",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "title": "Mindtrip 上线 Book Anything：AI 登录用户账户，用现金或积分代订机票",
+      "summary": "美国 AI 旅行助手 Mindtrip 12 月 1 日推出 Book Anything 和 Loyalty Intelligence，AI 可登录用户授权的账户，用现金、积分或里程代为完成预订。",
+      "detail": "Book Anything 基于 AI Computer Use 浏览旅行网站，每笔预订、付款和积分转移都要用户确认，用户可随时接手；官方称已在 80 多个网站测试，覆盖航司、酒店、度假租赁、餐厅、交通、体验和信用卡旅行门户。Loyalty Intelligence 收录 120 多个航司、酒店和信用卡会员计划及 6500 多条规则。两项功能当天起在 iOS 端上线，密码和卡号通过设备端密码管理器、Apple Pay 等处理，不进入 AI 视野。",
+      "insight": "AI 直接在航司官网用会员账户和积分下单，可能绕开 OTA，OTA 平台需评估积分与会员权益比价对高价值用户的分流风险。",
+      "date": "2026-12-01",
+      "sources": [
+        {
+          "name": "PR Newswire（Mindtrip 新闻稿）",
+          "url": "https://www.prnewswire.com/news-releases/mindtrip-launches-book-anything-and-loyalty-intelligence-bringing-travel-specific-ai-to-the-personal-assistant-era-302950877.html"
+        }
+      ]
+    },
+    {
+      "id": "skift-united-ai-ban-agent-test",
+      "platform": "industry",
+      "subject": "美国联合航空",
+      "region": "international",
+      "aliases": [
+        "United Airlines",
+        "美联航",
+        "Skift",
+        "Muse",
+        "Vayo",
+        "Instinct"
+      ],
+      "module": "industry",
+      "channel": "web",
+      "kind": "new",
+      "confidence": "high",
+      "followUp": true,
+      "title": "Skift 实测美联航 AI 禁令：两家代理拒单，Instinct 走到了结账页",
+      "summary": "Skift 用 Meta Muse、Vayo、Instinct 三个 AI 代理尝试预订美联航机票：Muse 和 Vayo 依据自身规则拒绝，Instinct 把一个 769.08 美元的行程推进到美联航结账页，Skift 在付款前停止。",
+      "detail": "新进展：11 月 11 日已收录禁令本身，这次是实际执行情况。三个代理都能正常搜索美联航航班并显示实时价格和余位；Instinct 称限制“只是政策，（暂时）还不是技术墙”。禁令发布两周后，美联航 robots.txt 仍未提及 AI 或代理；其条款把“由 AI 代理预订、修改或服务”的订单与欺诈订单并列，11 月 11 日后可不经通知取消，定义也覆盖经旅行社连接访问的 AI 助手。美联航未回应置评。文章有付费墙，以上来自可见部分。",
+      "insight": "航司限制 AI 代理目前靠条款和代理自律，OTA 平台做 AI 代订或开放给第三方代理时，要提前梳理各航司条款，防止订单被航司取消。",
+      "date": "2026-11-30",
+      "sources": [
+        {
+          "name": "Skift",
+          "url": "https://skift.com/2026/11/30/uniteds-ai-ban-works-but-only-if-ai-agents-agree/"
+        }
+      ]
+    },
+    {
+      "id": "away-ai-india-seed-round",
+      "platform": "industry",
+      "subject": "Away AI",
+      "region": "international",
+      "aliases": [
+        "Away AI",
+        "IndiaQuotient",
+        "Cleartrip"
+      ],
+      "module": "industry",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "mid",
+      "title": "印度 AI 机票代理 Away AI 获 110 万美元种子轮",
+      "summary": "班加罗尔初创公司 Away AI 12 月 1 日宣布完成 IndiaQuotient 领投的 110 万美元种子轮，用 AI 代理向 500 多家线上线下合作方询价、议价后给出方案。",
+      "detail": "公司称印度 70%～75% 的国际机票仍由线下代理通过 WhatsApp 和邮件成交，这部分库存很少出现在线上平台。App 已在 iOS 和安卓上架，上线三个月用户超 10 万。三位联合创始人中两位来自 Cleartrip。来源是创投媒体报道，数据为公司自述。",
+      "insight": "用 AI 代理整合线下批发和代理运价是一种新的供给思路，可参考用于补充南亚等市场的国际机票低价库存。",
+      "date": "2026-12-01",
+      "sources": [
+        {
+          "name": "KeeVurds",
+          "url": "https://keevurds.com/noise/away-ai-raises-1-1-million-seed-round-to-bring-indias-offline-flight-fares-online/"
+        }
+      ]
+    },
+    {
+      "id": "skyscanner-india-yearend-flight-search-surge",
+      "platform": "skyscanner",
+      "module": "industry",
+      "channel": "unknown",
+      "kind": "new",
+      "confidence": "mid",
+      "title": "Skyscanner 印度数据：机票搜索同比增 22%，12 月出发搜索周增超 150%",
+      "summary": "Skyscanner 12 月 1 日经 NewsVoir 发布数据：印度出发的机票搜索同比增长 22%（全球 17%），12 月出发的航班搜索在 10 月 19 日所在周环比增长超 150%。",
+      "detail": "随后两周搜索又分别增长 24% 和 20%。12 月出发搜索增长较多的国际目的地有富国岛（+42%）、河内（+41%）、大阪（+39%）、岘港（+33%）、东京（+29%）、加德满都（+27%）；Skyscanner《Travel Trends 2027》称 88% 的印度旅客计划 2027 年出境游次数持平或增加。以上是搜索量而非预订量，稿件为新闻稿广告形式。",
+      "insight": "印度出发的越南、日本等短途国际线年末需求明显，主流 OTA 在印度和东南亚市场可结合新开直飞航线和降价提醒做站内营销。",
+      "date": "2026-12-01",
+      "sources": [
+        {
+          "name": "White House News Time（NewsVoir 新闻稿）",
+          "url": "https://www.whitehousenewstime.com/news/indians-gear-up-for-year-end-getaways-as-flight-searches-surge-reveals-skyscanner20261201124641/"
+        }
+      ]
+    }
+  ]
+}

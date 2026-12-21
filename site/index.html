@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 前沿新功能与全球 OTA 竞品动态日报：每日精选最具代表性的高热 AI 首发与 OTA 产品新动向。">
+  <title>AI 与 OTA 竞品动态日报</title>
+  <link rel="stylesheet" href="style.css?v=20261221024613">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">✦</span>
+        <div class="brand-text">
+          <h1 id="brand-title">AI 与 OTA 竞品动态日报</h1>
+          <span class="brand-sub">DAILY TOP CURATION · AI &amp; OTA PRODUCT RADAR</span>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="视图切换">
+        <button type="button" data-tab="today">今日推送</button>
+        <button type="button" data-tab="ai"><span class="tab-spark">✦</span>AI 内容 <em id="tab-ai-count"></em></button>
+        <button type="button" data-tab="ota"><span class="tab-feat">🎯</span>OTA 竞品动态 <em id="tab-ota-count"></em></button>
+        <button type="button" data-tab="past">往期 <em id="tab-past-count"></em></button>
+        <button type="button" data-tab="rules">信源与 Skill</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="toolbar" id="sticky-toolbar">
+    <div class="wrap toolbar-inner">
+      <div class="toolbar-row">
+        <div class="mod-pills" id="module-pills" role="group" aria-label="分类"></div>
+        <label class="only-shot-toggle">
+          <input type="checkbox" id="only-shots" />
+          <span>有实测图</span>
+        </label>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search" type="search" list="companies" placeholder="搜 ChatGPT、Gemini、可灵、飞猪、同程…" aria-label="搜索">
+          <button type="button" id="search-clear" class="search-clear" hidden aria-label="清空">✕</button>
+          <datalist id="companies"></datalist>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap main-stage" id="view">
+    <p class="empty">加载中…</p>
+  </main>
+
+  <footer class="wrap foot" id="foot"></footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="大图预览">
+    <div class="lightbox-backdrop" data-close-lb></div>
+    <figure class="lightbox-content">
+      <button type="button" class="lightbox-close" data-close-lb aria-label="关闭">✕ 关闭</button>
+      <img id="lightbox-img" alt="" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="data.js?v=20261221024613"></script>
+  <script src="app.js?v=20261221024613"></script>
+</body>
+</html>

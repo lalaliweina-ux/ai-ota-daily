@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-03",
+  "window": {
+    "from": "2026-11-30",
+    "to": "2026-12-03"
+  },
+  "note": "本期收录 2026-11-30 至 12-03 发布、且前几期未收录的内容，共 4 条。同程、飞猪、去哪儿、美团及海外 7 家平台本期没有查到可核实的新动态。",
+  "highlights": [
+    "航旅纵横 12 月 2 日数据：截至当天，12 月国内航线机票预订量超 1249 万张，出入境航线超 592 万张、同比增长超 8%；张家口同比增超 5 倍、景德镇超 3 倍。",
+    "南航 12 月 2 日起在广州中国大酒店试点“酒店即航站楼”：入住旅客在酒店内可办选座、值机、行李托运并打印登机凭证，行李经专用通道运到白云机场。",
+    "Meta 12 月 1 日开售 Muse 随身硬件 Muse Charm（299 美元，仅美国），官方以“在后台盯机票价格、降价提醒”作为示例场景。",
+    "OpenAI 把常驻后台的智能体 Dots 开放给 ChatGPT Plus、企业版和欧洲用户，美国符合条件用户可经 ChatGPT Wallet 授权其代购。"
+  ],
+  "watch": [
+    "铁路电子发票新规已于 12 月 1 日实施：国铁集团 12 月 2 日稿件仍是原公告内容，没有第三方平台调整的报道；智行、滴滴开票入口需在 App 内实测。",
+    "深航 11 月 29 日上线的“特价预约候补”：搜索摘要显示起飞前 48 至 24 小时出结果、出票后 2 小时内免费退，但两个来源正文打不开，未收录，可人工打开核实。",
+    "Traveloka 泰国站 12.12 EPIC Sale（12 月 3 日至 12 日）带机票券码，页面返回 405 且无发布日期，未收录，可在浏览器中复核。",
+    "首都航空新版运输总条件及退改费率、12306 国际空铁联运、航旅纵横“豆豆信用分”权益：仍无新信息。"
+  ],
+  "gaps": [
+    "同程、飞猪、去哪儿、美团：没有窗口内的机票新功能或活动；同程 12 月错峰降价数据仍在被转载，属已收录事件；美团仍只有口令券软文。",
+    "滴滴、12306：没有新动态；智行 12 月 2 日更新 10.27.0 版，机票部分更新说明与上一版相同。",
+    "Agoda（12 月 2 日与华为合作，只涉及住宿）、Booking、Expedia、Klook（与 JR 九州合作卖铁路）、Skyscanner、Google Flights：没有窗口内的机票新内容。",
+    "豆包、千问、元宝、文心、Kimi、Gemini 及 GDS、支付方：没有新的机票能力；本期检索时间较短，Skift、TechCrunch、Reuters 未逐篇翻查，可能有遗漏。"
+  ],
+  "featured": [
+    "csair-hotel-terminal-checkin",
+    "umetrip-dec-booking-data-1202",
+    "meta-muse-charm-299",
+    "openai-dots-plus-europe-1202"
+  ],
+  "items": [
+    {
+      "id": "umetrip-dec-booking-data-1202",
+      "platform": "umetrip",
+      "module": "industry",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "title": "航旅纵横 12 月预订数据：出入境航线同比增超 8%，张家口增超 5 倍",
+      "summary": "中新社 12 月 2 日援引航旅纵横数据：截至当天，12 月国内航线机票预订量超 1249 万张，出入境航线机票预订量超 592 万张、同比增长超 8%。",
+      "detail": "同比 8% 只针对出入境航线，国内航线没有给出同比。航旅纵横运营负责人李昊颖称 12 月有三类需求升温：小城游（景德镇同比增超 3 倍、梅州约 2 倍）、避寒康养（腾冲增超 30%）、滑雪度假（张家口增超 5 倍、承德约 2 倍、昭苏超 2 倍）。数据是截至 12 月 2 日的预订量，不是全月最终数据。",
+      "insight": "航旅纵横用小众目的地的同比数据抢占冬季出行话题，机票产品团队可用自有数据做雪假和避寒目的地榜单回应。",
+      "date": "2026-12-02",
+      "sources": [
+        {
+          "name": "中国新闻网",
+          "url": "http://www.chinanews.com.cn/cj/2026/12-02/10741559.shtml"
+        }
+      ]
+    },
+    {
+      "id": "csair-hotel-terminal-checkin",
+      "platform": "industry",
+      "subject": "中国南方航空",
+      "region": "domestic",
+      "aliases": [
+        "南航",
+        "China Southern",
+        "南航移动值机",
+        "中国大酒店"
+      ],
+      "module": "feature",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "high",
+      "title": "南航“酒店即航站楼”：酒店内办值机和行李托运",
+      "summary": "南航与广州岭南国际酒店管理公司合作，12 月 2 日起以中国大酒店为首个试点，入住旅客可在酒店内一站式办理选座、值机、行李托运并打印登机凭证。",
+      "detail": "托运行李在酒店交接后进入南航行李运输链路，经专用通道运抵广州白云机场并装机；同步打通行李“门到港”“港到门”服务，可衔接南航“一刻登机”。目前以国内航班为主，后续将开通国际航班。信息时报 12 月 3 日报道称“昨日起”推出。",
+      "insight": "航司把值机和行李服务延伸到酒店，OTA 平台可评估在机加酒产品中接入航司移动值机和行李直送权益。",
+      "date": "2026-12-02",
+      "sources": [
+        {
+          "name": "信息时报",
+          "url": "https://epaper.xxsb.com/web/index.php/index/Paper/getcontent/id/content_800784.htm/date/2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "meta-muse-charm-299",
+      "platform": "industry",
+      "subject": "Meta Muse Charm",
+      "region": "international",
+      "aliases": [
+        "Meta",
+        "Muse",
+        "Muse Charm",
+        "Verizon"
+      ],
+      "module": "ai",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "title": "Meta 开售随身 AI 硬件 Muse Charm，官方示例是盯机票价格",
+      "summary": "Meta 12 月 1 日开放 Muse Charm 订购，售价 299 美元，仅在美国销售、限 18 岁以上，首发阶段只能让 Muse 助手代为下单购买。",
+      "detail": "设备配 2 英寸 OLED 触摸屏、前后摄像头，支持 Wi-Fi、蓝牙和 5G，美国用户附赠 12 个月 Verizon 5G 服务。Muse 对话结束后可在后台继续工作，官方举的例子是盯机票价格、降价时提醒；涉及付款的操作必须先经用户确认。",
+      "insight": "智能体入口延伸到随身硬件，机票盯价被当作主打场景，主流 OTA 的低价提醒能力可以考虑以接口形式开放给这类入口。",
+      "date": "2026-12-01",
+      "sources": [
+        {
+          "name": "新浪科技（投资者网）",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-12-02/doc-inkauaaw6791349.shtml"
+        }
+      ]
+    },
+    {
+      "id": "openai-dots-plus-europe-1202",
+      "platform": "industry",
+      "subject": "OpenAI ChatGPT Dots",
+      "region": "international",
+      "aliases": [
+        "OpenAI",
+        "ChatGPT",
+        "Dots",
+        "ChatGPT Wallet"
+      ],
+      "module": "ai",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "high",
+      "title": "OpenAI 向 Plus 和欧洲用户开放常驻智能体 Dots",
+      "summary": "OpenAI 把 9 月 DevDay 首发的个人智能体 Dots 开放给 ChatGPT Plus、企业版和欧洲用户，移动端新增 Dots 标签页和活动视图。",
+      "detail": "美国符合条件的 Plus 和 Pro 用户可以通过 ChatGPT Wallet 授权智能体代为购买；OpenAI 表示未来计划给每个 Dots 分配独立邮箱。报道（新浪科技转 IT之家、源自 CNET）没有提到机票或旅行功能，收录是因为它是可代付的常驻通用智能体。",
+      "insight": "可代付的常驻通用智能体用户面在扩大，机票产品团队需准备可供智能体调用的低价监控和订票接口。",
+      "date": "2026-12-02",
+      "sources": [
+        {
+          "name": "新浪科技（IT之家）",
+          "url": "https://finance.sina.com.cn/tech/digi/2026-12-02/doc-inkauhku6757276.shtml"
+        }
+      ]
+    }
+  ]
+}

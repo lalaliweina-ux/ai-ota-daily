@@ -1,0 +1,550 @@
+(function () {
+  'use strict';
+  const D = window.DAILY_DATA;
+  const $ = id => document.getElementById(id);
+  const view = $('view');
+  const searchInput = $('search');
+  const searchClear = $('search-clear');
+  const cbShots = $('only-shots');
+
+  const UNIFIED_CATS = [
+    ['all', '全部'],
+    ['ai', '✦ AI 内容'],
+    ['ota', '🎯 OTA 竞品动态']
+  ];
+  const CAT_LABELS = {
+    ai: 'AI 内容',
+    ota: 'OTA 竞品动态'
+  };
+  const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const DAILY_MAX_PUSH = 10;
+
+  const AIRLINE_SUBJECT_RE = /(南方航空|南航|东方航空|东航|国际航空|国航|海南航空|海航|深圳航空|深航|厦门航空|厦航|四川航空|川航|春秋航空|吉祥航空|首都航空|联合航空|美联航|西南航空|达美航空|美国航空|英国航空|汉莎|法航|荷航|瑞安航空|阿联酋航空|新加坡航空|国泰航空|全日空|日航|easyJet|Ryanair|United Airlines|Southwest Airlines|Delta|燃油附加费|国铁集团|铁路电子发票)/i;
+
+  const S_DOMAINS = ['blog.google', 'gemini.google', 'googleblog.com', 'openai.com', 'claude.com', 'anthropic.com', 'cursor.com', 'figma.com', 'agoda.com', 'traveloka.com', 'qunar.com', 'ly.com', 'expedia.com', 'expediagroup.com', 'klook.com', 'skyscanner.', 'about.fb.com', 'booking.com'];
+  const S_HINTS = ['官方', '官网', 'Press', 'Newsroom', 'IR', 'Blog', 'Release Notes', 'Changelog', '活动页', '发版'];
+
+  if (!D || !Array.isArray(D.reports) || !D.reports.length) {
+    view.innerHTML = '<p class="empty">暂无数据</p>';
+    return;
+  }
+
+  const OVERVIEW_COLLAPSED_KEY = 'ai_ota_daily_ov_collapsed';
+  const platforms = Object.fromEntries(D.platforms.map(p => [p.id, p]));
+
+  function unifiedCatOf(item) {
+    if (item.module === 'ai') return 'ai';
+    if (['feature', 'list', 'middle', 'fill', 'campaign'].includes(item.module)) return 'ota';
+    return 'macro';
+  }
+
+  function isExcludedItem(item) {
+    if (item.platform === '12306') return true;
+    const subj = `${item.subject || ''} ${item.title || ''}`;
+    if (item.platform === 'industry' && AIRLINE_SUBJECT_RE.test(subj)) return true;
+    if (unifiedCatOf(item) === 'macro') {
+      const isAi = /(AI|智能体|Agent|ChatGPT|Gemini|Claude|Muse|大模型|可灵|Cursor|Midjourney)/i.test(item.title || '');
+      if (!isAi || AIRLINE_SUBJECT_RE.test(subj)) return true;
+    }
+    return false;
+  }
+
+  function classifySourceBadge(item) {
+    const srcs = item.sources || [];
+    for (const s of srcs) {
+      const n = s.name || '';
+      const u = (s.url || '').toLowerCase();
+      if (n.includes('小红书') || u.includes('xiaohongshu')) return { label: '小红书', cls: 'tier-xhs' };
+      if (n.includes('公众号') || n.includes('环球旅讯') || n.includes('量子位') || n.includes('机器之心') || u.includes('weixin.qq.com') || u.includes('traveldaily.cn') || u.includes('qbitai.com')) return { label: '头部公众号/权威', cls: 'tier-wx' };
+      if (S_DOMAINS.some(d => u.includes(d)) || S_HINTS.some(k => n.includes(k))) return { label: '官方一手', cls: 'tier-s' };
+    }
+    return { label: '权威报道', cls: '' };
+  }
+
+  // Pick up to 10 most representative items per daily issue (never pad if fewer than 10!)
+  function pickRepresentativePush(items, featuredIds) {
+    const featSet = new Map((featuredIds || []).map((id, idx) => [id, idx]));
+    const ordered = [...items].sort((a, b) => {
+      const aFeat = featSet.has(a.id) ? featSet.get(a.id) : 999;
+      const bFeat = featSet.has(b.id) ? featSet.get(b.id) : 999;
+      return (b.uCat === 'ai') - (a.uCat === 'ai') ||
+        aFeat - bFeat ||
+        ((b.images?.length || 0) > 0) - ((a.images?.length || 0) > 0) ||
+        String(b.date || '').localeCompare(String(a.date || ''));
+    });
+    return ordered.slice(0, DAILY_MAX_PUSH).map((it, idx) => ({
+      ...it,
+      pushRank: String(idx + 1).padStart(2, '0')
+    }));
+  }
+
+  const cleanedReports = D.reports.map(r => {
+    const kept = r.items
+      .filter(it => !isExcludedItem(it))
+      .map(it => ({
+        ...it,
+        reportDate: r.date,
+        uCat: unifiedCatOf(it) === 'macro' ? 'ai' : unifiedCatOf(it),
+        srcBadge: classifySourceBadge(it)
+      }));
+    const pushed = pickRepresentativePush(kept, r.featured);
+    return {
+      ...r,
+      items: kept,
+      pushedItems: pushed
+    };
+  }).filter(r => r.pushedItems.length > 0);
+
+  const dates = cleanedReports.map(r => r.date);
+  const latest = dates[0];
+  const allItems = cleanedReports.flatMap(r => r.items);
+
+  const totalAiCount = allItems.filter(i => i.uCat === 'ai').length;
+  const totalOtaCount = allItems.filter(i => i.uCat === 'ota').length;
+  if ($('tab-ai-count')) $('tab-ai-count').textContent = totalAiCount;
+  if ($('tab-ota-count')) $('tab-ota-count').textContent = totalOtaCount;
+  if ($('tab-past-count')) $('tab-past-count').textContent = `${cleanedReports.length}`;
+
+  const state = {
+    view: 'today',
+    d: latest,
+    cat: 'all',
+    q: '',
+    onlyShots: false,
+    ovCollapsed: localStorage.getItem(OVERVIEW_COLLAPSED_KEY) === '1'
+  };
+
+  // Support hash deep links (#d=YYYY-MM-DD&i=item-id)
+  if (location.hash.length > 1) {
+    const hp = new URLSearchParams(location.hash.slice(1));
+    const hd = hp.get('d');
+    if (hd && dates.includes(hd)) {
+      state.d = hd;
+      state.view = hd === latest ? 'today' : 'issue';
+    }
+  }
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function sanitizeText(str) {
+    return String(str == null ? '' : str)
+      .replace(/携程商旅/g, 'OTA 商旅业务')
+      .replace(/携程自营/g, 'OTA 自营')
+      .replace(/携程海外站/g, 'OTA 海外站')
+      .replace(/携程国际机票/g, '国际机票业务')
+      .replace(/携程机票/g, 'OTA 机票产品')
+      .replace(/我们现有的/g, '现有的');
+  }
+
+  function highlightText(rawStr) {
+    const clean = sanitizeText(rawStr);
+    const q = state.q.trim();
+    if (!q) return esc(clean);
+    const terms = q.split(/\s+/).filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!terms.length) return esc(clean);
+    return esc(clean).replace(new RegExp(`(${terms.join('|')})`, 'gi'), '<mark>$1</mark>');
+  }
+
+  function weekday(date) {
+    return WEEK[new Date(`${date}T12:00:00+08:00`).getUTCDay()];
+  }
+
+  function who(item) {
+    return item.platform === 'industry' ? item.subject : (platforms[item.platform]?.name || item.platform);
+  }
+
+  function imagesOf(item) {
+    return item.images || [];
+  }
+
+  function matchesFilters(item) {
+    if (state.cat !== 'all' && item.uCat !== state.cat) return false;
+    if (state.onlyShots && !imagesOf(item).length) return false;
+    const q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    const p = platforms[item.platform];
+    const hay = [
+      item.subject, p?.name, ...(p?.aliases || []), ...(item.aliases || []),
+      item.title, item.summary, item.insight
+    ].join(' ').toLowerCase();
+    return q.split(/\s+/).every(t => hay.includes(t));
+  }
+
+  function sortItems(list) {
+    return [...list].sort((a, b) =>
+      (b.uCat === 'ai') - (a.uCat === 'ai') ||
+      (a.pushRank || '99').localeCompare(b.pushRank || '99') ||
+      (imagesOf(b).length > 0) - (imagesOf(a).length > 0) ||
+      String(b.date || '').localeCompare(String(a.date || ''))
+    );
+  }
+
+  function renderToolbar(basePool, visible = true) {
+    $('sticky-toolbar').hidden = !visible;
+    if (!visible) return;
+    cbShots.checked = state.onlyShots;
+
+    const catPool = basePool.filter(i => !state.onlyShots || imagesOf(i).length);
+    const pills = $('module-pills');
+    if (state.view === 'ai' || state.view === 'ota') {
+      pills.innerHTML = '';
+    } else {
+      pills.innerHTML = UNIFIED_CATS.map(([key, label]) => {
+        const cnt = key === 'all' ? catPool.length : catPool.filter(i => i.uCat === key).length;
+        return `<button type="button" class="mod-pill ${state.cat === key ? 'on' : ''}" data-cat="${key}">${label}<em>${cnt}</em></button>`;
+      }).join('');
+    }
+  }
+
+  function renderSiteOverviewHero() {
+    if (state.ovCollapsed) {
+      return `<div class="overview-collapsed-bar">
+        <span><strong>全站概览：</strong>AI 内容（${totalAiCount} 条） · OTA 竞品动态（${totalOtaCount} 条） · 每日精选代表性动态推送</span>
+        <button type="button" class="overview-toggle-btn" id="toggle-ov">展开概览 ▾</button>
+      </div>`;
+    }
+    return `<section class="overview-hero" aria-label="全站内容概览">
+      <div class="overview-top">
+        <div>
+          <h2>AI 前沿新功能 &amp; 全球 OTA 竞品动态</h2>
+          <p>每日严选最具代表性的高热 AI 首发与 OTA 产品新动向（上限 10 条 · 宁缺毋滥）</p>
+        </div>
+        <button type="button" class="overview-toggle-btn" id="toggle-ov">收起 ▴</button>
+      </div>
+      <div class="overview-cards">
+        <button type="button" class="ov-card" data-tab="ai">
+          <span class="ov-kicker"><span>✦ AI 内容 · ${totalAiCount} 条</span><span>→</span></span>
+          <h3>高热 AI 新功能首发</h3>
+          <p>ChatGPT · Gemini · 可灵 · Figma · Cursor · 豆包</p>
+        </button>
+        <button type="button" class="ov-card" data-tab="ota">
+          <span class="ov-kicker"><span>🎯 OTA 竞品动态 · ${totalOtaCount} 条</span><span>→</span></span>
+          <h3>全球 OTA 产品新动向</h3>
+          <p>飞猪 · 同程 · 去哪儿 · Skyscanner · Booking · Agoda</p>
+        </button>
+        <button type="button" class="ov-card" data-tab="rules">
+          <span class="ov-kicker"><span>🏛 信源与 Skill 控制</span><span>→</span></span>
+          <h3>官方号 · 头部公众号 · 小红书</h3>
+          <p>Skill 定向控源过滤 · 剔除航司与水文</p>
+        </button>
+      </div>
+    </section>`;
+  }
+
+  function renderCard(item, showReportDate, showRank) {
+    const p = platforms[item.platform] || { color: '#64748b' };
+    const imgs = imagesOf(item);
+
+    const gallery = imgs.length
+      ? `<div class="card-gallery">${imgs.map(img => `
+          <div class="shot-thumb" data-lb-src="${esc(img.src)}" data-lb-cap="${esc(img.caption || item.title)}">
+            <img src="${esc(img.src)}" alt="${esc(item.title)}" loading="lazy" />
+            <div class="shot-cap"><span>${esc(img.caption || '真实界面截图')}</span><b>放大 ↗</b></div>
+          </div>
+        `).join('')}</div>`
+      : '';
+
+    const sources = (item.sources || []).map(s =>
+      `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a>`
+    ).join('');
+
+    return `<article class="card" id="item-${esc(item.id)}">
+      <div class="card-head">
+        ${showRank && item.pushRank ? `<span class="card-rank">${esc(item.pushRank)}</span>` : ''}
+        <span class="pf"><i style="--c:${esc(p.color)}"></i>${highlightText(who(item))}</span>
+        <span class="tag ${item.uCat === 'ai' ? 'mod-ai' : 'mod-feat'}">${esc(CAT_LABELS[item.uCat])}</span>
+        <span class="tag ${item.srcBadge.cls}">${esc(item.srcBadge.label)}</span>
+        <span class="date">${esc(item.date || '')}${showReportDate ? ` · ${esc(item.reportDate)}` : ''}</span>
+      </div>
+      <h3>${highlightText(item.title)}</h3>
+      <p class="sum">${highlightText(item.summary)}</p>
+      ${gallery}
+      <div class="insight-callout">
+        <strong>💡 启示：</strong>${highlightText(item.insight)}
+      </div>
+      <div class="card-actions-bar">
+        <details>
+          <summary>细节与来源</summary>
+          <div class="body">
+            <p>${highlightText(item.detail)}</p>
+            <div class="card-foot-bar">
+              <div class="src-inline">${sources}</div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>`;
+  }
+
+  function renderGroups(items, showReportDate, showRank = false) {
+    if (!items.length) {
+      return `<div class="empty">没有匹配内容 <button type="button" class="clear-pill" id="reset-all-filters">重置</button></div>`;
+    }
+    return ['ai', 'ota'].map(cat => {
+      const list = items.filter(i => i.uCat === cat);
+      if (!list.length) return '';
+      return `<section class="group">
+        <div class="group-header">
+          <h2>${esc(CAT_LABELS[cat])}</h2>
+          <span class="group-count">${list.length}</span>
+        </div>
+        <div class="cards">${sortItems(list).map(i => renderCard(i, showReportDate, showRank)).join('')}</div>
+      </section>`;
+    }).join('');
+  }
+
+  function renderIssueView(report) {
+    const pushed = report.pushedItems;
+    renderToolbar(pushed, true);
+    const filtered = pushed.filter(matchesFilters);
+    const aiCnt = pushed.filter(i => i.uCat === 'ai').length;
+    const otaCnt = pushed.length - aiCnt;
+
+    const optionsHtml = dates.map(dt => {
+      const cnt = cleanedReports.find(r => r.date === dt).pushedItems.length;
+      return `<option value="${esc(dt)}" ${dt === report.date ? 'selected' : ''}>${esc(dt)}（${weekday(dt)} · 精选 ${cnt} 条）</option>`;
+    }).join('');
+
+    const pushListHtml = pushed.map(it => `
+      <li>
+        <button type="button" class="push-index-item" data-jump-id="${esc(it.id)}" title="${esc(it.title)}">
+          <span class="push-num ${it.uCat}">${esc(it.pushRank)}</span>
+          <span class="push-ttl">${esc(sanitizeText(it.title))}</span>
+        </button>
+      </li>
+    `).join('');
+
+    return `${renderSiteOverviewHero()}
+      <section class="issue-bar" aria-label="当期代表性推送速览">
+        <div class="issue-bar-top">
+          <div class="issue-title-row">
+            <h2>${esc(report.date)}</h2>
+            <span class="issue-push-badge">当期精选推送 ${pushed.length} 条</span>
+            <select class="issue-picker" id="issue-date-picker" aria-label="切换期次">${optionsHtml}</select>
+          </div>
+          <div class="mini-stats">
+            <span style="color:var(--ai)">✦ AI 内容 ${aiCnt}</span>
+            <span style="color:var(--feat)">🎯 OTA 竞品动态 ${otaCnt}</span>
+          </div>
+        </div>
+        <ul class="push-index-grid">${pushListHtml}</ul>
+      </section>
+      ${renderGroups(filtered, false, true)}`;
+  }
+
+  function renderAiView() {
+    const pool = allItems.filter(i => i.uCat === 'ai');
+    renderToolbar(pool, true);
+    return renderGroups(pool.filter(matchesFilters), true, false);
+  }
+
+  function renderOtaView() {
+    const pool = allItems.filter(i => i.uCat === 'ota');
+    renderToolbar(pool, true);
+    return renderGroups(pool.filter(matchesFilters), true, false);
+  }
+
+  function renderPastView() {
+    renderToolbar(allItems, false);
+    return `<div class="issues">${cleanedReports.map((r, idx) => {
+      const pushed = r.pushedItems;
+      const aiCnt = pushed.filter(i => i.uCat === 'ai').length;
+      const otaCnt = pushed.length - aiCnt;
+      return `<button type="button" class="issue" data-issue="${esc(r.date)}">
+        <span class="issue-date">${esc(r.date)}<small>${weekday(r.date)}${idx === 0 ? ' · 最新' : ''}</small></span>
+        <div>
+          <div class="issue-main">${esc(sanitizeText(pushed[0]?.title || ''))}</div>
+          <div class="issue-submods">
+            ${aiCnt ? `<span class="tag mod-ai">AI 内容 ${aiCnt}</span>` : ''}
+            ${otaCnt ? `<span class="tag mod-feat">OTA 竞品动态 ${otaCnt}</span>` : ''}
+          </div>
+        </div>
+        <span class="issue-count">精选 ${pushed.length} 条</span>
+      </button>`;
+    }).join('')}</div>`;
+  }
+
+  function renderRulesView() {
+    renderToolbar(allItems, false);
+    return `<div class="whitelist-grid">
+      <section class="wl-card full">
+        <h3>⚙️ Skill 定向控制机制（ai-ota-daily-curator）</h3>
+        <p>每次刷新严格按统一 Skill 执行，确保信息高信噪比、真实可查、可直接发布</p>
+        <div class="chip-cloud">
+          <span class="wl-chip ai">每日上限 10 条 · 不足不硬凑</span>
+          <span class="wl-chip ai">AI 高热新功能优先（约占 60%~70%）</span>
+          <span class="wl-chip">仅分「AI 内容」与「OTA 竞品动态」两大类</span>
+          <span class="wl-chip wx">仅限四大指定渠道与可靠公众号白名单</span>
+          <span class="wl-chip">线上 H5/网页实时截屏 · 拒绝滞后商店海报</span>
+        </div>
+      </section>
+
+      <section class="wl-card">
+        <h3>🏛 各大官方账号（一手首发必查）</h3>
+        <p>官方公众号 / 微博 / 小红书蓝V / 海外官方 Release Notes</p>
+        <div class="chip-cloud">
+          <span class="wl-chip ai">OpenAI / ChatGPT</span>
+          <span class="wl-chip ai">Google Gemini</span>
+          <span class="wl-chip ai">Claude / Cursor</span>
+          <span class="wl-chip ai">Figma / 可灵 Kling / Midjourney</span>
+          <span class="wl-chip ai">豆包 / 千问 / 元宝 / DeepSeek / Kimi</span>
+          <span class="wl-chip">飞猪 / 飞猪发言人</span>
+          <span class="wl-chip">同程旅行</span>
+          <span class="wl-chip">去哪儿网</span>
+          <span class="wl-chip">美团 / 滴滴</span>
+          <span class="wl-chip">Booking / Expedia / Skyscanner / Agoda</span>
+        </div>
+      </section>
+
+      <section class="wl-card">
+        <h3>💬 精选高关注度微信公众号白名单</h3>
+        <p>只收高关注度可靠大号，拒绝低质洗稿小号</p>
+        <div class="chip-cloud">
+          <span class="wl-chip wx">环球旅讯</span>
+          <span class="wl-chip wx">晚点LatePost</span>
+          <span class="wl-chip wx">机器之心</span>
+          <span class="wl-chip wx">量子位</span>
+          <span class="wl-chip wx">数字生命卡兹克</span>
+          <span class="wl-chip wx">归藏的AI工具箱</span>
+          <span class="wl-chip wx">Founder Park</span>
+          <span class="wl-chip wx">十字路口Crossing</span>
+          <span class="wl-chip wx">闻旅 / 品橙旅游</span>
+          <span class="wl-chip wx">阿里设计 / 腾讯ISUX</span>
+        </div>
+      </section>
+
+      <section class="wl-card">
+        <h3>📕 小红书 &amp; 海外垂直顶刊</h3>
+        <p>抓高热 AI 实测玩法 + 国内 OTA 灰度改版真机截图</p>
+        <div class="chip-cloud">
+          <span class="wl-chip xhs">小红书官方蓝V演示</span>
+          <span class="wl-chip xhs">小红书 OTA 灰度新功能真机图</span>
+          <span class="wl-chip xhs">小红书高热 AI 新功能实测</span>
+          <span class="wl-chip">PhocusWire</span>
+          <span class="wl-chip">Skift</span>
+        </div>
+      </section>
+
+      <section class="wl-card">
+        <h3>✕ 明确剔除不收录</h3>
+        <p>保持高信噪比，以下噪音一律过滤</p>
+        <div class="chip-cloud">
+          <span class="wl-chip ban">航空公司自有动态</span>
+          <span class="wl-chip ban">燃油附加费 / 客流大盘水文</span>
+          <span class="wl-chip ban">非白名单营销小号</span>
+          <span class="wl-chip ban">小红书黄牛与领券软广</span>
+          <span class="wl-chip ban">滞后的应用商店宣传海报</span>
+        </div>
+      </section>
+    </div>`;
+  }
+
+  function renderSearchView() {
+    renderToolbar(allItems, true);
+    const matched = allItems.filter(matchesFilters);
+    return `<div class="filter-banner">
+      <span>“<strong>${esc(state.q)}</strong>” 找到 <strong>${matched.length}</strong> 条</span>
+      <button type="button" class="clear-pill" id="clear-search-btn">清空</button>
+    </div>${renderGroups(matched, true, false)}`;
+  }
+
+  function renderView() {
+    $('foot').innerHTML = `<span>信源：各大官方号 · 精选高关注微信公众号白名单 · 小红书实测</span><span>AI &amp; OTA Daily Curation · Curated by Skill</span>`;
+    searchClear.hidden = !state.q;
+
+    const searching = Boolean(state.q.trim()) && !['ota', 'ai'].includes(state.view);
+    const activeTab = searching ? '' : (state.view === 'issue' ? 'today' : state.view);
+    document.querySelectorAll('.tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === activeTab));
+
+    if (searching) view.innerHTML = renderSearchView();
+    else if (state.view === 'ai') view.innerHTML = renderAiView();
+    else if (state.view === 'ota') view.innerHTML = renderOtaView();
+    else if (state.view === 'past') view.innerHTML = renderPastView();
+    else if (state.view === 'rules') view.innerHTML = renderRulesView();
+    else {
+      const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
+      view.innerHTML = renderIssueView(report);
+    }
+
+    const issuePicker = $('issue-date-picker');
+    if (issuePicker) {
+      issuePicker.addEventListener('change', e => {
+        state.d = e.target.value;
+        state.view = state.d === latest ? 'today' : 'issue';
+        renderView();
+      });
+    }
+  }
+
+  cbShots.addEventListener('change', () => { state.onlyShots = cbShots.checked; renderView(); });
+
+  document.addEventListener('click', e => {
+    if (e.target.id === 'toggle-ov') {
+      state.ovCollapsed = !state.ovCollapsed;
+      try { localStorage.setItem(OVERVIEW_COLLAPSED_KEY, state.ovCollapsed ? '1' : '0'); } catch (_) {}
+      renderView();
+      return;
+    }
+
+    const jumpBtn = e.target.closest('[data-jump-id]');
+    if (jumpBtn) {
+      const targetId = jumpBtn.dataset.jumpId;
+      if (state.cat !== 'all' || state.onlyShots) {
+        state.cat = 'all';
+        state.onlyShots = false;
+        renderView();
+      }
+      const el = document.getElementById(`item-${targetId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.classList.remove('jump-flash');
+        void el.offsetWidth;
+        el.classList.add('jump-flash');
+        setTimeout(() => el.classList.remove('jump-flash'), 1600);
+      }
+      return;
+    }
+
+    const tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) {
+      state.view = tabBtn.dataset.tab;
+      state.cat = 'all';
+      if (state.view === 'today') state.d = latest;
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const catBtn = e.target.closest('[data-cat]');
+    if (catBtn) { state.cat = catBtn.dataset.cat; renderView(); return; }
+
+    const issueBtn = e.target.closest('[data-issue]');
+    if (issueBtn) { state.d = issueBtn.dataset.issue; state.view = state.d === latest ? 'today' : 'issue'; renderView(); window.scrollTo({ top: 0 }); return; }
+
+    if (e.target.id === 'reset-all-filters' || e.target.id === 'clear-search-btn' || e.target.id === 'search-clear') {
+      state.cat = 'all'; state.q = ''; state.onlyShots = false; searchInput.value = '';
+      renderView();
+      return;
+    }
+
+    const shot = e.target.closest('[data-lb-src]');
+    if (shot) {
+      $('lightbox-img').src = shot.dataset.lbSrc;
+      $('lightbox-cap').textContent = shot.dataset.lbCap || '';
+      $('lightbox').hidden = false;
+      return;
+    }
+    if (e.target.closest('[data-close-lb]')) { $('lightbox').hidden = true; }
+  });
+
+  searchInput.addEventListener('input', () => { state.q = searchInput.value.trim(); renderView(); });
+
+  $('companies').innerHTML = D.platforms
+    .filter(p => p.region !== 'industry' && p.id !== '12306')
+    .map(p => `<option value="${esc(p.name)}"></option>`)
+    .join('');
+
+  renderView();
+})();

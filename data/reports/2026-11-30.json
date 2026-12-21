@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-30",
+  "window": {
+    "from": "2026-11-25",
+    "to": "2026-11-30"
+  },
+  "note": "本期含周末（11-28、11-29），收录 2026-11-25 至 11-30 发布、且前几期未收录的内容，共 4 条。周末两天各平台没有查到可核实的新动态。",
+  "highlights": [
+    "同程商旅 11 月 27 日入驻腾讯职场 AI 工作台 WorkBuddy，员工可用自然语言按差标查航班、比选机酒火方案，超标会提示原因；AI 不自行下单，一键跳转同程商旅官方页面预订。",
+    "去哪儿 11 月 26 日数据：11 月机票平均支付价格同比上涨约 7%（不含机建燃油），12 岁以下旅客机票预订量同比增长 55%。",
+    "Traveloka 新加坡站 11 月 27 日至 30 日黑五大促：中午 12 点放 S$100 机票减免券，晚上 8 点放酒店券，另有 S$10/20/30 机票券。",
+    "Google 11 月 25 日在巴西展示 AI Mode 旅行能力：可比较并监控 300 多家航司和合作方票价、降价邮件提醒，并新接入租车公司 Localiza。"
+  ],
+  "watch": [
+    "铁路电子发票新规明天（12 月 1 日）生效：截至 11 月 30 日只有复述公告的报道，没有执行细则或第三方平台公告；明天那期核对智行、滴滴等平台火车票订单页的开票入口变化。",
+    "12306 国际空铁联运的上线时间与线路，本期没有新信息。",
+    "航旅纵横“豆豆信用分”各等级权益、“民航e家”覆盖的航司和航线，仍未公开；官方微博 11 月 28 日至 30 日没有发帖。",
+    "首都航空官网一页国内退改签规定，搜索摘要显示 11 月 30 日起生效，但页面正文为空未能核实，可在浏览器中人工打开核对。"
+  ],
+  "gaps": [
+    "周末（11-28、11-29）：15 家平台和 AI 行业都没有查到可核实的新动态。",
+    "飞猪、美团：没有窗口内新发布、可核实的机票动态；美团搜到的冰雪机票数据是 11 月 19 日前的旧数据，口令券软文不收录。",
+    "滴滴、智行、12306、航旅纵横：没有与机票相关的新动态；12306 车次编排改革与机票需求无直接关系，未收录。",
+    "Agoda、Booking、Expedia、Skyscanner：没有窗口内的机票新功能；黑五活动开始时间早于本期，且没有具体机票机制。Klook 搜索连接中断，未能核实。",
+    "ChatGPT、Gemini、Muse、豆包、千问等 AI 助手及 GDS、航司：没有新的机票能力或政策；Sabre 接入 Grok 是 11 月 17 日的旧闻，Phocuswright 会议报道打开返回 403。"
+  ],
+  "featured": [
+    "tongcheng-tmc-workbuddy-ai",
+    "google-ai-mode-brazil-travel-connected-apps",
+    "traveloka-sg-black-friday-flight-coupon-drops",
+    "qunar-autumn-break-wrapup-kids-flights"
+  ],
+  "items": [
+    {
+      "id": "tongcheng-tmc-workbuddy-ai",
+      "platform": "tongcheng",
+      "module": "ai",
+      "channel": "unknown",
+      "kind": "new",
+      "confidence": "high",
+      "title": "同程商旅入驻腾讯 WorkBuddy：对话按差标查航班，跳转官方页面下单",
+      "summary": "同程商旅入驻腾讯职场 AI 智能体工作台 WorkBuddy，上线 Buddy 应用、连接器、专家“企业差旅智能顾问”和技能“同程商旅差旅服务”四项能力。",
+      "detail": "员工用企业账号授权后，可以用自然语言查差标、查差旅申请单、比选机酒火方案和规划路线，查询结果贴合本人差旅标准，遇到超标或需审批的航班舱位会提示原因；专家能做同日飞机与高铁对比、当天往返行程整理。官网写明对话中不会擅自下单或扣款，用户一键跳转同程商旅官方页面完成预订。",
+      "insight": "同程把机票查询和比价放进第三方办公智能体入口，OTA 商旅业务可评估接入 WorkBuddy、钉钉、飞书等工作台智能体，并把差标校验做进 AI 对话。",
+      "date": "2026-11-27",
+      "sources": [
+        {
+          "name": "同程商旅官网·产品动态",
+          "url": "https://tmc.ly.com/zh/resources/updates/tongcheng-workbuddy-ai-travel-2026"
+        }
+      ]
+    },
+    {
+      "id": "qunar-autumn-break-wrapup-kids-flights",
+      "platform": "qunar",
+      "module": "industry",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "followUp": true,
+      "title": "去哪儿 11 月数据：机票均价涨约 7%，12 岁以下旅客机票预订增 55%",
+      "summary": "去哪儿 11 月 26 日发布数据，11 月机票平均支付价格同比上涨约 7%（不含机建燃油），12 岁以下旅客机票预订量同比增长 55%。",
+      "detail": "新进展：前几期收录的是 10 月底和 11 月初的秋假预订数据，这次是 11 月整月结果。同期全国酒店预订前 50 名城市中有 43 个同比正增长，秋假期间酒店预订量和均价双双上涨。数据由新旅界 11 月 27 日转载。",
+      "insight": "儿童旅客在票价上涨时仍在增长，OTA 平台可提前在寒假和春节档上线儿童票、亲子权益和南北长航线专区。",
+      "date": "2026-11-26",
+      "sources": [
+        {
+          "name": "新旅界",
+          "url": "https://www.lvjie.co/brand/2026/1127/35388.html"
+        }
+      ]
+    },
+    {
+      "id": "traveloka-sg-black-friday-flight-coupon-drops",
+      "platform": "traveloka",
+      "module": "campaign",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "high",
+      "title": "Traveloka 新加坡黑五：中午 12 点放 S$100 机票券，晚上 8 点放酒店券",
+      "summary": "Traveloka 新加坡站 11 月 27 日至 30 日黑五大促，按活动日历定时放券：中午 12 点放 S$100 机票减免券，晚上 8 点放酒店五折券，另有 S$10、S$20、S$30 机票券。",
+      "detail": "官方攻略页 11 月 26 日发布。页面没有写机票券的门槛、适用航线和出行期，只说各券有单独条款，可能有最低消费、减免上限和领取数量限制，且可能不能叠加；具体每天的放券安排以 App 内活动日历为准。",
+      "insight": "机票和酒店分时段放券，用固定时间点集中流量、培养定点回访，OTA 海外站大促可以参考“机票专属时段放券”的节奏。",
+      "date": "2026-11-26",
+      "sources": [
+        {
+          "name": "Traveloka（新加坡站黑五攻略）",
+          "url": "https://www.traveloka.com/en-sg/explore/tips/black-friday-in-singapore-acc/435160"
+        }
+      ]
+    },
+    {
+      "id": "google-ai-mode-brazil-travel-connected-apps",
+      "platform": "google-flights",
+      "module": "ai",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "high",
+      "followUp": true,
+      "title": "Google 在巴西展示 AI Mode 旅行能力：机票比价监控＋Localiza 租车",
+      "summary": "Google 11 月 25 日在圣保罗展示 AI Mode 的年末出行能力：整合 Google Flights，可比较并监控 300 多家航司和合作方票价，降价时发邮件提醒；“连接应用”新接入巴西租车公司 Localiza。",
+      "detail": "新进展：前几期收录的是 AI Mode 价格追踪的全球能力，这次是在巴西的本地化推介。用户在行程指令里加上 @Localiza，可查看附近门店和经济车型，然后跳转租车方页面完成预订；同场还展示了 Carrefour 购物车和餐厅订座。报道没有说明机票价格追踪是否刚在巴西上线。",
+      "insight": "Google 按国家把本地出行供给接进 AI Mode 的行程对话，OTA 在海外重点市场需要关注机票之外的交通和本地服务是否被 AI 入口截流。",
+      "date": "2026-11-25",
+      "sources": [
+        {
+          "name": "Correio Braziliense",
+          "url": "https://www.correiobraziliense.com.br/economia/2026/11/7544507-google-apresenta-mudancas-no-modo-ia-para-facilitar-viagens-e-compras-de-fim-de-ano.html"
+        }
+      ]
+    }
+  ]
+}

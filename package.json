@@ -1,0 +1,9 @@
+{
+  "name": "flight-competitor-daily",
+  "private": true,
+  "description": "机票竞品日报：数据校验、站点生成与飞书概览",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/build.cjs"
+  }
+}

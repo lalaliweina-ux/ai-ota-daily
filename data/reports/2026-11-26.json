@@ -1,0 +1,234 @@
+{
+  "date": "2026-11-26",
+  "window": {
+    "from": "2026-11-24",
+    "to": "2026-11-26"
+  },
+  "note": "本期收录 2026-11-24 至 11-26 发布的内容。飞猪、去哪儿、美团、滴滴、智行及 Agoda、Booking、Traveloka、Klook、Skyscanner、Google Flights 在此期间没有查到可核实的新动态，详见“本期未覆盖”。",
+  "highlights": [
+    "航旅纵横 11 月 24 日发布三款新品：“我想去”让旅客先标记想去的城市，航司按热度调配运力、定向放特价；“豆豆信用分”按购票、退改、乘机等数据把旅客分为六级；“民航e家”为跨航司中转提供保障，前段延误或取消时后段免退票手续费。",
+    "Expedia Group 11 月 25 日宣布签署协议收购捷克机票平台 Kiwi.com，补强机票供给、技术和客服，拓展欧洲和 B2B，预计 2027 年上半年完成。",
+    "12306 11 月 26 日推出海南环岛高铁“随心行”定期票（1 日、3 日、7 日，139～669 元），有效期内不限次乘坐 25 座车站间的列车，是全国首批旅游通票试点。",
+    "拉美 OTA Despegar 已把产品接入 ChatGPT 和 Meta Muse，自有 AI 客服 Sofía 贡献约 8% 的销售额（11 月 25 日报道）。",
+    "同程机票 11 月 25 日起联合越捷航空在广州白云机场会员中心做线下打卡抽奖，大奖为越南往返免票，持续到 12 月 13 日。"
+  ],
+  "watch": [
+    "12306 国际空铁联运的上线时间与覆盖线路：11 月 25 日央视汇总仍只写“后续规划上线”。",
+    "铁路电子发票新规 12 月 1 日生效：本期没有新的执行细则，下周一那期核对生效后各平台开票入口的变化。",
+    "去哪儿网页版机票停服公告的年份：连续三期复查仍没有年份，也没有找到媒体报道。",
+    "航旅纵横“豆豆信用分”各等级对应的具体权益，以及“民航e家”标识覆盖的航线范围，发布会报道里都没有给出。"
+  ],
+  "gaps": [
+    "飞猪：官方微博本期以跨年演唱会预售为主，没有查到机票、元旦、春节早鸟或冰雪季的新动态。",
+    "去哪儿、美团：除去哪儿停服公告外没有官方新动态；搜到的多为非官方口令券软文，未收录。",
+    "滴滴、智行：没有与机票相关的新动态；智行 10.26.8 版更新说明未变。",
+    "Agoda、Booking、Traveloka、Klook、Skyscanner、Google Flights：没有窗口内可核实的机票新内容；Traveloka、Booking 的黑五机票活动开始时间早于本期或没有具体机制。",
+    "ChatGPT、Gemini、Perplexity、Copilot、豆包、千问、元宝及国内外航司：没有查到新的机票能力或购票流程 AI 新功能；中国航协机票退改团体标准尚未正式发布。",
+    "PhocusWire 定向检索报错，Skift、TechCrunch 未系统检索，海外可能有遗漏。"
+  ],
+  "featured": [
+    "umetrip-woxiangqu-launch",
+    "umetrip-minhang-ejia-transfer",
+    "umetrip-doudou-credit-score",
+    "expedia-acquire-kiwi-com",
+    "12306-hainan-suixinxing-pass",
+    "despegar-chatgpt-muse-agent-integration",
+    "tongcheng-vietjet-guangzhou-member-center-1125"
+  ],
+  "items": [
+    {
+      "id": "umetrip-woxiangqu-launch",
+      "platform": "umetrip",
+      "module": "feature",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "followUp": true,
+      "title": "航旅纵横“我想去”：先标记想去的城市，航司按热度放特价",
+      "summary": "旅客不用先订票、定日期，可以浏览各地节庆赛事和文旅活动，标记想去的城市；目的地意愿达到一定热度后，航司据此调配运力、定向释放特价机票和优惠。",
+      "detail": "新进展：上期只查到发布会预告，这次 11 月 24 日发布会正式推出，航旅纵横官方微博 11 月 25 日发帖称“我想去”已上线。页面提供各地节庆活动、演出赛事、特色体验等内容，旅客选好城市后可以直接买票，也可以只做标记。报道称后续会引入更多文旅资源和专属优惠。",
+      "insight": "这是从文旅内容到订机票的反向需求入口，OTA 平台可评估在目的地内容页加“想去”标记，沉淀需求信号用于和航司谈定向运价。",
+      "date": "2026-11-24",
+      "sources": [
+        {
+          "name": "南方+",
+          "url": "https://www.nfnews.com/content/KyllgPBeyD.html"
+        },
+        {
+          "name": "证券日报（腾讯新闻）",
+          "url": "http://news.qq.com/rain/a/20261125A0EEI100"
+        },
+        {
+          "name": "航旅纵横官方微博",
+          "url": "https://www.sina.cn/media/2537944652"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-minhang-ejia-transfer",
+      "platform": "umetrip",
+      "module": "list",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "followUp": true,
+      "title": "“民航e家”跨航司中转保障：前段航变，后段免退票手续费",
+      "summary": "购买带“民航e家”标识的中转机票，如果第一程延误或取消导致第二程无法出行，后段航班可免退票手续费，平台协助核实航变并自动向航司提供证明。",
+      "detail": "新进展：发布会推出的三款新品之一，支持航班自由拼接，同步上线畅游新疆专项中转活动，但报道没有给出具体航线和优惠。南方+写的是“平台上线”，证券日报称其为迭代产品，此前是否已有同名服务，各家说法不一。",
+      "insight": "OTA 自营中转拼接产品可以对照“前段航变后段免退票手续费＋平台自动出证明”的保障，并在列表页突出类似标识。",
+      "date": "2026-11-24",
+      "sources": [
+        {
+          "name": "南方+",
+          "url": "https://www.nfnews.com/content/KyllgPBeyD.html"
+        },
+        {
+          "name": "证券日报（腾讯新闻）",
+          "url": "http://news.qq.com/rain/a/20261125A0EEI100"
+        }
+      ]
+    },
+    {
+      "id": "umetrip-doudou-credit-score",
+      "platform": "umetrip",
+      "module": "feature",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "followUp": true,
+      "title": "航旅纵横“豆豆信用分”：按三年出行数据把旅客分为六级",
+      "summary": "平台滚动采集三年的购票、退改、乘机数据，从履约行为、文明乘机、民航知识学习、证件维护、反馈建议五个维度评定旅客信用等级。",
+      "detail": "新进展：发布会推出的三款新品之一。等级从低到高为萌豆、青豆、云豆、银豆、金豆、星豆，报道明确说明它不是消费积分，用户可在 App 内查询自己的等级。各等级对应哪些权益，报道里没有给出。",
+      "insight": "航司可能借信用分对守信旅客放宽退改等售后规则，OTA 平台需关注它是否成为航司直销渠道独有的退改权益。",
+      "date": "2026-11-24",
+      "sources": [
+        {
+          "name": "南方+",
+          "url": "https://www.nfnews.com/content/KyllgPBeyD.html"
+        },
+        {
+          "name": "证券日报（腾讯新闻）",
+          "url": "http://news.qq.com/rain/a/20261125A0EEI100"
+        }
+      ]
+    },
+    {
+      "id": "expedia-acquire-kiwi-com",
+      "platform": "expedia",
+      "module": "industry",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "high",
+      "title": "Expedia Group 宣布收购机票平台 Kiwi.com",
+      "summary": "Expedia Group 11 月 25 日宣布签署协议，收购捷克机票平台 Kiwi.com，把其机票供给、技术引擎和客服能力并入 Expedia 机票平台。",
+      "detail": "官方新闻稿称，交易将把 Expedia 在美国较强的机票业务延伸到欧洲，并为旗下消费品牌和 B2B 伙伴带来增长。Kiwi.com 2012 年成立，用自有技术帮旅客搜索和预订机票。交易金额未披露，仍需满足常规交割条件，预计 2027 年上半年完成。",
+      "insight": "Expedia 用收购补齐欧洲机票供给和技术，B2B 是明确受益方，OTA 平台需关注其在欧洲机票分销和 B2B 机票供给上的竞争。",
+      "date": "2026-11-25",
+      "sources": [
+        {
+          "name": "Expedia Group Investor Relations",
+          "url": "https://ir.expediagroup.com/news-and-events/news/news-details/2026/Expedia-Group-Announces-Agreement-to-Acquire-Kiwi-com-to-Augment-Flights-Capabilities/default.aspx"
+        }
+      ]
+    },
+    {
+      "id": "12306-hainan-suixinxing-pass",
+      "platform": "12306",
+      "module": "industry",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "title": "12306 推出海南环岛高铁“随心行”定期票",
+      "summary": "全国首批旅游通票试点产品 11 月 26 日推出，有效期内不限次乘坐海南环岛 25 座高铁车站间的列车。",
+      "detail": "“随心行”均为二等座，分 1 日、3 日、7 日三档，票价 139～669 元，儿童票按成人票价 5 折，市郊列车除外；有效期自启用当日起按自然日连续计算，不用提前锁定车次。在 12306 App“计次·定期票”专区的旅游模块购买。",
+      "insight": "冬季飞海南的旅客多了一种低价岛内交通，OTA 平台可考虑把海南机票和岛内高铁通票做组合推荐。",
+      "date": "2026-11-26",
+      "sources": [
+        {
+          "name": "环球网（转央视新闻）",
+          "url": "https://3w.huanqiu.com/a/24d596/4UBDT5hrf3L"
+        }
+      ]
+    },
+    {
+      "id": "despegar-chatgpt-muse-agent-integration",
+      "platform": "industry",
+      "subject": "Despegar",
+      "region": "international",
+      "aliases": [
+        "Despegar",
+        "Prosus",
+        "Sofía",
+        "ChatGPT",
+        "OpenAI",
+        "Meta Muse",
+        "Gemini"
+      ],
+      "module": "ai",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "mid",
+      "title": "拉美 OTA Despegar 接入 ChatGPT 和 Meta Muse，AI 客服贡献 8% 销售",
+      "summary": "据 Bloomberg Línea 采访转述，Despegar 已把产品接入 ChatGPT 和 Meta Muse，Gemini 在拉美上线后也会接入；自有 AI 代理 Sofía 贡献约 8% 的销售额，超过其 400 家线下门店。",
+      "detail": "Despegar 是 Muse 在墨西哥上线时的首批合作方之一，Muse 内付款用 Stripe Link 生成的一次性虚拟卡。转述报道没有说明接入的是机票还是全品类，也没有说明在 ChatGPT 内能否直接付款。Bloomberg Línea 原文返回 403 未能直接核对，以上来自转述文章。",
+      "insight": "航司限制 AI 代理的同时，OTA 主动接入各家通用代理争取流量，OTA 平台可评估海外 AI 代理平台的接入节奏，用退改和履约兜底抵消品牌在代理渠道里变弱的影响。",
+      "date": "2026-11-25",
+      "sources": [
+        {
+          "name": "El Ecosistema Startup",
+          "url": "https://ecosistemastartup.com/despegar-abre-su-catalogo-a-chatgpt-y-muse-de-meta/"
+        },
+        {
+          "name": "La Prensa IA",
+          "url": "https://laprensaia.com/tu-proximo-viaje-podrias-reservarlo-hablando-con-chatgpt-o-con-la-ia-de-meta/"
+        },
+        {
+          "name": "Bloomberg Línea（原文 403，未能直接核对）",
+          "url": "https://www.bloomberglinea.com/latinoamerica/argentina/despegar-se-abre-a-chatgpt-y-muse-mientras-aerolineas-y-gigantes-del-e-commerce-se-resisten/"
+        }
+      ]
+    },
+    {
+      "id": "tongcheng-vietjet-guangzhou-member-center-1125",
+      "platform": "tongcheng",
+      "module": "campaign",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "mid",
+      "title": "同程×越捷航空：广州白云机场会员中心打卡抽越南免票",
+      "summary": "同程机票官方微博 11 月 25 日发布与越捷航空的联合活动，在广州白云机场 T2 到达区的同程会员中心线下打卡抽奖，持续到 12 月 13 日。",
+      "detail": "奖品包括代言人周边、越捷航空玩偶，大奖为越捷往返越南免费机票（含税、7kg 手提、20kg 托运）。线上可在 App 内搜“越捷航空”领专属机票券，券额 50 元只在搜索摘要中看到，打开的页面正文被截断，未能确认。",
+      "insight": "同程把机场线下会员中心、代言人周边和航司联名券捆在一起给单个航司导流，OTA 平台可评估机场线下触点的航司联名拉新。",
+      "date": "2026-11-25",
+      "sources": [
+        {
+          "name": "同程机票官方微博",
+          "url": "https://sina.cn/media/5987108147"
+        },
+        {
+          "name": "越捷航空 Vietjet 微博",
+          "url": "https://www.sina.cn/media/9048140470"
+        }
+      ]
+    },
+    {
+      "id": "tongcheng-app-1154-wednesday-fuel",
+      "platform": "tongcheng",
+      "module": "campaign",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "low",
+      "title": "同程 App 11.5.4 更新日志写“周三免燃油”",
+      "summary": "同程旅行 App 11 月 25 日更新到 11.5.4 版，更新日志写有“特价机票 错峰享补贴，周三免燃油”和“国际畅游 全球随心飞，最高减 ¥1111”。",
+      "detail": "来源是第三方应用商店的一句话更新日志，看不到活动规则，也无法判断是否为本期新上线的活动，所以标为待核实。",
+      "insight": "固定星期免燃油的错峰权益容易记，机票产品团队可考虑在淡季做按周固定的权益日。",
+      "date": "2026-11-25",
+      "sources": [
+        {
+          "name": "小米应用商店·同程旅行",
+          "url": "https://m.app.mi.com/details?id=com.tongcheng.android"
+        }
+      ]
+    }
+  ]
+}

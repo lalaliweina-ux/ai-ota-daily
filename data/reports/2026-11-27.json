@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-27",
+  "window": {
+    "from": "2026-11-24",
+    "to": "2026-11-27"
+  },
+  "note": "本期收录 2026-11-24 至 11-27 发布、且前几期未收录的内容，可核实的新动态较少，共 3 条。其余 15 家平台在此期间没有查到可核实的新动态，详见“本期未覆盖”。",
+  "highlights": [
+    "航旅纵横三款新品公布细则（央视网 11 月 25 日）：“民航e家”在第一程延误或取消、导致中转衔接不足 120 分钟时，平台出证明并对接航司免手续费退第二程；“我想去”标记人数达 5000、10000 人分别解锁对应档位机票券。",
+    "Firecrawl 11 月 24 日给 AI 代理上线实时航班追踪，可查每天 10 万多个航班和 3900 多个机场的延误、取消、地面停止和安检排队。",
+    "easyJet holidays 11 月 25 日表示，旅行代理商可以用 Meta Muse 做研究和规划，但仍须通过同业门户下单才能拿到优惠价。"
+  ],
+  "watch": [
+    "铁路电子发票新规 12 月 1 日生效：本期仍没有新的执行细则或第三方平台调整，下周一那期核对生效后各平台开票入口的变化。",
+    "12306 国际空铁联运的上线时间与覆盖线路，本期没有新信息。",
+    "航旅纵横“豆豆信用分”各等级的具体权益、“民航e家”覆盖的航司和航线，仍未公开。",
+    "去哪儿网页版机票停服公告：本期抓取页面时已不再显示这条公告，年份仍未确认，可在浏览器中人工打开核对。"
+  ],
+  "gaps": [
+    "同程、飞猪、美团：没有查到窗口内可核实的机票新功能或活动；美团搜到的仍是非官方口令券软文。",
+    "去哪儿：11 月 26 日有两篇引用去哪儿秋假、冰雪航线数据的报道，但原文页面打不开，数字无法核实，未收录。",
+    "滴滴、智行：没有与机票相关的新动态。",
+    "12306：车次编排改革（11 月 25 日起实施）的公告日期早于本期，原文链接也打不开，未收录。",
+    "Agoda、Booking、Expedia、Traveloka、Klook、Skyscanner、Google Flights：没有窗口内可核实的机票新内容；各家黑五机票活动开始时间早于本期，且没有具体机制。",
+    "ChatGPT、Gemini、豆包、千问等 AI 助手及国内外航司：没有查到新的机票能力或购票流程 AI 新功能；部分搜索连接中断，可能有遗漏。"
+  ],
+  "featured": [
+    "umetrip-new-products-rule-details",
+    "firecrawl-agent-live-flight-tracking",
+    "easyjet-holidays-muse-trade-guidance"
+  ],
+  "items": [
+    {
+      "id": "umetrip-new-products-rule-details",
+      "platform": "umetrip",
+      "module": "feature",
+      "channel": "app",
+      "kind": "new",
+      "confidence": "high",
+      "followUp": true,
+      "title": "航旅纵横三款新品公布细则：中转衔接不足 120 分钟可免费退后段",
+      "summary": "央视网 11 月 25 日报道了三款新品的具体规则：“民航e家”的触发条件、“我想去”的人数阶梯解锁机票券、“豆豆信用分”的查看入口。",
+      "detail": "新进展：上期只收录了产品定位。“民航e家”：购买带该标签的机票，若第一程取消或延误导致与第二程中转衔接不足 120 分钟或无法成行，旅客申请第二程非自愿退票时，平台主动核实航班情况、出具证明，并对接航司免手续费退票。“我想去”设阶梯解锁，标记人数达到 5000 人、10000 人时分别解锁对应档位的机票优惠券。“豆豆信用分”可在 App 首页、机票入口或“我的”板块查看。各信用等级的具体权益仍未公开。",
+      "insight": "“衔接不足 120 分钟即可免费退后段”是很清晰的中转兜底标准，OTA 自营中转产品可以对照这条线在列表页明示保障规则。",
+      "date": "2026-11-25",
+      "sources": [
+        {
+          "name": "央视网",
+          "url": "https://auto.cctv.com/2026/11/25/ARTI5xlfCMGDJs0mWIBKb2cD261125.shtml"
+        },
+        {
+          "name": "南方+",
+          "url": "https://www.nfnews.com/content/KyllgPBeyD.html"
+        }
+      ]
+    },
+    {
+      "id": "firecrawl-agent-live-flight-tracking",
+      "platform": "industry",
+      "subject": "Firecrawl",
+      "region": "international",
+      "aliases": [
+        "Firecrawl",
+        "MCP",
+        "ChatGPT",
+        "Claude",
+        "航班动态"
+      ],
+      "module": "ai",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "high",
+      "title": "Firecrawl 给 AI 代理上线实时航班追踪",
+      "summary": "Firecrawl 11 月 24 日宣布，AI 代理可通过其插件追踪每天 10 万多个航班，查看 3900 多个机场的延误和取消，以及地面停止和安检排队。",
+      "detail": "以上能力来自 Firecrawl 官方更新日志。官方页面只写“Firecrawl 插件”和“你的 AI 代理”，没有列出接入渠道。Sulat 11 月 25 日的报道称，这项能力通过 ChatGPT 和 Codex 插件、Claude 连接器、MCP 服务器和命令行提供，数据来自 FlightAware、FlightStats、FAA 等，按积分计费；这部分没有官方出处。",
+      "insight": "通用 AI 代理正在通过第三方工具拿到航班动态这类行中数据，主流 OTA 的航变提醒和行中服务可以考虑以 MCP 形式开放，避免这部分入口被工具商占住。",
+      "date": "2026-11-24",
+      "sources": [
+        {
+          "name": "Firecrawl 更新日志",
+          "url": "https://www.firecrawl.dev/changelog/live-flight-tracking"
+        },
+        {
+          "name": "Sulat News",
+          "url": "https://news.sulat.com/2026/11/25/firecrawl-flight-tracking/"
+        }
+      ]
+    },
+    {
+      "id": "easyjet-holidays-muse-trade-guidance",
+      "platform": "industry",
+      "subject": "easyJet holidays",
+      "region": "international",
+      "aliases": [
+        "easyJet",
+        "易捷航空",
+        "Meta Muse",
+        "Muse",
+        "Meta"
+      ],
+      "module": "industry",
+      "channel": "all",
+      "kind": "new",
+      "confidence": "high",
+      "followUp": true,
+      "title": "easyJet holidays：代理商可用 Muse 做研究，但须走同业门户下单",
+      "summary": "easyJet 和 easyJet holidays 数字总监 Ian Chambers 表示，旅行代理商可以把 Muse 当作研究和规划行程的辅助工具，但仍须通过 easyJet holidays 同业门户下单，才能拿到有竞争力的价格。",
+      "detail": "新进展：前几期已收录 Muse 英国上线及 easyJet 接入，这次是 easyJet 对同业渠道的表态。报道没有提到代理商通过 Muse 下单的佣金安排。Travel Weekly 写 Muse 英国上线日为 11 月 25 日，Meta 新闻稿标注为 11 月 23 日，两者不一致。",
+      "insight": "easyJet 让消费者经 AI 代理下单，同业价格和下单仍留在自有门户，航司会把 AI 代理渠道和分销渠道分开定价管理，主流 OTA同业业务需要关注。",
+      "date": "2026-11-25",
+      "sources": [
+        {
+          "name": "Travel Weekly UK",
+          "url": "https://travelweekly.co.uk/news/easyjet-holidays-says-trade-can-use-new-ai-agent-muse-as-assistive-tool"
+        }
+      ]
+    }
+  ]
+}
