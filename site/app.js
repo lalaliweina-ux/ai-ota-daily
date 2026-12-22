@@ -105,6 +105,12 @@
   }, { passive: true });
 
   document.addEventListener('mousemove', e => {
+    const fan = e.target.closest('.fan-card');
+    if (fan) {
+      const r = fan.getBoundingClientRect();
+      fan.style.setProperty('--gx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+      fan.style.setProperty('--gy', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+    }
     const card = e.target.closest('.card');
     if (!card) return;
     const rect = card.getBoundingClientRect();
@@ -432,14 +438,12 @@
       else if (off === -2 && n >= 5) pos = '-2';
       else if (off === 2 && n >= 5) pos = '2';
 
-      const pal = it.uCat === 'ai' ? AI_PALETTES[idx % AI_PALETTES.length] : OTA_PALETTES[idx % OTA_PALETTES.length];
-      const [bg, aura] = pal;
+      const aura = it.uCat === 'ai' ? 'rgba(64, 124, 255, 0.34)' : 'rgba(56, 189, 248, 0.32)';
       const brand = who(it);
       const svg = brandSvgFor(it, brand);
 
-      return `<article class="fan-card" data-cat="${it.uCat}" data-pos="${pos}" data-fan-idx="${idx}" data-fan-id="${esc(it.id)}" style="--fan-bg:${bg};--aura:${aura}">
+      return `<article class="fan-card" data-cat="${it.uCat}" data-pos="${pos}" data-fan-idx="${idx}" data-fan-id="${esc(it.id)}" style="--aura:${aura}">
         <div class="fan-card-aura"></div>
-        <div class="fan-card-glyph">${esc(it.pushRank)}</div>
         <div class="fan-card-top">
           <div class="fan-meta">
             <div class="fan-brand-lockup">
@@ -449,13 +453,16 @@
                 <span class="fan-subcat">${it.uCat === 'ai' ? 'AI 前沿首发' : 'OTA 竞品动态'}</span>
               </div>
             </div>
-            <span class="fan-rank">NO.${esc(it.pushRank)}</span>
+            <span class="fan-rank">${esc(it.pushRank)}</span>
           </div>
           <h3>${esc(sanitizeText(it.title))}</h3>
         </div>
         <div class="fan-card-bottom">
           <p class="fan-sum">${esc(sanitizeText(it.summary))}</p>
-          <button type="button" class="fan-open-pill" data-open-fan="${esc(it.id)}">查看解读 ↗</button>
+          <div class="fan-foot-row">
+            <span class="fan-prov"><i></i>${esc(it.srcLabel)}</span>
+            <button type="button" class="fan-open-pill" data-open-fan="${esc(it.id)}">查看解读 ↗</button>
+          </div>
         </div>
       </article>`;
     }).join('');
@@ -465,6 +472,11 @@
     ).join('');
 
     return `<div class="fan-stage-wrap">
+      <div class="fan-ambient" aria-hidden="true">
+        <span class="fan-orb o1"></span>
+        <span class="fan-orb o2"></span>
+        <span class="fan-orb o3"></span>
+      </div>
       <div class="fan-stage" id="fan-stage">${cardsHtml}</div>
       ${n > 1 ? `<div class="fan-controls">
         <button type="button" class="fan-nav-btn" data-fan-step="-1" aria-label="上一条">←</button>
@@ -477,57 +489,49 @@
   function applyContinuousFanTransform(el, off, n) {
     const isMob = window.innerWidth <= 640;
     const isTab = window.innerWidth > 640 && window.innerWidth <= 960;
-    const step1X = isMob ? 196 : (isTab ? 220 : 295);
-    const step2X = isMob ? 150 : 250;
+    const step1X = isMob ? 186 : (isTab ? 215 : 275);
+    const step2X = isMob ? 148 : 240;
     const maxVis = isMob ? 1.85 : (n >= 5 && !isTab ? 2.6 : 1.75);
     const abs = Math.abs(off);
     if (abs > maxVis) {
       el.style.opacity = '0';
       el.style.pointerEvents = 'none';
       el.style.zIndex = '1';
-      el.style.transform = 'translate3d(0, 36px, -300px) scale(0.72)';
-      el.style.filter = 'none';
+      el.style.transform = 'perspective(1200px) translate3d(0, 36px, 0) scale(0.72)';
       return;
     }
-    let x, y, z, rotY, sc, op, bl;
+    let x, y, rotY, sc, op;
     const s = Math.sign(off);
     const centerScale = isMob ? 1.0 : 1.04;
-    const sideScale = isMob ? 0.88 : 0.93;
-    const sideOp = isMob ? 0.62 : 0.84;
-    const sideRot = isMob ? 18 : 22;
+    const sideScale = isMob ? 0.88 : 0.92;
+    const sideOp = isMob ? 0.68 : 0.84;
+    const sideRot = isMob ? 17 : 19;
     if (abs <= 1) {
       const t = abs;
       x = s * (step1X * t);
-      y = (isMob ? 12 : 16) * t;
-      z = (isMob ? 20 : 40) + (-100 * t);
+      y = (isMob ? 12 : 14) * t;
       rotY = -s * (sideRot * t);
       sc = centerScale - (centerScale - sideScale) * t;
       op = 1 - (1 - sideOp) * t;
-      bl = isMob ? 0.4 * t : 0;
     } else if (abs <= 2) {
       const t = abs - 1;
       x = s * (step1X + step2X * t);
-      y = (isMob ? 12 : 16) + 18 * t;
-      z = (isMob ? -80 : -70) - 120 * t;
-      rotY = -s * (sideRot + 10 * t);
+      y = (isMob ? 12 : 14) + 16 * t;
+      rotY = -s * (sideRot + 9 * t);
       sc = sideScale - 0.09 * t;
-      op = sideOp - (isMob ? sideOp : 0.42) * t;
-      bl = (isMob ? 0.4 : 0) + 1.2 * t;
+      op = sideOp - (isMob ? sideOp : 0.38) * t;
     } else {
       const t = Math.min(1, (abs - 2) / 0.6);
-      x = s * (step1X + step2X + 140 * t);
-      y = 34 + 12 * t;
-      z = -190 - 110 * t;
-      rotY = -s * (32 + 6 * t);
-      sc = 0.84 - 0.12 * t;
-      op = 0.42 * (1 - t);
-      bl = 1.2 + 1.2 * t;
+      x = s * (step1X + step2X + 130 * t);
+      y = 30 + 12 * t;
+      rotY = -s * (28 + 6 * t);
+      sc = 0.83 - 0.11 * t;
+      op = 0.46 * (1 - t);
     }
     el.style.pointerEvents = op > 0.12 ? 'auto' : 'none';
     el.style.zIndex = String(Math.round(20 - abs * 6));
     el.style.opacity = op.toFixed(3);
-    el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-    el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : 'none';
+    el.style.transform = `perspective(1200px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateY(${rotY.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
   }
 
   function clearInlineFanStyles(stage) {
