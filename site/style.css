@@ -309,56 +309,19 @@ mark { background: rgba(44, 97, 254, 0.38); color: #fff; padding: 0 4px; border-
 }
 .giga-white-pill-select:hover { background-color: #ffffff; }
 
-/* ==================== APPLE VISION-OS SPATIAL FROSTED GLASS 3D STAGE ==================== */
+/* ==================== 3D PERSPECTIVE FAN STAGE WITH BRAND EMBLEMS ==================== */
 .fan-stage-wrap {
   position: relative;
-  padding: 10px 0 26px;
+  padding: 6px 0 22px;
 }
-
-/* Soft multi-hue ambient light behind the stage — diffused evenly so glass glows smoothly without harsh box seams */
-.fan-ambient {
-  position: absolute;
-  inset: -20px 0 10px;
-  pointer-events: none;
-  z-index: 0;
-  overflow: visible;
-}
-.fan-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(72px);
-}
-.fan-orb.o1 {
-  width: 440px;
-  height: 270px;
-  left: 50%;
-  top: 14%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(58, 114, 255, 0.44) 0%, rgba(44, 97, 254, 0.14) 68%, transparent 100%);
-}
-.fan-orb.o2 {
-  width: 320px;
-  height: 240px;
-  left: calc(50% - 360px);
-  top: 24%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, transparent 72%);
-}
-.fan-orb.o3 {
-  width: 320px;
-  height: 240px;
-  left: calc(50% + 60px);
-  top: 22%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, transparent 72%);
-}
-
-/* NOTE: Do NOT set transform-style: preserve-3d on .fan-stage so Chrome/Safari render real backdrop-filter blur across overlapping cards! */
 .fan-stage {
   position: relative;
-  z-index: 2;
-  height: 364px;
+  height: 356px;
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 1300px;
+  transform-style: preserve-3d;
   cursor: grab;
   touch-action: pan-y;
 }
@@ -367,77 +330,75 @@ mark { background: rgba(44, 97, 254, 0.38); color: #fff; padding: 0 4px; border-
 
 .fan-card {
   position: absolute;
-  width: 312px;
-  height: 344px;
-  border-radius: 28px;
-  padding: 23px 24px 20px;
+  width: 298px;
+  height: 336px;
+  border-radius: 24px;
+  padding: 21px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  /* Authentic Apple visionOS Dark Frosted Glass Material:
-     Smoky-sapphire translucent body + 46px heavy optical frost + interactive specular highlight */
-  background:
-    radial-gradient(280px circle at var(--gx, 24%) var(--gy, 14%), rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.0) 66%),
-    linear-gradient(155deg, rgba(62, 82, 132, 0.48) 0%, rgba(24, 33, 58, 0.62) 48%, rgba(15, 21, 40, 0.72) 100%);
-  backdrop-filter: blur(46px) saturate(180%) brightness(1.05);
-  -webkit-backdrop-filter: blur(46px) saturate(180%) brightness(1.05);
-  border: 0;
-  box-shadow:
-    0 32px 68px -14px rgba(2, 5, 15, 0.72),
-    0 12px 26px -8px rgba(3, 7, 20, 0.5),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.46),
-    inset 0 -1px 1px rgba(145, 185, 255, 0.1);
+  border: 1px solid rgba(145, 178, 255, 0.22);
+  box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.76), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   cursor: pointer;
-  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.54s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease, filter 0.52s ease, border-color 0.3s ease;
   user-select: none;
-  will-change: transform, opacity;
+  background: var(--fan-bg, linear-gradient(160deg, #162a66 0%, #0b1020 100%));
 }
-
-/* 1px Directional Specular Glass Rim Light (Apple visionOS signature variable rim reflection) */
 .fan-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    138deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.2) 30%,
-    rgba(255, 255, 255, 0.06) 62%,
-    rgba(140, 185, 255, 0.36) 100%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* Soft top-edge curved glass specular reflection */
-.fan-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 46%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.0) 100%);
-  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 11, 22, 0.16) 0%, rgba(8, 11, 22, 0.64) 58%, rgba(7, 9, 17, 0.92) 100%);
   z-index: 1;
 }
+/* Differentiated subtle architectural pattern: AI dot-matrix vs OTA flight-orbit */
+.fan-card[data-cat="ai"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(145, 182, 255, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(circle at 85% 15%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 85% 15%, #000 0%, transparent 72%);
+  z-index: 1;
+  pointer-events: none;
+}
+.fan-card[data-cat="ota"]::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.24);
+  box-shadow: inset 0 0 0 28px transparent, 0 0 0 32px rgba(56, 189, 248, 0.05);
+  z-index: 1;
+  pointer-events: none;
+}
 
-/* Subtle tint accent aura inside the glass (cobalt for AI, sky-cyan for OTA) */
 .fan-card-aura {
   position: absolute;
-  right: -36px;
-  bottom: -36px;
-  width: 185px;
-  height: 185px;
+  right: -30px;
+  bottom: -30px;
+  width: 190px;
+  height: 190px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--aura, rgba(68, 122, 255, 0.32)) 0%, transparent 72%);
+  background: radial-gradient(circle, var(--aura, rgba(44, 97, 254, 0.48)) 0%, transparent 70%);
   z-index: 0;
+  pointer-events: none;
+}
+.fan-card-glyph {
+  position: absolute;
+  right: 16px;
+  bottom: 44px;
+  font-family: var(--mono);
+  font-size: 82px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(145, 180, 255, 0.075);
+  z-index: 1;
   pointer-events: none;
 }
 
@@ -450,177 +411,128 @@ mark { background: rgba(44, 97, 254, 0.38); color: #fff; padding: 0 4px; border-
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 .fan-brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   min-width: 0;
 }
-/* Apple Squircle Jewel Glass Icon Tile */
 .fan-emblem {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0.5px rgba(255, 255, 255, 0.45);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   color: #ffffff;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  backdrop-filter: blur(8px);
 }
-.fan-emblem svg { width: 18px; height: 18px; display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2)); }
+.fan-emblem svg { width: 17px; height: 17px; display: block; }
 .fan-brand-meta {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 .fan-who {
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 12.5px;
+  font-weight: 700;
   color: #ffffff;
-  line-height: 1.22;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .fan-subcat {
-  font-size: 11px;
-  color: rgba(235, 242, 255, 0.62);
+  font-size: 10.5px;
+  color: rgba(205, 220, 255, 0.65);
   margin-top: 2px;
 }
 .fan-rank {
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  padding: 3.5px 9px;
+  font-weight: 700;
+  padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.88);
   flex-shrink: 0;
 }
 
 .fan-card h3 {
   margin: 0;
-  font-size: 17.5px;
-  font-weight: 650;
-  line-height: 1.4;
-  letter-spacing: -0.022em;
-  color: #ffffff;
-  text-shadow: 0 1px 10px rgba(4, 8, 20, 0.22);
+  font-size: 16.8px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: #fff;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .fan-sum {
-  margin: 0 0 15px;
-  font-size: 12.8px;
-  line-height: 1.56;
-  color: rgba(238, 244, 255, 0.75);
+  margin: 10px 0 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(220, 230, 255, 0.72);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
-/* Specular hairline footer bar inside each Apple glass card */
-.fan-foot-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 13px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-.fan-prov {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: rgba(235, 242, 255, 0.66);
-}
-.fan-prov i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #75a2ff;
-  box-shadow: 0 0 6px #75a2ff;
-}
-.fan-card[data-cat="ota"] .fan-prov i {
-  background: #38bdf8;
-  box-shadow: 0 0 6px #38bdf8;
-}
-
-/* Apple visionOS translucent glass capsule button */
 .fan-open-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  gap: 6px;
+  border: 0;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 999px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.36);
-  transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
-}
-.fan-card[data-pos="0"] .fan-open-pill {
-  background: rgba(255, 255, 255, 0.88);
-  color: #0a1020;
-  border-color: #ffffff;
-}
-.fan-card:hover .fan-open-pill {
-  transform: translateY(-1px);
   background: #ffffff;
   color: #070910;
-  border-color: #ffffff;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6.5px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform .15s, background .15s, color .15s;
 }
+.fan-card:hover .fan-open-pill { transform: translateY(-1px); background: #2C61FE; color: #fff; }
 
-/* Per-card perspective(1200px) so real backdrop-filter frosted blur composites across overlapping cards! */
 .fan-card[data-pos="0"] {
-  transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1.04);
+  transform: translate3d(0, 0, 40px) rotateY(0deg) scale(1.04);
   z-index: 10;
   opacity: 1;
-  box-shadow:
-    0 36px 76px -16px rgba(2, 5, 16, 0.72),
-    0 14px 30px -8px rgba(10, 25, 70, 0.38),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+  border-color: rgba(130, 168, 255, 0.52);
 }
 .fan-card[data-pos="-1"] {
-  transform: perspective(1200px) translate3d(-275px, 15px, 0) rotateY(20deg) scale(0.92);
+  transform: translate3d(-295px, 16px, -70px) rotateY(22deg) scale(0.93);
   z-index: 7;
-  opacity: 0.82;
+  opacity: 0.84;
 }
 .fan-card[data-pos="1"] {
-  transform: perspective(1200px) translate3d(275px, 15px, 0) rotateY(-20deg) scale(0.92);
+  transform: translate3d(295px, 16px, -70px) rotateY(-22deg) scale(0.93);
   z-index: 7;
-  opacity: 0.82;
+  opacity: 0.84;
 }
 .fan-card[data-pos="-2"] {
-  transform: perspective(1200px) translate3d(-515px, 32px, 0) rotateY(29deg) scale(0.83);
+  transform: translate3d(-545px, 34px, -190px) rotateY(32deg) scale(0.84);
   z-index: 4;
-  opacity: 0.44;
+  opacity: 0.42;
+  filter: blur(1.2px);
 }
 .fan-card[data-pos="2"] {
-  transform: perspective(1200px) translate3d(515px, 32px, 0) rotateY(-29deg) scale(0.83);
+  transform: translate3d(545px, 34px, -190px) rotateY(-32deg) scale(0.84);
   z-index: 4;
-  opacity: 0.44;
+  opacity: 0.42;
+  filter: blur(1.2px);
 }
 .fan-card[data-pos="hidden"] {
-  transform: perspective(1200px) translate3d(0, 36px, 0) scale(0.72);
+  transform: translate3d(0, 40px, -320px) scale(0.7);
   opacity: 0;
   pointer-events: none;
   z-index: 1;
@@ -1174,9 +1086,9 @@ mark { background: rgba(44, 97, 254, 0.38); color: #fff; padding: 0 4px; border-
 .quick-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 8, 18, 0.52);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(4, 6, 13, 0.74);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   animation: qmFade .2s ease;
 }
 @keyframes qmFade { from { opacity: 0; } to { opacity: 1; } }
@@ -1184,7 +1096,6 @@ mark { background: rgba(44, 97, 254, 0.38); color: #fff; padding: 0 4px; border-
   from { opacity: 0; transform: translateY(12px) scale(0.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-/* True Apple visionOS translucent glass sheet */
 .quick-dialog {
   position: relative;
   z-index: 2;
@@ -1193,12 +1104,10 @@ mark { background: rgba(44, 97, 254, 0.38); color: #fff; padding: 0 4px; border-
   max-height: min(86vh, 760px);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(150deg, rgba(36, 48, 82, 0.62) 0%, rgba(16, 22, 42, 0.72) 100%);
-  backdrop-filter: blur(42px) saturate(190%) brightness(1.06);
-  -webkit-backdrop-filter: blur(42px) saturate(190%) brightness(1.06);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 26px;
-  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72), inset 0 1px 0.5px rgba(255, 255, 255, 0.42);
+  background: linear-gradient(180deg, rgba(19, 26, 46, 0.96) 0%, rgba(11, 15, 27, 0.98) 100%);
+  border: 1px solid rgba(130, 168, 255, 0.3);
+  border-radius: 22px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   overflow: hidden;
   animation: qmPop .26s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1440,8 +1349,8 @@ mark { background: rgba(44, 97, 254, 0.38); color: #fff; padding: 0 4px; border-
   .cards, .card.has-shot, .whitelist-grid { grid-template-columns: 1fr; }
   .card.has-shot { grid-column: span 1; }
   .fan-card[data-pos="-2"], .fan-card[data-pos="2"] { opacity: 0; pointer-events: none; }
-  .fan-card[data-pos="-1"] { transform: perspective(1200px) translate3d(-210px, 14px, 0) rotateY(18deg) scale(0.89); }
-  .fan-card[data-pos="1"] { transform: perspective(1200px) translate3d(210px, 14px, 0) rotateY(-18deg) scale(0.89); }
+  .fan-card[data-pos="-1"] { transform: translate3d(-220px, 16px, -90px) rotateY(20deg) scale(0.89); }
+  .fan-card[data-pos="1"] { transform: translate3d(220px, 16px, -90px) rotateY(-20deg) scale(0.89); }
 }
 
 /* ==================== H5 & MOBILE ADAPTIVE (<= 640px) ==================== */
@@ -1502,13 +1411,14 @@ mark { background: rgba(44, 97, 254, 0.38); color: #fff; padding: 0 4px; border-
   .giga-white-pill-select { width: 100%; height: 38px; font-size: 14px; border-radius: 9px; }
 
   .fan-stage-wrap { padding: 4px 0 14px; }
-  .fan-stage { height: 328px; }
-  .fan-card { width: min(286px, 78vw); height: 314px; padding: 19px 19px 16px; border-radius: 24px; }
-  .fan-card h3 { font-size: 16px; line-height: 1.38; }
-  .fan-sum { font-size: 12.2px; margin: 0 0 12px; }
-  .fan-card[data-pos="0"] { transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0deg) scale(1); }
-  .fan-card[data-pos="-1"] { transform: perspective(1100px) translate3d(-182px, 12px, 0) rotateY(17deg) scale(0.88); opacity: 0.68; }
-  .fan-card[data-pos="1"] { transform: perspective(1100px) translate3d(182px, 12px, 0) rotateY(-17deg) scale(0.88); opacity: 0.68; }
+  .fan-stage { height: 322px; }
+  .fan-card { width: min(280px, 77vw); height: 308px; padding: 18px; border-radius: 20px; }
+  .fan-card h3 { font-size: 15.8px; line-height: 1.38; }
+  .fan-sum { font-size: 12.2px; margin: 8px 0 12px; }
+  .fan-card-glyph { font-size: 68px; bottom: 42px; }
+  .fan-card[data-pos="0"] { transform: translate3d(0, 0, 20px) rotateY(0deg) scale(1); }
+  .fan-card[data-pos="-1"] { transform: translate3d(-196px, 12px, -80px) rotateY(18deg) scale(0.88); opacity: 0.62; filter: blur(0.4px); }
+  .fan-card[data-pos="1"] { transform: translate3d(196px, 12px, -80px) rotateY(-18deg) scale(0.88); opacity: 0.62; filter: blur(0.4px); }
 
   .content-stage { padding: 22px 0 48px; }
   .subpage-hero { padding: calc(104px + env(safe-area-inset-top, 0px)) 0 20px; }
