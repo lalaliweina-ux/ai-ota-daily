@@ -4,33 +4,89 @@
   const $ = id => document.getElementById(id);
   const view = $('view');
   const headerEl = $('site-header');
+  const quickModal = $('quick-modal');
+  const quickDialog = $('quick-dialog');
 
   const UNIFIED_CATS = [
     ['all', '全部'],
     ['ai', '✦ AI 内容'],
-    ['ota', '🎯 OTA 竞品动态']
+    ['ota', '🎯 OTA 竞品']
   ];
   const CAT_LABELS = {
     ai: 'AI 内容',
-    ota: 'OTA 竞品动态'
+    ota: 'OTA 竞品'
   };
   const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   const FULL_WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  const DAILY_MAX_PUSH = 10;
 
   function liveTodayLabel() {
     const now = new Date();
     return `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · ${FULL_WEEK[now.getDay()]}`;
   }
-  const DAILY_MAX_PUSH = 10;
 
-  // Atmospheric #2C61FE cobalt & indigo gradient palettes for the 3D showcase fan cards
-  const FAN_PALETTES = [
-    ['linear-gradient(155deg, #162a66 0%, #0b1020 100%)', 'rgba(44, 97, 254, 0.52)'],
-    ['linear-gradient(155deg, #1e2356 0%, #0c0f1d 100%)', 'rgba(99, 102, 241, 0.45)'],
-    ['linear-gradient(155deg, #123055 0%, #0a111e 100%)', 'rgba(56, 189, 248, 0.42)'],
-    ['linear-gradient(155deg, #1a285c 0%, #0b0e1b 100%)', 'rgba(44, 97, 254, 0.44)'],
-    ['linear-gradient(155deg, #15344d 0%, #0b111c 100%)', 'rgba(59, 130, 246, 0.42)']
+  // Differentiated palettes: Cobalt-Indigo for AI, Aero-Cyan/Sapphire for OTA
+  const AI_PALETTES = [
+    ['linear-gradient(155deg, #162b6b 0%, #0a1020 100%)', 'rgba(44, 97, 254, 0.52)'],
+    ['linear-gradient(155deg, #1e235c 0%, #0b0e1e 100%)', 'rgba(99, 102, 241, 0.48)'],
+    ['linear-gradient(155deg, #192d63 0%, #0b0f1d 100%)', 'rgba(59, 130, 246, 0.46)']
   ];
+  const OTA_PALETTES = [
+    ['linear-gradient(155deg, #103352 0%, #09121e 100%)', 'rgba(56, 189, 248, 0.46)'],
+    ['linear-gradient(155deg, #11384a 0%, #0a121b 100%)', 'rgba(20, 184, 166, 0.42)']
+  ];
+
+  // Crisp Monochrome Geometric Brand Vector Icons (24x24)
+  const BRAND_ICONS = {
+    openai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4.5 4.5 0 0 1 3.9 2.25l3.1 5.37a4.5 4.5 0 0 1 0 4.5l-3.1 5.38a4.5 4.5 0 0 1-7.8 0l-3.1-5.38a4.5 4.5 0 0 1 0-4.5l3.1-5.37A4.5 4.5 0 0 1 12 3Z"/><circle cx="12" cy="12" r="3.2"/></svg>',
+    gemini: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C12.4 7.3 16.7 11.6 22 12C16.7 12.4 12.4 16.7 12 22C11.6 16.7 7.3 12.4 2 12C7.3 11.6 11.6 7.3 12 2Z"/></svg>',
+    figma: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 3h3v6H9a3 3 0 0 1 0-6Z"/><path d="M12 3h3a3 3 0 0 1 0 6h-3V3Z"/><path d="M12 9h3a3 3 0 1 1 0 6h-3V9Z"/><path d="M9 9h3v6H9a3 3 0 0 1 0-6Z"/><path d="M9 15h3v3a3 3 0 1 1-3-3Z"/></svg>',
+    claude: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4M7.5 3.8l9 16.4M16.5 3.8l-9 16.4"/></svg>',
+    kling: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 15.5 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>',
+    cursor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5L20.5 7.5V16.5L12 21.5L3.5 16.5V7.5L12 2.5Z"/><path d="M12 12L20.5 7.5M12 12V21.5M12 12L3.5 7.5"/></svg>',
+    midjourney: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L5 17h14L12 4Z"/><path d="M3 20c3-1 6 1 9 0s6 1 9 0"/></svg>',
+    doubao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9.2" cy="11" r="1.2" fill="currentColor"/><circle cx="14.8" cy="11" r="1.2" fill="currentColor"/><path d="M9 15.2c1.6 1.3 4.4 1.3 6 0"/></svg>',
+    fliggy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5L21 4l-6.5 16-3.5-6-8-1.5Z"/></svg>',
+    tongcheng: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><polygon points="10 10 16 8 14 14 8 16 10 10" fill="currentColor" stroke="none"/></svg>',
+    qunar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8M12 3.6c2.6 2.4 2.6 14.4 0 16.8M12 3.6c-2.6 2.4-2.6 14.4 0 16.8"/></svg>',
+    meituan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M8 6V4.5a4 4 0 0 1 8 0V6"/><path d="M8.5 12.5h7"/></svg>',
+    skyscanner: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M7.5 15a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/></svg>',
+    booking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3.5"/><path d="M9 8h4a2 2 0 0 1 0 4H9V8Zm0 4h4.5a2 2 0 0 1 0 4H9v-4Z"/></svg>',
+    agoda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="7" cy="14" r="2.3"/><circle cx="12" cy="10" r="2.3"/><circle cx="17" cy="14" r="2.3"/></svg>',
+    aiDefault: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2.5"/></svg>',
+    otaDefault: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></svg>'
+  };
+
+  const MARQUEE_BRANDS = [
+    ['OPENAI', 'https://openai.com/', 'openai'],
+    ['GOOGLE GEMINI', 'https://gemini.google.com/', 'gemini'],
+    ['FIGMA AI', 'https://www.figma.com/', 'figma'],
+    ['KLING 可灵', 'https://klingai.com/', 'kling'],
+    ['CLAUDE', 'https://claude.ai/', 'claude'],
+    ['CURSOR', 'https://www.cursor.com/', 'cursor'],
+    ['MIDJOURNEY', 'https://www.midjourney.com/', 'midjourney'],
+    ['FLIGGY 飞猪', 'https://www.fliggy.com/', 'fliggy'],
+    ['TONGCHENG 同程', 'https://www.ly.com/', 'tongcheng'],
+    ['QUNAR 去哪儿', 'https://www.qunar.com/', 'qunar'],
+    ['SKYSCANNER', 'https://www.skyscanner.com/', 'skyscanner'],
+    ['BOOKING', 'https://www.booking.com/', 'booking'],
+    ['AGODA', 'https://www.agoda.com/', 'agoda']
+  ];
+
+  function brandSvgFor(item, whoName) {
+    const p = item.platform;
+    if (BRAND_ICONS[p]) return BRAND_ICONS[p];
+    const hay = `${whoName || ''} ${item.title || ''}`.toLowerCase();
+    if (hay.includes('openai') || hay.includes('chatgpt') || hay.includes('skydive')) return BRAND_ICONS.openai;
+    if (hay.includes('gemini') || hay.includes('google')) return BRAND_ICONS.gemini;
+    if (hay.includes('figma')) return BRAND_ICONS.figma;
+    if (hay.includes('claude') || hay.includes('anthropic')) return BRAND_ICONS.claude;
+    if (hay.includes('可灵') || hay.includes('kling') || hay.includes('runway')) return BRAND_ICONS.kling;
+    if (hay.includes('cursor') || hay.includes('perplexity')) return BRAND_ICONS.cursor;
+    if (hay.includes('midjourney')) return BRAND_ICONS.midjourney;
+    if (hay.includes('豆包') || hay.includes('元宝') || hay.includes('千问') || hay.includes('小美')) return BRAND_ICONS.doubao;
+    return item.uCat === 'ai' ? BRAND_ICONS.aiDefault : BRAND_ICONS.otaDefault;
+  }
 
   const AIRLINE_SUBJECT_RE = /(南方航空|南航|东方航空|东航|国际航空|国航|海南航空|海航|深圳航空|深航|厦门航空|厦航|四川航空|川航|春秋航空|吉祥航空|首都航空|联合航空|美联航|西南航空|达美航空|美国航空|英国航空|汉莎|法航|荷航|瑞安航空|阿联酋航空|新加坡航空|国泰航空|全日空|日航|easyJet|Ryanair|United Airlines|Southwest Airlines|Delta|燃油附加费|国铁集团|铁路电子发票)/i;
 
@@ -48,7 +104,6 @@
     headerEl.classList.toggle('scrolled', window.scrollY > 24);
   }, { passive: true });
 
-  // Interactive cursor spotlight on Bento cards
   document.addEventListener('mousemove', e => {
     const card = e.target.closest('.card');
     if (!card) return;
@@ -79,11 +134,11 @@
     for (const s of srcs) {
       const n = s.name || '';
       const u = (s.url || '').toLowerCase();
-      if (n.includes('小红书') || u.includes('xiaohongshu')) return { label: '小红书', cls: 'tier-xhs' };
-      if (n.includes('公众号') || n.includes('环球旅讯') || n.includes('量子位') || n.includes('机器之心') || u.includes('weixin.qq.com') || u.includes('traveldaily.cn') || u.includes('qbitai.com')) return { label: '头部公众号/权威', cls: 'tier-wx' };
-      if (S_DOMAINS.some(d => u.includes(d)) || S_HINTS.some(k => n.includes(k))) return { label: '官方一手', cls: 'tier-s' };
+      if (n.includes('小红书') || u.includes('xiaohongshu')) return '小红书实测';
+      if (n.includes('公众号') || n.includes('环球旅讯') || n.includes('量子位') || n.includes('机器之心') || u.includes('weixin.qq.com') || u.includes('traveldaily.cn') || u.includes('qbitai.com')) return '头部公众号';
+      if (S_DOMAINS.some(d => u.includes(d)) || S_HINTS.some(k => n.includes(k))) return '官方一手';
     }
-    return { label: '权威报道', cls: '' };
+    return '权威媒体';
   }
 
   function pickRepresentativePush(items, featuredIds) {
@@ -109,7 +164,7 @@
         ...it,
         reportDate: r.date,
         uCat: unifiedCatOf(it) === 'macro' ? 'ai' : unifiedCatOf(it),
-        srcBadge: classifySourceBadge(it)
+        srcLabel: classifySourceBadge(it)
       }));
     const pushed = pickRepresentativePush(kept, r.featured);
     return { ...r, items: kept, pushedItems: pushed };
@@ -118,6 +173,7 @@
   const dates = cleanedReports.map(r => r.date);
   const latest = dates[0];
   const allItems = cleanedReports.flatMap(r => r.items);
+  const itemById = new Map(allItems.map(i => [i.id, i]));
 
   const totalAiCount = allItems.filter(i => i.uCat === 'ai').length;
   const totalOtaCount = allItems.filter(i => i.uCat === 'ota').length;
@@ -132,15 +188,20 @@
     q: '',
     onlyShots: false,
     fanIndex: 0,
-    showAllIssueItems: false
+    showAllIssueItems: false,
+    modalItemId: ''
   };
 
   if (location.hash.length > 1) {
     const hp = new URLSearchParams(location.hash.slice(1));
     const hd = hp.get('d');
+    const hi = hp.get('i');
     if (hd && dates.includes(hd)) {
       state.d = hd;
       state.view = hd === latest ? 'today' : 'issue';
+    }
+    if (hi && itemById.has(hi)) {
+      state.modalItemId = hi;
     }
   }
 
@@ -201,7 +262,153 @@
     );
   }
 
-  // Compute circular signed distance in [-floor(n/2), +floor(n/2)] for 3D Fan Stage
+  // Fluid Rauno-style sliding highlight pill for Nav & Category Segmented Control
+  function updateSliderFor(containerId, sliderId) {
+    const wrap = $(containerId);
+    const slider = $(sliderId);
+    if (!wrap || !slider) return;
+    const active = wrap.querySelector('button.on');
+    if (!active) {
+      wrap.classList.remove('has-slider');
+      return;
+    }
+    const left = active.offsetLeft;
+    const width = active.offsetWidth;
+    if (width <= 0) {
+      wrap.classList.add('no-slider');
+      return;
+    }
+    wrap.classList.remove('no-slider');
+    wrap.classList.add('has-slider');
+    slider.style.width = `${width}px`;
+    slider.style.transform = `translate3d(${left}px, 0, 0)`;
+  }
+
+  function syncAllSliders() {
+    requestAnimationFrame(() => {
+      updateSliderFor('main-nav', 'nav-slider');
+      updateSliderFor('cat-track', 'cat-slider');
+    });
+  }
+  window.addEventListener('resize', syncAllSliders, { passive: true });
+
+  // Format 1-click copy share text for Feishu groups
+  function buildShareSnippet(item) {
+    const brand = who(item);
+    const title = sanitizeText(item.title);
+    const sum = sanitizeText(item.summary);
+    const ins = sanitizeText(item.insight);
+    const src = item.sources?.[0]?.url || location.href;
+    return `【${brand}】${title}\n${sum}\n💡 INSIGHT：${ins}\n🔗 原文：${src}`;
+  }
+
+  async function copyItemDigest(itemId, btnEl) {
+    const it = itemById.get(itemId);
+    if (!it) return;
+    const text = buildShareSnippet(it);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    if (btnEl) {
+      const prev = btnEl.textContent;
+      btnEl.textContent = '✓ 已复制';
+      btnEl.classList.add('copied');
+      setTimeout(() => {
+        btnEl.textContent = prev;
+        btnEl.classList.remove('copied');
+      }, 1800);
+    }
+  }
+
+  // ==================== GLASS QUICK-READ MODAL ====================
+  function openQuickModal(itemId) {
+    const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
+    const pushed = report.pushedItems;
+    const item = pushed.find(x => x.id === itemId) || itemById.get(itemId);
+    if (!item) return;
+
+    state.modalItemId = item.id;
+    const pIdx = pushed.findIndex(x => x.id === item.id);
+    if (pIdx >= 0 && state.fanIndex !== pIdx) {
+      state.fanIndex = pIdx;
+      updateFanPositionsInPlace(pushed.length);
+    }
+
+    const brand = who(item);
+    const svg = brandSvgFor(item, brand);
+    const imgs = imagesOf(item);
+    const rankLabel = pIdx >= 0 ? `NO.${String(pIdx + 1).padStart(2, '0')} / ${String(pushed.length).padStart(2, '0')}` : item.reportDate;
+
+    const shotsHtml = imgs.length ? imgs.map(img => `
+      <div class="qm-shot" data-lb-src="${esc(img.src)}" data-lb-cap="${esc(img.caption || item.title)}">
+        <img src="${esc(img.src)}" alt="${esc(item.title)}" />
+        <div class="shot-cap"><span>${esc(img.caption || '线上真实界面实拍')}</span><b>放大查看 ↗</b></div>
+      </div>
+    `).join('') : '';
+
+    const srcsHtml = (item.sources || []).map(s =>
+      `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a>`
+    ).join('');
+
+    quickDialog.innerHTML = `
+      <div class="qm-head">
+        <div class="qm-brand-row">
+          <span class="qm-emblem">${svg}</span>
+          <div class="qm-meta-stack">
+            <span class="qm-who">${esc(brand)}</span>
+            <span class="qm-sub">${esc(rankLabel)} · ${esc(CAT_LABELS[item.uCat])} · ${esc(item.srcLabel)} · ${esc(item.date || '')}</span>
+          </div>
+        </div>
+        <button type="button" class="qm-close" data-close-qm aria-label="关闭">✕</button>
+      </div>
+      <div class="qm-body">
+        <h2>${esc(sanitizeText(item.title))}</h2>
+        <p class="qm-sum">${esc(sanitizeText(item.summary))}</p>
+        <p class="qm-detail">${esc(sanitizeText(item.detail))}</p>
+        ${shotsHtml}
+        <div class="insight-callout">
+          <strong>INSIGHT</strong>${esc(sanitizeText(item.insight))}
+        </div>
+        <div class="qm-sources">${srcsHtml}</div>
+      </div>
+      <div class="qm-foot">
+        <div class="qm-nav-group">
+          ${pIdx >= 0 && pushed.length > 1 ? `
+            <button type="button" class="qm-btn" data-qm-step="-1">← 上一条</button>
+            <button type="button" class="qm-btn" data-qm-step="1">下一条 →</button>
+          ` : ''}
+        </div>
+        <div class="qm-act-group">
+          <button type="button" class="qm-btn" data-qm-jump="${esc(item.id)}">定位到列表 ↓</button>
+          <button type="button" class="qm-btn primary" data-copy-item="${esc(item.id)}">📋 复制发群</button>
+        </div>
+      </div>`;
+
+    quickModal.hidden = false;
+  }
+
+  function closeQuickModal() {
+    state.modalItemId = '';
+    quickModal.hidden = true;
+  }
+
+  function stepQuickModal(delta) {
+    const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
+    const pushed = report?.pushedItems || [];
+    if (pushed.length <= 1) return;
+    const cur = pushed.findIndex(x => x.id === state.modalItemId);
+    const nextIdx = ((cur >= 0 ? cur : state.fanIndex) + delta + pushed.length) % pushed.length;
+    openQuickModal(pushed[nextIdx].id);
+  }
+
+  // ==================== 3D PERSPECTIVE FAN STAGE ====================
   function circularOffset(idx, center, n) {
     if (n <= 1) return 0;
     let diff = idx - center;
@@ -225,22 +432,30 @@
       else if (off === -2 && n >= 5) pos = '-2';
       else if (off === 2 && n >= 5) pos = '2';
 
-      const [bg, aura] = FAN_PALETTES[idx % FAN_PALETTES.length];
+      const pal = it.uCat === 'ai' ? AI_PALETTES[idx % AI_PALETTES.length] : OTA_PALETTES[idx % OTA_PALETTES.length];
+      const [bg, aura] = pal;
+      const brand = who(it);
+      const svg = brandSvgFor(it, brand);
 
-      return `<article class="fan-card" data-pos="${pos}" data-fan-idx="${idx}" data-fan-id="${esc(it.id)}" style="--fan-bg:${bg};--aura:${aura}">
+      return `<article class="fan-card" data-cat="${it.uCat}" data-pos="${pos}" data-fan-idx="${idx}" data-fan-id="${esc(it.id)}" style="--fan-bg:${bg};--aura:${aura}">
         <div class="fan-card-aura"></div>
         <div class="fan-card-glyph">${esc(it.pushRank)}</div>
         <div class="fan-card-top">
           <div class="fan-meta">
+            <div class="fan-brand-lockup">
+              <span class="fan-emblem">${svg}</span>
+              <div class="fan-brand-meta">
+                <span class="fan-who">${esc(brand)}</span>
+                <span class="fan-subcat">${it.uCat === 'ai' ? 'AI 前沿首发' : 'OTA 竞品动态'}</span>
+              </div>
+            </div>
             <span class="fan-rank">NO.${esc(it.pushRank)}</span>
-            <span class="fan-cat ${it.uCat}">${it.uCat === 'ai' ? '✦ AI 前沿' : '🎯 OTA 竞品'}</span>
           </div>
-          <div class="fan-who">${esc(who(it))}</div>
           <h3>${esc(sanitizeText(it.title))}</h3>
         </div>
         <div class="fan-card-bottom">
           <p class="fan-sum">${esc(sanitizeText(it.summary))}</p>
-          <button type="button" class="fan-open-pill" data-open-fan="${esc(it.id)}">查看解读 ↓</button>
+          <button type="button" class="fan-open-pill" data-open-fan="${esc(it.id)}">查看解读 ↗</button>
         </div>
       </article>`;
     }).join('');
@@ -259,7 +474,6 @@
     </div>`;
   }
 
-  // Continuous 3D interpolation helper (responsive spacing for mobile H5 vs desktop!)
   function applyContinuousFanTransform(el, off, n) {
     const isMob = window.innerWidth <= 640;
     const isTab = window.innerWidth > 640 && window.innerWidth <= 960;
@@ -354,8 +568,6 @@
     const n = report?.pushedItems?.length || 0;
     if (n <= 1) return;
 
-    // 1) Mouse & Touch direct drag-to-slide (real-time 60fps 3D follow + flick inertia)
-    // IMPORTANT: Do NOT call setPointerCapture on pointerdown, otherwise stationary clicks lose e.target (.fan-card / .fan-open-pill)!
     let dragging = false;
     let activePointerId = null;
     let startX = 0;
@@ -384,7 +596,6 @@
       const dy = e.clientY - startY;
       if (!moved) {
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-        // If user is scrolling vertically on touch screen, yield to page scroll
         if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) {
           dragging = false;
           return;
@@ -395,11 +606,10 @@
       }
       const now = performance.now();
       const dt = Math.max(1, now - lastT);
-      velocity = (e.clientX - lastX) / dt; // px per ms
+      velocity = (e.clientX - lastX) / dt;
       lastX = e.clientX;
       lastT = now;
 
-      // Drag right (dx > 0) pulls left card (-1) towards center (0); responsive drag distance on mobile H5
       const dragUnit = window.innerWidth <= 640 ? 175 : 250;
       dragFrac = -dx / dragUnit;
       const virtualCenter = (((state.fanIndex + dragFrac) % n) + n) % n;
@@ -419,14 +629,12 @@
       if (!moved) return;
       try { stage.releasePointerCapture?.(e.pointerId); } catch (_) {}
       stage.classList.remove('is-dragging');
-      // Combine distance dragged + flick velocity so quick flicks advance cleanly even on short drags
       const projected = dragFrac - velocity * 0.16;
       let step = Math.round(projected);
       if (step === 0 && Math.abs(projected) > 0.18) {
         step = projected > 0 ? 1 : -1;
       }
       state.fanIndex = (((state.fanIndex + step) % n) + n) % n;
-      // Suppress the synthetic click event that fires right after pointerup
       stage.dataset.suppressClickUntil = String(Date.now() + 120);
       updateFanPositionsInPlace(n);
     }
@@ -434,14 +642,12 @@
     stage.addEventListener('pointerup', finishDrag);
     stage.addEventListener('pointercancel', finishDrag);
 
-    // 2) MacBook Trackpad two-finger horizontal swipe & Shift+Wheel / horizontal mouse wheel
     let wheelAccum = 0;
     let wheelResetTimer = null;
     let lastStepAt = 0;
     stage.addEventListener('wheel', e => {
       const absX = Math.abs(e.deltaX);
       const absY = Math.abs(e.deltaY);
-      // Respond to horizontal trackpad swipe, or Shift + vertical mouse wheel
       const horizDelta = absX > absY ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
       if (!horizDelta || Math.abs(horizDelta) < 2) return;
       e.preventDefault();
@@ -451,8 +657,7 @@
       clearTimeout(wheelResetTimer);
       wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 160);
 
-      const threshold = 42;
-      if (Math.abs(wheelAccum) >= threshold && now - lastStepAt > 150) {
+      if (Math.abs(wheelAccum) >= 42 && now - lastStepAt > 150) {
         const dir = wheelAccum > 0 ? 1 : -1;
         state.fanIndex = (state.fanIndex + dir + n) % n;
         wheelAccum = 0;
@@ -460,6 +665,18 @@
         updateFanPositionsInPlace(n);
       }
     }, { passive: false });
+  }
+
+  function renderBrandMarquee() {
+    const trackItems = MARQUEE_BRANDS.map(([label, url, iconKey]) =>
+      `<a class="eco-link" href="${url}" target="_blank" rel="noopener noreferrer">${BRAND_ICONS[iconKey] || ''}<span>${label}</span><i>↗</i></a>`
+    ).join('');
+    return `<nav class="eco-marquee" aria-label="核心追踪品牌官网直达">
+      <div class="eco-marquee-inner">
+        <div class="eco-track">${trackItems}</div>
+        <div class="eco-track" aria-hidden="true">${trackItems}</div>
+      </div>
+    </nav>`;
   }
 
   function renderFilterDock(basePool, showPills = true, scopeInfo = null) {
@@ -470,10 +687,13 @@
           <button type="button" class="scope-btn ${state.showAllIssueItems ? 'on' : ''}" data-issue-scope="all">当期全量 ${scopeInfo.totalCount}</button>
         </div>`
       : '';
-    const pillsHtml = showPills ? UNIFIED_CATS.map(([key, label]) => {
-      const cnt = key === 'all' ? catPool.length : catPool.filter(i => i.uCat === key).length;
-      return `<button type="button" class="mod-pill ${state.cat === key ? 'on' : ''}" data-cat="${key}">${label}<em>${cnt}</em></button>`;
-    }).join('') : `<span style="font-size:12.5px;color:var(--muted);padding-left:4px">共 ${catPool.length} 条记录</span>`;
+    const pillsHtml = showPills ? `<div class="cat-pills-track" id="cat-track">
+      <span class="cat-slider" id="cat-slider" aria-hidden="true"></span>
+      ${UNIFIED_CATS.map(([key, label]) => {
+        const cnt = key === 'all' ? catPool.length : catPool.filter(i => i.uCat === key).length;
+        return `<button type="button" class="mod-pill ${state.cat === key ? 'on' : ''}" data-cat="${key}">${label}<em>${cnt}</em></button>`;
+      }).join('')}
+    </div>` : `<span style="font-size:12.5px;color:var(--muted);padding-left:4px">共 ${catPool.length} 条记录</span>`;
 
     return `<div class="filter-dock">
       <div class="dock-pills">${scopeToggleHtml}${pillsHtml}</div>
@@ -490,9 +710,11 @@
   }
 
   function renderCard(item, showReportDate, showRank) {
-    const p = platforms[item.platform] || { color: '#94a3b8' };
+    const brand = who(item);
+    const svg = brandSvgFor(item, brand);
     const imgs = imagesOf(item);
     const hasShot = imgs.length > 0;
+    const shortDate = (item.date || '').slice(5) || item.date || '';
 
     const gallery = hasShot
       ? `<div class="card-gallery">${imgs.map(img => `
@@ -512,10 +734,19 @@
       <div class="card-main">
         <div class="card-head">
           ${showRank && item.pushRank ? `<span class="card-rank">${esc(item.pushRank)}</span>` : ''}
-          <span class="pf"><i style="--c:${esc(p.color)}"></i>${highlightText(who(item))}</span>
-          <span class="tag ${item.uCat === 'ai' ? 'mod-ai' : 'mod-feat'}">${esc(CAT_LABELS[item.uCat])}</span>
-          <span class="tag ${item.srcBadge.cls}">${esc(item.srcBadge.label)}</span>
-          <span class="date">${esc(item.date || '')}${showReportDate ? ` · ${esc(item.reportDate)}` : ''}</span>
+          <span class="card-brand">
+            <span class="brand-vec">${svg}</span>
+            <span>${highlightText(brand)}</span>
+          </span>
+          <span class="meta-sep">·</span>
+          <span class="meta-quiet">
+            <i class="meta-dot ${item.uCat === 'ota' ? 'ota' : ''}"></i>
+            ${esc(CAT_LABELS[item.uCat])} · ${esc(item.srcLabel)}
+          </span>
+          <div class="card-head-right">
+            <button type="button" class="copy-mini-btn" data-copy-item="${esc(item.id)}" title="复制摘要发群">复制</button>
+            <span class="date">${esc(showReportDate ? `${item.reportDate}` : shortDate)}</span>
+          </div>
         </div>
         <h3>${highlightText(item.title)}</h3>
         <p class="sum">${highlightText(item.summary)}</p>
@@ -613,20 +844,7 @@
           </div>
 
           ${renderFanStage(pushed)}
-
-          <nav class="eco-ticker" aria-label="核心追踪品牌官网直达">
-            <a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OPENAI</a>
-            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">GOOGLE GEMINI</a>
-            <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">FIGMA AI</a>
-            <a href="https://klingai.com/" target="_blank" rel="noopener noreferrer">KLING 可灵</a>
-            <a href="https://www.cursor.com/" target="_blank" rel="noopener noreferrer">CURSOR</a>
-            <a href="https://www.fliggy.com/" target="_blank" rel="noopener noreferrer">FLIGGY 飞猪</a>
-            <a href="https://www.ly.com/" target="_blank" rel="noopener noreferrer">TONGCHENG 同程</a>
-            <a href="https://www.qunar.com/" target="_blank" rel="noopener noreferrer">QUNAR 去哪儿</a>
-            <a href="https://www.skyscanner.com/" target="_blank" rel="noopener noreferrer">SKYSCANNER</a>
-            <a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">BOOKING</a>
-            <a href="https://www.agoda.com/" target="_blank" rel="noopener noreferrer">AGODA</a>
-          </nav>
+          ${renderBrandMarquee()}
         </div>
       </section>
 
@@ -683,8 +901,8 @@
         <div>
           <div class="issue-main">${esc(sanitizeText(pushed[0]?.title || ''))}</div>
           <div class="issue-submods">
-            ${aiCnt ? `<span class="tag mod-ai">AI 内容 ${aiCnt}</span>` : ''}
-            ${otaCnt ? `<span class="tag mod-feat">OTA 竞品 ${otaCnt}</span>` : ''}
+            ${aiCnt ? `<span>✦ AI 内容 ${aiCnt}</span>` : ''}
+            ${otaCnt ? `<span>🎯 OTA 竞品 ${otaCnt}</span>` : ''}
           </div>
         </div>
         <span class="issue-count">${badgeLabel}</span>
@@ -835,6 +1053,7 @@
 
     bindDynamicInputs();
     bindFanGestures();
+    syncAllSliders();
   }
 
   function jumpToItemCard(targetId, expandDetail = false) {
@@ -863,33 +1082,73 @@
     }
   }
 
-  // Keyboard shortcut Cmd/Ctrl+K for instant search, Left/Right arrows for 3D fan stage
   window.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       const inp = $('hero-search-input') || $('dock-search-input');
       if (inp) { inp.focus(); inp.select(); }
-      else {
-        state.view = 'today';
-        renderView();
-        setTimeout(() => $('hero-search-input')?.focus(), 30);
-      }
-    } else if (e.key === 'Escape' && !$('lightbox').hidden) {
-      $('lightbox').hidden = true;
+    } else if (e.key === 'Escape') {
+      if (!$('lightbox').hidden) $('lightbox').hidden = true;
+      else if (!quickModal.hidden) closeQuickModal();
     } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
-      const stage = $('fan-stage');
-      if (stage) {
-        const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
-        const n = report?.pushedItems?.length || 0;
-        if (n > 1) {
-          state.fanIndex = (state.fanIndex + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
-          updateFanPositionsInPlace(n);
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      if (!quickModal.hidden) {
+        e.preventDefault();
+        stepQuickModal(delta);
+      } else {
+        const stage = $('fan-stage');
+        if (stage) {
+          const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
+          const n = report?.pushedItems?.length || 0;
+          if (n > 1) {
+            state.fanIndex = (state.fanIndex + delta + n) % n;
+            updateFanPositionsInPlace(n);
+          }
         }
       }
     }
   });
 
   document.addEventListener('click', e => {
+    // Copy share button (both on cards and inside quick-read modal)
+    const copyBtn = e.target.closest('[data-copy-item]');
+    if (copyBtn) {
+      e.stopPropagation();
+      copyItemDigest(copyBtn.dataset.copyItem, copyBtn);
+      return;
+    }
+
+    // Lightbox image zoom (check before modal close!)
+    const shot = e.target.closest('[data-lb-src]');
+    if (shot) {
+      $('lightbox-img').src = shot.dataset.lbSrc;
+      $('lightbox-cap').textContent = shot.dataset.lbCap || '';
+      $('lightbox').hidden = false;
+      return;
+    }
+    if (e.target.closest('[data-close-lb]')) {
+      $('lightbox').hidden = true;
+      return;
+    }
+
+    // Quick-Read Modal actions
+    if (e.target.closest('[data-close-qm]')) {
+      closeQuickModal();
+      return;
+    }
+    const qmStep = e.target.closest('[data-qm-step]');
+    if (qmStep) {
+      stepQuickModal(Number(qmStep.dataset.qmStep));
+      return;
+    }
+    const qmJump = e.target.closest('[data-qm-jump]');
+    if (qmJump) {
+      const id = qmJump.dataset.qmJump;
+      closeQuickModal();
+      jumpToItemCard(id, true);
+      return;
+    }
+
     if (e.target.closest('#brand-home')) {
       e.preventDefault();
       state.view = 'today';
@@ -901,29 +1160,25 @@
       return;
     }
 
+    // 3D Fan card "查看解读 ↗" -> open Glass Quick-Read Modal (zero scroll interruption!)
     const openFanBtn = e.target.closest('[data-open-fan]');
     if (openFanBtn) {
       const stage = $('fan-stage');
-      if (stage && Number(stage.dataset.suppressClickUntil || 0) > Date.now()) {
-        return;
-      }
-      jumpToItemCard(openFanBtn.dataset.openFan, true);
+      if (stage && Number(stage.dataset.suppressClickUntil || 0) > Date.now()) return;
+      openQuickModal(openFanBtn.dataset.openFan);
       return;
     }
 
-    // 3D Fan card click: if side card, rotate smoothly into center; if center card, scroll to full detail!
     const fanCard = e.target.closest('.fan-card');
     if (fanCard) {
       const stage = $('fan-stage');
-      if (stage && Number(stage.dataset.suppressClickUntil || 0) > Date.now()) {
-        return;
-      }
+      if (stage && Number(stage.dataset.suppressClickUntil || 0) > Date.now()) return;
       const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
       const n = report.pushedItems.length;
       const idx = Number(fanCard.dataset.fanIdx);
       const pos = fanCard.getAttribute('data-pos');
       if (pos === '0') {
-        jumpToItemCard(fanCard.dataset.fanId, true);
+        openQuickModal(fanCard.dataset.fanId);
       } else {
         state.fanIndex = idx;
         updateFanPositionsInPlace(n);
@@ -945,12 +1200,6 @@
       const report = cleanedReports.find(r => r.date === state.d) || cleanedReports[0];
       state.fanIndex = Number(fanDot.dataset.fanDot);
       updateFanPositionsInPlace(report.pushedItems.length);
-      return;
-    }
-
-    const jumpBtn = e.target.closest('[data-jump-id]');
-    if (jumpBtn) {
-      jumpToItemCard(jumpBtn.dataset.jumpId);
       return;
     }
 
@@ -996,15 +1245,6 @@
       renderView();
       return;
     }
-
-    const shot = e.target.closest('[data-lb-src]');
-    if (shot) {
-      $('lightbox-img').src = shot.dataset.lbSrc;
-      $('lightbox-cap').textContent = shot.dataset.lbCap || '';
-      $('lightbox').hidden = false;
-      return;
-    }
-    if (e.target.closest('[data-close-lb]')) { $('lightbox').hidden = true; }
   });
 
   $('companies').innerHTML = D.platforms
@@ -1013,4 +1253,5 @@
     .join('');
 
   renderView();
+  if (state.modalItemId) openQuickModal(state.modalItemId);
 })();

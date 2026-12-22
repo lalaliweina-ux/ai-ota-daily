@@ -2,3 +2,4 @@
 node_modules/
 out/
 config.json
+site/feishu-sync.html

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261221062811">
+  <link rel="stylesheet" href="style.css?v=20261222075501">
 </head>
 <body>
   <div class="noise-overlay" aria-hidden="true"></div>
@@ -28,7 +28,8 @@
         <span class="brand-tag">RADAR</span>
       </a>
 
-      <nav class="nav-links" aria-label="主导航">
+      <nav class="nav-links" id="main-nav" aria-label="主导航">
+        <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
         <button type="button" data-tab="today" class="on">今日推送</button>
         <button type="button" data-tab="ai">AI 内容 <em id="tab-ai-count"></em></button>
         <button type="button" data-tab="ota">OTA 竞品 <em id="tab-ota-count"></em></button>
@@ -47,6 +48,13 @@
     <div class="wrap foot-inner" id="foot"></div>
   </footer>
 
+  <!-- Glass Quick-Read Modal for 3D Fan Stage (Zero Flow Interruption) -->
+  <div class="quick-modal" id="quick-modal" hidden role="dialog" aria-modal="true" aria-label="情报速读详情">
+    <div class="quick-backdrop" data-close-qm></div>
+    <div class="quick-dialog" id="quick-dialog"></div>
+  </div>
+
+  <!-- Fullscreen Image Zoom Lightbox -->
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="大图预览">
     <div class="lightbox-backdrop" data-close-lb></div>
     <figure class="lightbox-content">
@@ -57,7 +65,7 @@
   </div>
 
   <datalist id="companies"></datalist>
-  <script src="data.js?v=20261221062811"></script>
-  <script src="app.js?v=20261221062811"></script>
+  <script src="data.js?v=20261222075501"></script>
+  <script src="app.js?v=20261222075501"></script>
 </body>
 </html>
